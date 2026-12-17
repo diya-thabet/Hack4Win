@@ -1,0 +1,17 @@
+@AGENTS.md
+
+# Hack4Win: 24h hackathon rules
+
+Goal: the most impressive 3-minute demo for a mostly non-technical jury.
+
+- Build only what the demo script shows. Fake the rest with seeded data.
+- One main "wow moment". It gets built first and polished most.
+- No unit tests, no refactoring, no new library without a clear demo reason.
+- Before each push: `pnpm build`, then click through the demo script.
+- Commit small, push to `main` often. Pull before starting a task.
+- Never commit keys. They live in `.env.local` and the hosting settings.
+- `DEMO_MODE=true` must always keep the whole demo working offline.
+- After hour 18: bug fixes and polish only.
+
+Layout: UI in `src/app/page.tsx`, AI call in `src/lib/ai.ts`, saved answers in
+`src/lib/demo.ts`, API in `src/app/api/`.
