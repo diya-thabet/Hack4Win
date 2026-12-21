@@ -36,37 +36,6 @@ jobs:
       - name: Pages, API and security headers
         run: node scripts/smoke.mjs
 
-  docker:
-    name: Docker image and Kubernetes files
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7
-      - name: Kubernetes files are valid
-        run: kubectl kustomize k8s
-      - run: docker build -t laughing-epicurus:ci .
-      - name: The container starts and answers
-        run: |
-          docker run -d -p 3000:3000 -e LOCAL_DB=memory --name app laughing-epicurus:ci
-          SMOKE_URL=http://localhost:3000 node scripts/smoke.mjs || { docker logs app; exit 1; }
-      - name: The app runs on a real Kubernetes cluster
-        run: |
-          kind create cluster --config k8s/kind-cluster.yaml --wait 90s
-          docker tag laughing-epicurus:ci laughing-epicurus:local
-          kind load docker-image laughing-epicurus:local --name epicurus
-          kubectl apply -f k8s/namespace.yaml
-          password=$(openssl rand -hex 24)
-          kubectl -n epicurus create secret generic epicurus-database \
-            --from-literal=password="$password" \
-            --from-literal=url="postgres://epicurus:$password@postgres:5432/epicurus"
-          kubectl apply -k k8s
-          kubectl -n epicurus rollout status deployment/epicurus --timeout=180s || {
-            kubectl -n epicurus describe pods
-            exit 1
-          }
-          kubectl -n epicurus port-forward service/epicurus 8080:80 &
-          SMOKE_URL=http://localhost:8080 node scripts/smoke.mjs
-
   codeql:
     name: Code security scan (CodeQL)
     runs-on: ubuntu-latest

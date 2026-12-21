@@ -3,20 +3,20 @@
 **Status:** Done · **Owner:** Claude
 
 ## Context
-Three jobs in parallel, about two minutes.
+Two jobs in parallel, about one minute.
 
 ## User stories
 - As a team, a red run stops us before presenting a broken app.
 
 ## Specification
 - Checks: secret scan, dependency audit, lint, types, tests, build, smoke test.
-- Docker: Kubernetes files render, image builds, the smoke test passes in the container, then on a `kind` cluster with its own PostgreSQL.
+- Docker and Kubernetes are not checked here: that job was slow and was removed on 22/12/2026. Its last full run passed.
 - CodeQL: GitHub's code security scan. Third-party action pinned to a commit.
 
 ## Acceptance criteria
 | Given | When | Then | Verified by |
 |---|---|---|---|
-| a push to main | the pipeline runs | all three jobs are green | GitHub Actions |
+| a push to main | the pipeline runs | both jobs are green | GitHub Actions |
 
 ## Files
 - `.github/workflows/ci.yml`

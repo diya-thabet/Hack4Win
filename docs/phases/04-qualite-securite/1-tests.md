@@ -10,7 +10,7 @@
 
 ## Specification
 - Unit tests with the Node test runner: score limits, alert timing, access rights (on a real PostgreSQL), forms, clock, languages, danger words, assistant.
-- Smoke test: start the built app and act like people: sign up, log in, start a demo, try to open someone else's patient. Runs three times in CI: directly, in Docker, in Kubernetes.
+- Smoke test: start the built app and act like people: sign up, log in, start a demo, try to open someone else's patient. Runs in CI on every push. With `SMOKE_URL` it can also check a container or a cluster.
 
 ## Acceptance criteria
 | Given | When | Then | Verified by |

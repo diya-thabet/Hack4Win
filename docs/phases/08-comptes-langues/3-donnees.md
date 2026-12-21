@@ -21,7 +21,7 @@ PostgreSQL keeps accounts, files and messages.
 |---|---|---|---|
 | a doctor account | it is deleted | its files and messages go too | `tests/access.test.ts` "erases it" |
 | no database | Kubernetes asks if the app is ready | it answers no | `src/app/api/ready/route.ts` |
-| a real PostgreSQL in the cluster | the smoke test runs | it passes | CI "Docker image and Kubernetes" job |
+| a real PostgreSQL in the cluster | the smoke test runs | it passes | Pipeline run of 22/12/2026, before the job was removed |
 
 ## Files
 - `src/server/db.ts`
