@@ -10,7 +10,7 @@ Three jobs in parallel, about a minute.
 
 ## Specification
 - Checks: secret scan, dependency audit, lint, types, tests, build, smoke test.
-- Docker: Kubernetes files render, image builds, container answers.
+- Docker: Kubernetes files render, image builds, container answers, app runs on a `kind` cluster.
 - CodeQL: GitHub's code security scan. Third-party action pinned to a commit.
 
 ## Acceptance criteria

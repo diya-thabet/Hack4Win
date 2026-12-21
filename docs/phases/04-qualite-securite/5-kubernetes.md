@@ -16,13 +16,13 @@ The portable deployment. Vercel stays the real hosting.
 | Given | When | Then | Verified by |
 |---|---|---|---|
 | the files | `kubectl kustomize k8s` runs | they render | CI "Docker image" job |
-| a local cluster | they are applied | the app answers | Manual: kind run |
+| a `kind` cluster | they are applied | 2 copies start and the app answers | CI "Docker image and Kubernetes" job |
 
 ## Files
 - `k8s/`
 
 ## Risks and limits
-- Ingress and autoscaler need add-ons; not exercised locally.
+- Ingress and autoscaler need add-ons and are not exercised. `kind` failed to start on the team laptop (Windows), so the cluster test runs in CI.
 
 ## Line in the demo
 "Ready for a hospital's own cluster."

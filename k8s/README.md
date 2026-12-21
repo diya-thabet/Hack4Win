@@ -4,6 +4,8 @@ Vercel hosts the demo. These files are the portable option: the same app on any 
 
 ## Run on a local cluster (Docker Desktop must be running)
 
+The pipeline runs these steps on every push. On one Windows laptop `kind create cluster` failed to start its control plane; that was not solved.
+
 ```powershell
 docker build -t laughing-epicurus:local .
 ```
