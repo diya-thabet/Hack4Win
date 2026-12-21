@@ -9,6 +9,11 @@ Rules from interface psychology, applied to every screen.
 - As a non-technical person, I understand the status without reading numbers.
 
 ## Specification
+- **Epicurus is the status light.** The logo is a face: he laughs while the body is as usual and stops when the twin alerts. A heart (medicine), its point is his beard, his moustache is a heartbeat line. In code: `Epicure`.
+- **Quiet cockpit.** Colours come from radiograph film (blues). Red has one meaning: something changed, or an emergency. Nothing else is red.
+- **Type:** Commissioner, by a Greek designer, with flared strokes in headings like letters carved in stone.
+- **Motion:** only for data (heartbeat, breathing) or an event (one red wave from the heart at the alert).
+- Home page: one slider shows the whole idea, the same pulse is normal for Hédi and unusual for Youssef.
 - Status shown three ways: symbol, colour, words (colour blindness).
 - One main alert per screen (alert fatigue).
 - Three choices on the home page (fewer choices, faster decision: Hick's law).
@@ -23,8 +28,9 @@ Rules from interface psychology, applied to every screen.
 | an alert | it is shown | a symbol and words say it, not only colour | Manual: browser check |
 
 ## Files
-- `src/components/StatusBanner.tsx`
-- `src/components/Card.tsx`
+- `src/components/Epicure.tsx`
+- `src/app/globals.css`
+- `src/components/SamePulse.tsx`
 - `src/components/Glossary.tsx`
 
 ## Risks and limits

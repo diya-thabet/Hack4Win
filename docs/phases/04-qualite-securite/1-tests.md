@@ -3,7 +3,7 @@
 **Status:** Done · **Owner:** Claude
 
 ## Context
-22 short tests protect what the demo promises. They run in a few seconds.
+23 short tests protect what the demo promises. They run in a few seconds.
 
 ## User stories
 - As a developer, I know a change broke the demo before the jury does.
@@ -15,7 +15,7 @@
 ## Acceptance criteria
 | Given | When | Then | Verified by |
 |---|---|---|---|
-| a change | `pnpm test` runs | 22 tests pass | CI |
+| a change | `pnpm test` runs | 23 tests pass | CI |
 | the built app | `pnpm smoke` runs | it passes | CI |
 
 ## Files

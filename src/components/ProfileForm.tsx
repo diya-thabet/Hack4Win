@@ -3,7 +3,6 @@
 // Edit the digital profile of a patient.
 import { useState } from "react";
 import { validateProfile, type ProfileErrors, type ProfileInput } from "@/lib/profile";
-import { BUTTON, BUTTON_QUIET } from "./Card";
 
 const FIELDS = [
   ["name", "Nom"],
@@ -27,23 +26,23 @@ export function ProfileForm({ initial, onSave, onCancel }: Props) {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-3">
+    <form onSubmit={submit} noValidate className="mt-3 space-y-3">
       {FIELDS.map(([key, label]) => (
-        <label key={key} className="block text-sm">
+        <label key={key} className="block font-medium">
           {label}
           <input
             type={key === "age" ? "number" : "text"}
             value={values[key]}
             onChange={(e) => setValues({ ...values, [key]: key === "age" ? Number(e.target.value) : e.target.value })}
             aria-invalid={Boolean(errors[key])}
-            className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 dark:border-white/15 dark:bg-stone-900"
+            className="field mt-1 font-normal"
           />
-          {errors[key] && <span className="text-red-700 dark:text-red-400">{errors[key]}</span>}
+          {errors[key] && <span className="text-alert">{errors[key]}</span>}
         </label>
       ))}
       <div className="flex gap-2">
-        <button className={BUTTON}>Enregistrer</button>
-        <button type="button" onClick={onCancel} className={BUTTON_QUIET}>
+        <button className="btn btn-main">Enregistrer</button>
+        <button type="button" onClick={onCancel} className="btn btn-quiet">
           Annuler
         </button>
       </div>

@@ -20,7 +20,7 @@ Practice beats features in the last hours.
 - `docs/SCENARIO-DEMO.md`
 
 ## Risks and limits
-- Press "Recommencer" before each run.
+- Press the restart button (round arrow) before each run.
 
 ## Line in the demo
 The whole talk

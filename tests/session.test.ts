@@ -14,6 +14,11 @@ test("the clock pauses at the alert hour and stops at the end", () => {
   assert.equal(tick({ ...INITIAL, hour: 48, running: true }).hour, 48);
 });
 
+test("moving to an hour stops the clock there", () => {
+  const moved = reduce({ ...INITIAL, hour: 5, running: true }, { type: "seek", hour: 30 });
+  assert.deepEqual([moved.hour, moved.running], [30, false]);
+});
+
 test("a message is stamped with the hour; an empty one is ignored", () => {
   const sent = say({ ...INITIAL, hour: 7 }, "  Bonjour  ");
   assert.deepEqual(sent.messages, [{ from: "patient", patientId: "hedi", text: "Bonjour", hour: 7 }]);

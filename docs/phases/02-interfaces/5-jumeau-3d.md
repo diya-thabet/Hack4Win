@@ -11,14 +11,14 @@ The twin made visible.
 ## Specification
 - Skeleton drawn in code with three.js: no model file, no licence issue.
 - Heart beats at the pulse, lungs move at the breathing rate.
-- Heart, lungs and forehead turn amber when their measurements are unusual.
+- Drawn like a radiograph. Heart and lungs turn red when their measurements are unusual; fever turns the bones red. It can be turned by dragging.
 - Loaded only in the browser; a flat drawing replaces it if the browser cannot show 3D.
 
 ## Acceptance criteria
 | Given | When | Then | Verified by |
 |---|---|---|---|
-| a normal patient | the screen opens | the organs are green | Manual: browser, checked 21/12 |
-| an alert | hour 12 is reached | the concerned organs are amber | Manual: browser |
+| a normal patient | the screen opens | the body is blue | Manual: browser, checked 21/12 |
+| an alert | hour 12 is reached | the concerned organs are red | Manual: browser |
 | reduced motion | the screen opens | the body does not move | Manual: system setting, not yet checked |
 
 ## Files

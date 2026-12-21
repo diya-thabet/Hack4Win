@@ -1,5 +1,8 @@
-import Image from "next/image";
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Epicure } from "./Epicure";
 import { ThemeToggle } from "./ThemeToggle";
 
 const LINKS = [
@@ -9,18 +12,20 @@ const LINKS = [
 ];
 
 export function Header() {
+  const path = usePathname();
   return (
-    <header className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 dark:border-white/10 px-6 py-3">
+    <header className="mx-auto flex w-full max-w-[1400px] flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-4 sm:px-8">
       <Link href="/" className="flex items-center gap-3">
-        <Image src="/logo.svg" alt="Logo : Épicure qui rit" width={48} height={48} priority />
-        <span className="text-xl font-bold text-stone-900 dark:text-amber-50">Laughing Epicurus</span>
+        <Epicure className="size-11" />
+        <span className="carved text-xl font-bold">Laughing Epicurus</span>
       </Link>
-      <nav className="flex flex-wrap gap-2 text-sm">
+      <nav className="flex items-center gap-1" aria-label="Espaces">
         {LINKS.map(([href, label]) => (
           <Link
             key={href}
             href={href}
-            className="rounded-full border border-stone-300 px-4 py-2 transition hover:bg-stone-200 dark:border-white/15 dark:hover:bg-white/10"
+            aria-current={path === href ? "page" : undefined}
+            className="rounded-[10px] px-3 py-2 font-medium text-ink-soft transition-colors hover:text-ink aria-[current=page]:bg-calm-soft aria-[current=page]:text-ink"
           >
             {label}
           </Link>

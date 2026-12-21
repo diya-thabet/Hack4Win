@@ -11,7 +11,7 @@ The clinician follows several patients.
 - As a doctor, I write to the patient.
 
 ## Specification
-- `/medecin`: patient cards sorted by risk, simulation controls, profile, 3D twin, status, comparison, reasons and advice, messages, five charts with the previous day in grey.
+- `/medecin`: patients sorted by risk, each with a face; a stage with the status, the 3D twin and five measurements; the race between the hospital score and the twin on one clock, which can be dragged to any hour; reasons and advice; five traces with the previous day; messages and profile.
 - This window drives the clock; it pauses at hour 12.
 
 ## Acceptance criteria
@@ -24,10 +24,11 @@ The clinician follows several patients.
 
 ## Files
 - `src/app/medecin/page.tsx`
-- `src/components/PatientList.tsx`
-- `src/components/Comparison.tsx`
+- `src/components/PatientTabs.tsx`
+- `src/components/Stage.tsx`
+- `src/components/Race.tsx`
 - `src/components/AlertDetails.tsx`
-- `src/components/Chart.tsx`
+- `src/components/Traces.tsx`
 
 ## Risks and limits
 - The clock only moves while this window is open.

@@ -1,13 +1,12 @@
 // Why the twin alerted, and what a clinician could do next.
 import { drivers, RECOMMENDATIONS } from "@/lib/explain";
 import type { Point, Twin } from "@/lib/twin";
-import { Card } from "./Card";
 
 function List({ title, lines }: { title: string; lines: string[] }) {
   return (
     <div>
-      <h2 className="font-semibold">{title}</h2>
-      <ul className="mt-2 list-disc pl-5 text-sm">
+      <h2 className="text-2xl font-bold">{title}</h2>
+      <ul className="mt-3 space-y-2">
         {lines.map((line) => (
           <li key={line}>{line}</li>
         ))}
@@ -18,9 +17,9 @@ function List({ title, lines }: { title: string; lines: string[] }) {
 
 export function AlertDetails({ point, twin }: { point: Point; twin: Twin }) {
   return (
-    <Card className="grid gap-5 md:grid-cols-2">
-      <List title="Ce qui a changé pour ce patient" lines={drivers(point, twin)} />
-      <List title="À faire (le médecin décide)" lines={RECOMMENDATIONS} />
-    </Card>
+    <section className="grid gap-8 rounded-[20px] bg-alert-soft p-6 sm:p-8 md:grid-cols-2">
+      <List title="Ce qui a changé" lines={drivers(point, twin)} />
+      <List title="Ce que le médecin peut faire" lines={RECOMMENDATIONS} />
+    </section>
   );
 }

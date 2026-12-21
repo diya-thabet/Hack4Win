@@ -1,130 +1,223 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-}
-
+/* Colours of a radiograph film. Red is kept for one meaning: something
+   changed, or an emergency. Nothing else on screen may be red. */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --paper: #e6eef0;
+  --sheet: #f7fafb;
+  --ink: #0a2a35;
+  --ink-soft: #48656f;
+  --line: #c2d2d7;
+  --calm: #0f4a5a;
+  --calm-soft: #cfe3e8;
+  --alert: #c8123f;
+  --alert-soft: #f9dce3;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --paper: #0b2630;
+  --sheet: #10323e;
+  --ink: #e6f2f4;
+  --ink-soft: #9dbac2;
+  --line: #265061;
+  --calm: #8fd3e0;
+  --calm-soft: #1b4756;
+  --alert: #ff6b8b;
+  --alert-soft: #4a1a2b;
+}
+
+/* The dark film itself: the same in both themes, and used by .film below. */
+.film {
+  --paper: #06222e;
+  --sheet: #0c303e;
+  --ink: #e6f2f4;
+  --ink-soft: #9dbac2;
+  --line: #235062;
+  --calm: #8fd3e0;
+  --calm-soft: #174353;
+  --alert: #ff6b8b;
+  --alert-soft: #4a1a2b;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-calm: var(--calm);
+  --color-calm-soft: var(--calm-soft);
+  --color-alert: var(--alert);
+  --color-alert-soft: var(--alert-soft);
+  --font-sans: var(--font-commissioner);
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
   body {
-    @apply bg-background text-foreground;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans), sans-serif;
   }
-  html {
-    @apply font-sans;
+  /* Flared strokes, like letters carved in stone. */
+  h1,
+  h2,
+  .carved {
+    font-variation-settings: "FLAR" 100, "VOLM" 100;
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--calm);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .btn {
+    border-radius: 10px;
+    padding: 0.75rem 1.25rem;
+    font-weight: 600;
+    transition: background-color 150ms, scale 100ms;
+  }
+  .btn:active {
+    scale: 0.97;
+  }
+  .btn:disabled {
+    opacity: 0.4;
+  }
+  .btn-main {
+    background: var(--calm);
+    color: var(--paper);
+  }
+  .btn-main:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--calm) 86%, var(--ink));
+  }
+  .btn-quiet {
+    box-shadow: inset 0 0 0 1.5px var(--line);
+  }
+  .btn-quiet:hover:not(:disabled) {
+    background: var(--calm-soft);
+  }
+  .field {
+    width: 100%;
+    min-width: 0;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: var(--sheet);
+    padding: 0.65rem 0.9rem;
+  }
+  .field::placeholder {
+    color: var(--ink-soft);
+  }
+
+  /* A slider with a large handle: easy to grab during a demonstration. */
+  .slider {
+    appearance: none;
+    height: 44px;
+    width: 100%;
+    background: linear-gradient(var(--line), var(--line)) center / 100% 4px no-repeat;
+    cursor: grab;
+  }
+  .slider:active {
+    cursor: grabbing;
+  }
+  .slider::-webkit-slider-thumb {
+    appearance: none;
+    height: 32px;
+    width: 32px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 6px solid var(--paper);
+    box-shadow: 0 0 0 2px var(--ink);
+  }
+  .slider::-moz-range-thumb {
+    height: 22px;
+    width: 22px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 6px solid var(--paper);
+    box-shadow: 0 0 0 2px var(--ink);
+  }
+
+  /* Epicurus: see components/Epicure.tsx */
+  .epicure {
+    --mask: color-mix(in oklab, var(--mood) 12%, var(--sheet));
+    --mood: var(--calm);
+    display: block;
+    overflow: visible;
+  }
+  .epicure[data-calm="false"] {
+    --mood: var(--alert);
+  }
+  .epicure-head {
+    fill: var(--mood);
+  }
+  .epicure-face {
+    fill: var(--mask);
+  }
+  .epicure-ink {
+    stroke: var(--mood);
+  }
+  .epicure-line {
+    stroke: var(--mask);
+  }
+  .epicure-mouth {
+    fill: var(--mask);
+    transform-origin: 100px 140px;
+  }
+  .epicure path {
+    transition: fill 350ms, stroke 350ms;
+  }
+  .epicure-when-calm,
+  .epicure-when-changed {
+    transition: opacity 200ms, transform 350ms cubic-bezier(0.3, 1.6, 0.6, 1);
+  }
+  .epicure[data-calm="false"] .epicure-when-calm,
+  .epicure[data-calm="true"] .epicure-when-changed {
+    opacity: 0;
+  }
+  .epicure[data-calm="false"] .epicure-mouth {
+    transform: scaleY(0.05);
+  }
+  /* One heartbeat: the head swells, and the pulse runs along the moustache. */
+  .epicure-alive {
+    animation: beat var(--beat) ease-out infinite;
+  }
+  .epicure-alive .epicure-trace {
+    stroke-dasharray: 100;
+    animation: trace var(--beat) linear infinite;
+  }
+
+  /* The wave that leaves the heart when the twin raises the alert. */
+  .wave {
+    animation: wave 1.5s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+  }
+}
+
+@keyframes beat {
+  0%, 45%, 100% { transform: scale(1); }
+  15% { transform: scale(1.045); }
+}
+@keyframes trace {
+  0% { stroke-dashoffset: 100; }
+  55%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes wave {
+  from { transform: translate(-50%, -50%) scale(0); opacity: 0.9; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

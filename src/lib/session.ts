@@ -15,6 +15,7 @@ export const INITIAL: Session = { hour: 0, running: false, messages: [], profile
 export type Action =
   | { type: "toggle" }
   | { type: "advance"; last: number; pauseAt: number }
+  | { type: "seek"; hour: number }
   | { type: "restart" }
   | { type: "send"; message: Omit<Message, "hour"> }
   | { type: "saveProfile"; id: string; profile: ProfileInput };
@@ -30,6 +31,8 @@ export function reduce(state: Session, action: Action): Session {
       const stop = hour === action.pauseAt || hour === action.last;
       return { ...state, hour, running: state.running && !stop };
     }
+    case "seek":
+      return { ...state, hour: action.hour, running: false };
     case "restart":
       return { ...state, hour: 0, running: false, messages: [] };
     case "send": {

@@ -6,7 +6,7 @@ import { DEFAULT_SCENARIO, KEYS, seeded, simulate, type Key, type Scenario } fro
 // The model must find this many unusual hours in a row before alerting.
 const HOURS_IN_A_ROW = 3;
 // And at least this many values must be far from the patient's own normal.
-const FAR = 2; // in standard deviations (usual spread of the patient)
+export const FAR = 2; // in standard deviations (usual spread of the patient)
 const MIN_FAR_VALUES = 2;
 
 export type Point = {

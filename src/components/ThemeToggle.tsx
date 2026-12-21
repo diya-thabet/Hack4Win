@@ -1,6 +1,8 @@
 "use client";
 
 // Light by default (easier on a projector); the choice is remembered.
+import { Moon, Sun } from "lucide-react";
+
 export function ThemeToggle() {
   function toggle() {
     const dark = document.documentElement.classList.toggle("dark");
@@ -12,12 +14,9 @@ export function ThemeToggle() {
   }
 
   return (
-    <button
-      onClick={toggle}
-      className="rounded-full border border-stone-300 px-4 py-2 hover:bg-stone-200 dark:border-white/15 dark:hover:bg-white/10"
-    >
-      <span className="dark:hidden">Mode sombre</span>
-      <span className="hidden dark:inline">Mode clair</span>
+    <button onClick={toggle} aria-label="Changer entre clair et sombre" className="rounded-[10px] p-2.5 text-ink-soft hover:text-ink">
+      <Moon className="size-5 dark:hidden" />
+      <Sun className="hidden size-5 dark:block" />
     </button>
   );
 }

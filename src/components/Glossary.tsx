@@ -1,27 +1,24 @@
 import { KEYS, LABELS } from "@/lib/patient";
-import { Card } from "./Card";
 
 const TERMS = [
   ...KEYS.map((key) => [LABELS[key].name, LABELS[key].help]),
-  ["NEWS2", "Score de l'hôpital : des points quand une mesure sort des limites prévues pour les adultes."],
+  ["Score de l'hôpital (NEWS2)", "Des points quand une mesure sort des limites prévues pour les adultes. Alerte urgente à partir de 5 points."],
   ["Jumeau numérique", "Copie informatique simplifiée du patient, qui connaît ses habitudes."],
   ["Isolation Forest", "Méthode d'apprentissage automatique qui repère des mesures inhabituelles pour ce patient."],
 ];
 
 export function Glossary() {
   return (
-    <Card className="text-sm">
-      <details>
-        <summary className="cursor-pointer font-semibold">Comprendre les termes</summary>
-        <dl className="mt-3 space-y-1">
-          {TERMS.map(([term, meaning]) => (
-            <div key={term}>
-              <dt className="inline font-medium">{term} : </dt>
-              <dd className="inline text-stone-700 dark:text-stone-300">{meaning}</dd>
-            </div>
-          ))}
-        </dl>
-      </details>
-    </Card>
+    <details className="border-t border-line pt-5">
+      <summary className="text-lg font-semibold">Comprendre les mots utilisés ici</summary>
+      <dl className="mt-4 grid gap-x-10 gap-y-4 sm:grid-cols-2">
+        {TERMS.map(([term, meaning]) => (
+          <div key={term}>
+            <dt className="font-semibold">{term}</dt>
+            <dd className="text-ink-soft">{meaning}</dd>
+          </div>
+        ))}
+      </dl>
+    </details>
   );
 }

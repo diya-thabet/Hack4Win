@@ -1,19 +1,57 @@
 "use client";
 
-// The patient's phone screen: few words, large buttons, one clear status.
+// The patient's phone screen: one face, few words, large buttons.
+import { HeartPulse, Phone, Smile, Thermometer, Wind } from "lucide-react";
 import { useMemo } from "react";
 import { Assistant } from "@/components/Assistant";
-import { Card } from "@/components/Card";
-import { Header } from "@/components/Header";
+import { Epicure } from "@/components/Epicure";
+import { Gauge } from "@/components/Gauge";
 import { Messages } from "@/components/Messages";
-import { StatusBanner } from "@/components/StatusBanner";
 import { format } from "@/lib/explain";
 import { EPISODE_HOURS, KEYS, LABELS } from "@/lib/patient";
 import { PATIENTS } from "@/lib/roster";
+import { alertedAt, buildTwin, type Point } from "@/lib/twin";
 import { useSession } from "@/lib/useSession";
-import { alertedAt, buildTwin } from "@/lib/twin";
 
-const FEELINGS = ["🙂 Je vais bien", "🤒 J'ai de la fièvre", "😣 J'ai mal", "😮‍💨 J'ai du mal à respirer"];
+const FEELINGS = [
+  { text: "Je vais bien", Icon: Smile },
+  { text: "J'ai de la fièvre", Icon: Thermometer },
+  { text: "J'ai mal", Icon: HeartPulse },
+  { text: "J'ai du mal à respirer", Icon: Wind },
+];
+
+function EmergencyCall({ strong }: { strong: boolean }) {
+  return (
+    <a
+      href="tel:190"
+      className={`btn flex items-center justify-center gap-3 border-2 border-alert text-lg ${strong ? "bg-alert text-paper" : "text-alert"}`}
+    >
+      <Phone className="size-5" aria-hidden /> Urgence : appeler le SAMU, 190
+    </a>
+  );
+}
+
+function MyMeasures({ point }: { point: Point }) {
+  return (
+    <section>
+      <h2 className="text-2xl font-bold">Mes mesures</h2>
+      <p className="mt-1 text-ink-soft">La zone au centre est votre habitude.</p>
+      <ul className="mt-4 space-y-4">
+        {KEYS.map((key) => (
+          <li key={key}>
+            <p className="flex items-baseline justify-between gap-3">
+              <span>{LABELS[key].name}</span>
+              <span className="text-lg font-bold tabular-nums">
+                {format(point.vitals[key])} <span className="text-sm font-medium text-ink-soft">{LABELS[key].unit}</span>
+              </span>
+            </p>
+            <Gauge z={point.z[key]} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 export default function PatientScreen() {
   const me = PATIENTS[0];
@@ -25,51 +63,35 @@ export default function PatientScreen() {
   const send = (text: string) => dispatch({ type: "send", message: { from: "patient", patientId: me.id, text } });
 
   return (
-    <div className="flex flex-1 flex-col bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100">
-      <Header />
-      <main className="mx-auto w-full max-w-md space-y-4 p-4">
-        <h1 className="text-2xl font-bold">Bonjour {(session.profiles[me.id] ?? me).name}</h1>
-        <StatusBanner
-          alert={alerting}
-          title={alerting ? "Vos mesures ont changé" : "Vos mesures sont habituelles"}
-          detail={alerting ? "Votre équipe soignante est prévenue. Dites-nous comment vous vous sentez." : "Continuez comme d'habitude."}
-        />
-        <a
-          href="tel:190"
-          className="block rounded-2xl bg-red-700 p-4 text-center text-xl font-bold text-white active:scale-95"
-        >
-          Urgence : appeler le SAMU 190
-        </a>
-        <Card>
-          <h2 className="font-semibold">Comment vous sentez-vous ?</h2>
-          <div className="mt-3 grid grid-cols-2 gap-3">
-            {FEELINGS.map((feeling) => (
-              <button
-                key={feeling}
-                onClick={() => send(feeling)}
-                className="min-h-20 rounded-2xl border border-stone-300 p-3 font-medium transition hover:bg-stone-100 active:scale-95 dark:border-white/15 dark:hover:bg-white/10"
-              >
-                {feeling}
+    <main className="mx-auto grid w-full max-w-5xl gap-x-20 gap-y-10 px-5 pt-2 pb-12 lg:grid-cols-[22rem_1fr] lg:pt-8">
+      <div className="space-y-6 lg:sticky lg:top-8 lg:self-start">
+        <Epicure calm={!alerting} pulse={point.vitals.hr} className="mx-auto w-48 lg:w-64" />
+        <div role={alerting ? "alert" : "status"} className="text-center">
+          <p className="text-ink-soft">Bonjour {(session.profiles[me.id] ?? me).name}</p>
+          <h1 className="mt-1 text-3xl leading-tight font-extrabold">
+            {alerting ? "Vos mesures ont changé" : "Votre corps va comme d'habitude"}
+          </h1>
+          <p className="mt-2 text-ink-soft">
+            {alerting ? "Votre équipe reçoit l'alerte. Dites-lui comment vous vous sentez." : "Rien à faire, continuez votre journée."}
+          </p>
+        </div>
+        <EmergencyCall strong={alerting} />
+      </div>
+      <div className="space-y-10">
+        <section>
+          <h2 className="text-2xl font-bold">Comment vous sentez-vous ?</h2>
+          <div className="mt-4 grid grid-cols-2 gap-3">
+            {FEELINGS.map(({ text, Icon }) => (
+              <button key={text} onClick={() => send(text)} className="btn btn-quiet flex min-h-24 flex-col items-start justify-between text-left">
+                <Icon className="size-6 text-calm" aria-hidden /> {text}
               </button>
             ))}
           </div>
-        </Card>
-        <Card>
-          <h2 className="font-semibold">Mes mesures</h2>
-          <ul className="mt-2 divide-y divide-stone-200 dark:divide-white/10">
-            {KEYS.map((key) => (
-              <li key={key} className="flex justify-between gap-3 py-2">
-                <span>{LABELS[key].name}</span>
-                <span className="font-semibold tabular-nums">
-                  {format(point.vitals[key])} {LABELS[key].unit}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Card>
+        </section>
         <Messages me="patient" messages={session.messages.filter((m) => m.patientId === me.id)} onSend={send} />
+        <MyMeasures point={point} />
         <Assistant />
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }

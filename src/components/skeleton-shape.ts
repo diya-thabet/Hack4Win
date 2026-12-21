@@ -5,13 +5,11 @@ type Vec = [number, number, number];
 const vec = (p: Vec) => new THREE.Vector3(...p);
 const UP = new THREE.Vector3(0, 1, 0);
 
-export function buildSkeleton() {
+export function buildSkeleton(bone: THREE.Material) {
   const group = new THREE.Group();
-  const bone = new THREE.MeshStandardMaterial({ color: 0xcdbfa3, roughness: 0.6 });
-  const dark = new THREE.MeshStandardMaterial({ color: 0x3f3a33 });
 
-  const add = (geometry: THREE.BufferGeometry, at: Vec, material = bone) => {
-    const mesh = new THREE.Mesh(geometry, material);
+  const add = (geometry: THREE.BufferGeometry, at: Vec) => {
+    const mesh = new THREE.Mesh(geometry, bone);
     mesh.position.set(...at);
     group.add(mesh);
     return mesh;
@@ -32,8 +30,8 @@ export function buildSkeleton() {
   function skull() {
     knob([0, 2.2, 0], 0.29).scale.set(0.95, 1.05, 1);
     add(new THREE.CapsuleGeometry(0.09, 0.14, 4, 12), [0, 1.93, 0.08]).rotation.z = Math.PI / 2;
-    for (const x of [-0.1, 0.1]) add(new THREE.SphereGeometry(0.075, 12, 10), [x, 2.17, 0.23], dark);
-    add(new THREE.ConeGeometry(0.035, 0.08, 8), [0, 2.06, 0.28], dark);
+    for (const x of [-0.1, 0.1]) add(new THREE.TorusGeometry(0.065, 0.018, 10, 24), [x, 2.17, 0.24]);
+    add(new THREE.ConeGeometry(0.03, 0.09, 8, 1, true), [0, 2.05, 0.27]);
   }
 
   function spineAndRibs() {

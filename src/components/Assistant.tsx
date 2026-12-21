@@ -3,6 +3,11 @@
 // Patient information assistant. It informs, it does not diagnose.
 import { useState } from "react";
 
+const SOURCES: Record<string, string> = {
+  live: "Réponse de l'IA Fanar, en direct",
+  saved: "Réponse préparée à l'avance",
+};
+
 export function Assistant() {
   const [prompt, setPrompt] = useState("");
   const [answer, setAnswer] = useState("");
@@ -33,26 +38,26 @@ export function Assistant() {
   }
 
   return (
-    <section className="rounded-2xl border border-stone-200 dark:border-white/10 bg-white dark:bg-white/5 p-5">
-      <h2 className="font-semibold">Assistant du patient</h2>
-      <p className="text-xs text-stone-600 dark:text-stone-400">Information et sensibilisation. Ne remplace pas un médecin.</p>
-      <form onSubmit={ask} className="mt-3 flex gap-2">
+    <section>
+      <h2 className="text-2xl font-bold">Une question sur votre santé ?</h2>
+      <p className="mt-1 text-ink-soft">L&apos;assistant explique, il ne remplace pas un médecin.</p>
+      <form onSubmit={ask} className="mt-4 flex gap-2">
         <input
           value={prompt}
           onChange={(event) => setPrompt(event.target.value)}
           placeholder="Pourquoi surveiller ma température ?"
           aria-label="Votre question"
-          className="min-w-0 flex-1 rounded-full border border-stone-300 dark:border-white/15 bg-white dark:bg-white/5 px-4 py-2 outline-none focus:border-amber-500"
+          className="field"
         />
-        <button disabled={busy} className="rounded-full bg-orange-700 text-white px-5 font-semibold hover:bg-orange-600 disabled:opacity-50">
-          {busy ? "..." : "Demander"}
+        <button disabled={busy} className="btn btn-main">
+          {busy ? "Réponse…" : "Demander"}
         </button>
       </form>
       {answer && (
-        <p aria-live="polite" className="mt-3 whitespace-pre-wrap leading-relaxed">
-          {answer}
-          {source && <span className="block text-right text-xs text-stone-500 dark:text-stone-400">{source}</span>}
-        </p>
+        <div aria-live="polite" className="mt-4">
+          <p className="max-w-[65ch] leading-relaxed whitespace-pre-wrap">{answer}</p>
+          {source && <p className="mt-2 text-sm text-ink-soft">{SOURCES[source] ?? source}</p>}
+        </div>
       )}
     </section>
   );
