@@ -1,7 +1,6 @@
 // Creates lasting demo accounts on this computer's database, and writes their
 // logins in COMPTES-DEMO.md (never committed). Run again to start afresh.
-import { randomInt } from "node:crypto";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { fr } from "../src/i18n/fr";
 import { DEMO_PATIENTS } from "../src/lib/roster";
 import { createUser, type Role } from "../src/server/accounts";
@@ -9,13 +8,10 @@ import { getDb, type Db } from "../src/server/db";
 import { createFile, inviteCode, joinWithCode } from "../src/server/patients";
 
 const FILE = "COMPTES-DEMO.md";
+// Easy to type on stage. Only for fictional people on this computer: see main().
+const PASSWORD = "123456";
 const words = fr.demoPatients;
 const mail = (who: string) => `${who}@epicurus.test`;
-
-function savedPassword() {
-  const saved = existsSync(FILE) ? readFileSync(FILE, "utf8").match(/epicurus-\d{6}/)?.[0] : undefined;
-  return saved ?? `epicurus-${randomInt(100000, 1000000)}`;
-}
 
 async function account(db: Db, who: string, name: string, role: Role, password: string) {
   const user = await createUser(db, { name, email: mail(who), password, role });
@@ -60,9 +56,8 @@ async function main() {
   const host = process.env.DATABASE_URL && new URL(process.env.DATABASE_URL).hostname;
   if (host !== "127.0.0.1" && host !== "localhost") throw new Error("Demo accounts are only for this computer's database. Run `pnpm db` first.");
   Object.assign(process.env, { NODE_ENV: "production", LOCAL_DB: "" }); // no silent switch to the built-in database
-  const password = savedPassword();
-  await seed(await getDb(), password);
-  writeFileSync(FILE, page(password));
+  await seed(await getDb(), PASSWORD);
+  writeFileSync(FILE, page(PASSWORD));
   console.log(`Five demo accounts are ready. Logins: ${FILE}`);
 }
 
