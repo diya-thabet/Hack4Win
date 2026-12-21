@@ -1,0 +1,62 @@
+"use server";
+
+// Doctor and patient actions. Arguments come from the browser, so each one is
+// cleaned here; the right to touch a file is checked in patients.ts.
+import type { ClockAction } from "@/lib/clock";
+import { validateProfile, type ProfileInput } from "@/lib/profile";
+import type { User } from "./accounts";
+import { getDb } from "./db";
+import * as patients from "./patients";
+import { newSeed } from "./secrets";
+import { currentUser } from "./session";
+
+async function me(): Promise<User> {
+  const user = await currentUser();
+  if (!user) throw new Error("Not logged in");
+  return user;
+}
+
+const text = (value: unknown) => (typeof value === "string" ? value : "");
+
+function cleanProfile(input: ProfileInput): ProfileInput | null {
+  const profile = {
+    name: text(input?.name), age: Number(input?.age), city: text(input?.city), context: text(input?.context), history: text(input?.history),
+  };
+  return Object.keys(validateProfile(profile)).length === 0 ? profile : null;
+}
+
+export async function createPatient(input: ProfileInput, complication: boolean) {
+  const profile = cleanProfile(input);
+  const user = await me();
+  if (!profile) return null;
+  return patients.createFile(await getDb(), user, profile, { seed: newSeed(), complication: complication === true });
+}
+
+export async function savePatient(id: string, input: ProfileInput) {
+  const profile = cleanProfile(input);
+  const user = await me();
+  return profile ? patients.updateFile(await getDb(), user, text(id), profile) : false;
+}
+
+export async function deletePatient(id: string) {
+  const user = await me();
+  return patients.deleteFile(await getDb(), user, text(id));
+}
+
+export async function createInvite(id: string) {
+  const user = await me();
+  return patients.inviteCode(await getDb(), user, text(id));
+}
+
+const CLOCK_ACTIONS = ["start", "pause", "restart", "seek"];
+
+export async function setClock(id: string, action: ClockAction) {
+  const user = await me();
+  if (!CLOCK_ACTIONS.includes(action?.type)) return null;
+  return patients.moveClock(await getDb(), user, text(id), action);
+}
+
+export async function send(id: string, message: string) {
+  const user = await me();
+  return patients.sendMessage(await getDb(), user, text(id), text(message));
+}

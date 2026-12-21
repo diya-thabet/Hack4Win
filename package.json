@@ -8,21 +8,25 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "tsc -p tsconfig.test.json && node --test \".test-build/tests/*.test.js\"",
+    "test": "node -e \"fs.rmSync('.test-build',{recursive:true,force:true})\" && tsc -p tsconfig.test.json && node --test \".test-build/tests/*.test.js\"",
     "check:secrets": "node scripts/check-secrets.mjs",
+    "db": "node scripts/db.mjs",
     "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "lucide-react": "^1.93.0",
-    "motion": "^15.0.3",
     "next": "16.5.2",
+    "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "three": "^0.187.0"
+    "three": "^0.187.0",
+    "uqr": "^0.1.3"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.187.0",

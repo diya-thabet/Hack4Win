@@ -9,7 +9,7 @@ A professor plays against the twin on their own phone.
 - As a jury member, I try to beat the twin.
 
 ## Specification
-- A QR code on screen opens `/formation`. The result shows my hour against the twin's.
+- A QR code on screen opens `/training`. The result shows my hour against the twin's.
 
 ## Acceptance criteria
 | Given | When | Then | Verified by |
@@ -17,7 +17,7 @@ A professor plays against the twin on their own phone.
 | the live site | two phones scan the code | both can play | Manual |
 
 ## Files
-- `src/app/formation/page.tsx`
+- `src/app/[lang]/(public)/training/Training.tsx`
 
 ## Risks and limits
 - Needs the live site address and Wi-Fi in the room.

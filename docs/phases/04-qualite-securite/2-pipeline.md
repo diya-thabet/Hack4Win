@@ -3,14 +3,14 @@
 **Status:** Done · **Owner:** Claude
 
 ## Context
-Three jobs in parallel, about a minute.
+Three jobs in parallel, about two minutes.
 
 ## User stories
 - As a team, a red run stops us before presenting a broken app.
 
 ## Specification
 - Checks: secret scan, dependency audit, lint, types, tests, build, smoke test.
-- Docker: Kubernetes files render, image builds, container answers, app runs on a `kind` cluster.
+- Docker: Kubernetes files render, image builds, the smoke test passes in the container, then on a `kind` cluster with its own PostgreSQL.
 - CodeQL: GitHub's code security scan. Third-party action pinned to a commit.
 
 ## Acceptance criteria

@@ -20,7 +20,8 @@ Rules from interface psychology, applied to every screen.
 - Large buttons on the patient screen (easier targets: Fitts's law).
 - Details shown when needed: alert reasons, glossary.
 - Animations are short and stop when the system asks for reduced motion (3D body).
-- Medical words explained in plain French.
+- Medical words explained where they appear, in the reader's language.
+- One subject per page; the menu never has more than six entries.
 
 ## Acceptance criteria
 | Given | When | Then | Verified by |
@@ -28,10 +29,10 @@ Rules from interface psychology, applied to every screen.
 | an alert | it is shown | a symbol and words say it, not only colour | Manual: browser check |
 
 ## Files
-- `src/components/Epicure.tsx`
+- `src/components/shared/Epicure.tsx`
 - `src/app/globals.css`
-- `src/components/SamePulse.tsx`
-- `src/components/Glossary.tsx`
+- `src/components/public/SamePulse.tsx`
+- `src/components/shared/Glossary.tsx`
 
 ## Risks and limits
 - Not tested with real users; do not claim it was.

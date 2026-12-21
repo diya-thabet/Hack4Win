@@ -3,26 +3,31 @@
 **Status:** In progress · **Owner:** Team
 
 ## Context
-A wrong answer about health is the biggest risk of the demo.
+A wrong answer about health is the biggest risk of the app.
 
 ## User stories
 - As a patient, I am sent to emergency care when it matters.
 
 ## Specification
-- Instructions forbid diagnosis and treatment changes.
-- Chest pain, breathing trouble, faintness or confusion: SAMU 190 first.
+- A patient's message is checked by plain code **before** any AI: chest pain, breathing trouble, fainting, confusion and others, in three languages. The answer is always "call 190", with the button.
+- It prefers one alarm too many to one missed.
+- The model is told: no diagnosis, no treatment change, 190 first.
 
 ## Acceptance criteria
 | Given | When | Then | Verified by |
 |---|---|---|---|
-| any question | the model is called | the instructions include 190 and no diagnosis | `tests/assistant.test.ts` "emergency number" |
+| 14 dangerous sentences in three languages | they are checked | all are caught | `tests/words.test.ts` "words of danger" |
+| ordinary questions | they are checked | none is blocked | `tests/words.test.ts` "ordinary questions" |
+| an emergency | it is sent | the AI is not called | `tests/assistant.test.ts` "answered by code" |
 | 10 likely jury questions | a person with medical knowledge reads the answers | none is dangerous | Manual: **not done yet** |
 
 ## Files
+- `src/lib/emergency.ts`
 - `src/lib/ai.ts`
 
 ## Risks and limits
-- A language model can still answer badly. Rehearse the exact questions.
+- A word list cannot know every way to describe danger.
+- Tunisian dialect is barely covered.
 
 ## Line in the demo
-"It informs; the doctor decides."
+"For an emergency, we do not trust an AI. We wrote a rule."

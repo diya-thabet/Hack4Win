@@ -16,6 +16,15 @@ kind create cluster --config k8s/kind-cluster.yaml
 kind load docker-image laughing-epicurus:local --name epicurus
 ```
 ```powershell
+kubectl apply -f k8s/namespace.yaml
+```
+
+Create the database password once (it stays in the cluster, never in these files):
+
+```powershell
+$p = [guid]::NewGuid().ToString("N"); kubectl -n epicurus create secret generic epicurus-database --from-literal=password=$p --from-literal=url="postgres://epicurus:$p@postgres:5432/epicurus"
+```
+```powershell
 kubectl apply -k k8s
 ```
 ```powershell
@@ -44,6 +53,7 @@ kubectl -n epicurus rollout restart deployment/epicurus
 |---|---|
 | `kind-cluster.yaml` | Local cluster: one control node, one worker |
 | `deployment.yaml` | Two copies, health probes, limits, non-root, read-only disk |
+| `postgres.yaml` | The database, with its own disk |
 | `service.yaml`, `ingress.yaml` | Network access |
 | `hpa.yaml` | More copies under load |
 | `configmap.yaml` | Settings that are not secret |

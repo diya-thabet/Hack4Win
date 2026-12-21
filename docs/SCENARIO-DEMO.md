@@ -5,12 +5,16 @@ Patient (fictional): M. Hédi, 67, back home in Monastir after an operation.
 | Time | Screen | What we say |
 |---|---|---|
 | 0:00-0:30 | Home: ask a professor to move the pulse slider | 62 beats is normal for Hédi, unusual for Youssef. Epicurus laughs for one, not for the other. Everyone has their own normal. |
-| 0:30-0:50 | Doctor screen, hour 0 | Hédi is home after an operation. Nobody measures him until the next visit. The twin knows his normal week. |
-| 0:50-1:20 | Press "Lancer les 48 heures"; it stops alone at hour 12 | The twin alerts. The hospital score still says 0 points. |
-| 1:20-1:40 | Scroll to "Ce qui a changé" | It says which values moved, and by how much. The doctor decides. |
-| 1:40-2:00 | Press "Continuer" until after hour 30 | Now the hospital score alerts too: 18 hours later, in this simulation. |
-| 2:00-2:25 | Patient screen in a second window: tap "J'ai de la fièvre" | The doctor sees it at once. |
-| 2:25-3:00 | Training screen | The same case becomes a lesson: would you have seen it in time? |
+| 0:30-0:50 | Press "Essayer comme médecin", open Hédi's file | Hédi is home after an operation. The twin knows his normal week. |
+| 0:50-1:20 | Press "Lancer les 48 heures"; it stops alone at hour 12 | The twin alerts. The hospital score still says 0. |
+| 1:20-1:35 | Scroll to "Ce qui a changé", tap an underlined word | It says what moved. Every medical word explains itself. |
+| 1:35-1:50 | Press "Continuer" until after hour 30 | Now the hospital score alerts too: 18 hours later, in this simulation. |
+| 1:50-2:20 | On the phone (already joined): tap "J'ai de la fièvre", then write "J'ai mal à la poitrine" to the assistant | The doctor's message counter moves. For danger, no AI: call 190. |
+| 2:20-2:30 | Change the language to Arabic | The same tool for every patient. |
+| 2:30-3:00 | Training page | The same case becomes a lesson: would you have seen it in time? |
+
+**Before going on stage:** start the demo, open Hédi's file, "Dossier", "Créer un code", scan it with the phone.
+The phone needs the live site. Without internet, use a private window on the laptop instead.
 
 ## What the app shows (checked by running it)
 

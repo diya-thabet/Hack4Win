@@ -16,5 +16,9 @@ Goal: the most impressive 3-minute demo for a mostly non-technical jury.
 - `DEMO_MODE=true` must always keep the whole demo working offline.
 - After hour 18: bug fixes and polish only.
 
-Layout: screens in `src/app/` (`medecin/`, `patient/`, `formation/`, home `page.tsx`), twin engine in
-`src/lib/` (`twin.ts`, `iforest.ts`, `news2.ts`), AI call in `src/lib/ai.ts`.
+Layout: pages in `src/app/[lang]/` (`(public)/`, `doctor/`, `patient/`), components in `src/components/`
+(`app/` logged in, `public/`, `twin/`, `shared/`), twin engine and AI in `src/lib/`, accounts and database in
+`src/server/`, every visible word in `src/i18n/` (fr, en, ar: add all three).
+
+Access rules live in the queries of `src/server/patients.ts`. Any new read or action on a patient goes through
+them and gets a line in `tests/access.test.ts`. Database: `pnpm db` (Docker).

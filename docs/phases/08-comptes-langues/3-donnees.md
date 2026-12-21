@@ -1,0 +1,37 @@
+# Database
+
+**Status:** Done · **Owner:** Claude
+
+## Context
+PostgreSQL keeps accounts, files and messages.
+
+## User stories
+- As a developer, I start the database with one command.
+- As a presenter, the demo works without internet.
+
+## Specification
+- On a laptop: `pnpm db` starts PostgreSQL in Docker, reachable from this computer only.
+- If Docker is off, the app uses PGlite: the same PostgreSQL, running inside the app.
+- Live site: the hosted database in `DATABASE_URL`. Without it the app refuses to start its private pages instead of losing data silently.
+- Tables are created at the first start. A lock stops two copies doing it together.
+- The simulation clock stores only its starting point, so nothing is written while it runs.
+
+## Acceptance criteria
+| Given | When | Then | Verified by |
+|---|---|---|---|
+| a doctor account | it is deleted | its files and messages go too | `tests/access.test.ts` "erases it" |
+| no database | Kubernetes asks if the app is ready | it answers no | `src/app/api/ready/route.ts` |
+| a real PostgreSQL in the cluster | the smoke test runs | it passes | CI "Docker image and Kubernetes" job |
+
+## Files
+- `src/server/db.ts`
+- `src/server/schema.ts`
+- `compose.yaml`
+- `scripts/db.mjs`
+
+## Risks and limits
+- No automatic backup in Docker or Kubernetes; a hosted database provides it.
+- Changing a table later needs a migration tool.
+
+## Line in the demo
+"The same database a hospital would use."

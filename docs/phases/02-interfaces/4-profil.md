@@ -6,24 +6,25 @@
 The subject asks to create a digital profile.
 
 ## User stories
-- As a doctor, I correct a patient's details.
+- As a doctor, I create a patient and correct their details.
 
 ## Specification
-- Edit name, age, city, situation, past health problems. Kept in the browser.
+- Name, age, city, situation, past health problems. Saved in the database.
+- A new patient gets a simulated sensor: stable, or with a complication.
 
 ## Acceptance criteria
 | Given | When | Then | Verified by |
 |---|---|---|---|
-| an empty name or age 200 | I save | the form says what is wrong | `tests/patients.test.ts` "believable age" |
-| an edited profile | the simulation restarts | the edit stays | `tests/session.test.ts` "restart" |
+| an empty name or age 130 | I save | the form says what is wrong | `tests/patients.test.ts` "believable age" |
+| another doctor | they change the profile | it is refused | `tests/access.test.ts` "another doctor" |
 
 ## Files
-- `src/components/ProfileCard.tsx`
-- `src/components/ProfileForm.tsx`
+- `src/components/app/ProfileForm.tsx`
+- `src/components/app/NewPatient.tsx`
 - `src/lib/profile.ts`
 
 ## Risks and limits
-- Editing existing patients only; adding a new one is not built.
+- The twin of a new patient learns from simulated data.
 
 ## Line in the demo
 "Each twin starts with a profile."

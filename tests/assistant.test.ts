@@ -1,13 +1,14 @@
 // The assistant must stay safe and must never break the demo.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { generate, type Source } from "../src/lib/ai";
+import { getDict, LANGS, type Lang } from "../src/i18n";
+import { answer } from "../src/lib/ai";
 
-async function ask(prompt: string) {
-  let source: Source | undefined;
+async function ask(content: string, lang: Lang = "fr", reader: "patient" | "doctor" = "patient") {
+  const { source, words } = await answer([{ role: "user", content }], lang, reader);
   let text = "";
-  for await (const part of generate(prompt, (s) => (source = s))) text += part;
-  return { source, text };
+  for await (const word of words) text += word;
+  return { source, text: text.trim() };
 }
 
 function setup(reply: () => Response) {
@@ -28,16 +29,26 @@ test("demo mode never calls the AI", async () => {
   assert.equal(calls.length, 0);
 });
 
-test("the instructions give Tunisia's emergency number and forbid diagnosis", async () => {
-  const calls = setup(() => Response.json({ choices: [{ message: { content: "Bonjour" } }] }));
-  assert.equal((await ask("Bonjour")).source, "live");
-  assert.match(calls[0], /SAMU au 190/);
-  assert.match(calls[0], /tu ne poses pas de diagnostic/);
+test("a patient's emergency is answered by code, without the AI", async () => {
+  const calls = setup(() => new Response("{}"));
+  for (const [lang, text] of [["fr", "J'ai mal à la poitrine"], ["en", "I can't breathe"], ["ar", "ألم في الصدر"]] as const) {
+    assert.deepEqual(await ask(text, lang), { source: "safety", text: getDict(lang).chat.emergency });
+    assert.match(getDict(lang).chat.emergency, /190/);
+  }
+  assert.equal(calls.length, 0);
 });
 
-test("if the AI fails, a saved answer is shown", async () => {
+test("the instructions give the language, Tunisia's emergency number, and forbid diagnosis", async () => {
+  const calls = setup(() => Response.json({ choices: [{ message: { content: "ok" } }] }));
+  for (const lang of LANGS) assert.equal((await ask("Bonjour", lang)).source, "live");
+  assert.match(calls[2], /en arabe/);
+  for (const call of calls) {
+    assert.match(call, /SAMU au 190/);
+    assert.match(call, /tu ne poses pas de diagnostic/);
+  }
+});
+
+test("if the AI fails, a saved answer in the right language is shown", async () => {
   setup(() => new Response("error", { status: 500 }));
-  const { source, text } = await ask("Mon pouls est rapide");
-  assert.equal(source, "saved");
-  assert.match(text, /pouls/);
+  assert.deepEqual(await ask("My pulse is fast", "en"), { source: "saved", text: getDict("en").savedAnswers.hr });
 });

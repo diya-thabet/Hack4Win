@@ -1,40 +1,42 @@
-import { demoAnswer } from "./demo";
+// The assistant. Order matters: danger first (no AI), then Fanar, then a saved
+// answer so the screen never stays empty.
+import { getDict, type Lang } from "../i18n";
+import { savedAnswer } from "./demo";
+import { isEmergency } from "./emergency";
 
-// Fanar (Qatar, QCRI): OpenAI-compatible API.
+// Fanar (Qatar, QCRI): OpenAI-compatible API, strong in Arabic.
 const URL = "https://api.fanar.qa/v1/chat/completions";
 const MODEL = "Fanar";
-const SYSTEM_PROMPT =
-  "Tu es l'assistant d'information d'un patient suivi à domicile. Réponds en français simple, en quelques phrases. " +
-  "Tu informes et sensibilises : tu ne poses pas de diagnostic et tu ne modifies pas de traitement. " +
-  "En cas de symptôme inquiétant, dis de contacter un médecin. " +
-  "Le patient vit en Tunisie. Pour une douleur à la poitrine, une difficulté à respirer, un malaise ou une confusion, " +
-  "commence par dire d'appeler immédiatement le SAMU au 190. Ne cite aucun autre numéro d'urgence.";
 const TIMEOUT_MS = 10000;
 
-export type Source = "live" | "saved";
+export type ChatMessage = { role: "user" | "assistant"; content: string };
+export type Source = "live" | "saved" | "safety";
+type Reader = "patient" | "doctor";
 
-// Saved answers arrive word by word so they look like a live reply.
-async function* typed(text: string) {
-  for (const word of text.split(" ")) {
-    await new Promise((resolve) => setTimeout(resolve, 30));
-    yield word + " ";
-  }
+const LANGUAGE: Record<Lang, string> = { fr: "français", en: "anglais", ar: "arabe standard simple" };
+const READER: Record<Reader, string> = {
+  patient: "Tu es l'assistant d'information d'un patient suivi à domicile en Tunisie.",
+  doctor: "Tu aides un médecin en Tunisie à expliquer des notions médicales à ses patients avec des mots simples.",
+};
+
+export function systemPrompt(lang: Lang, reader: Reader) {
+  return (
+    `${READER[reader]} Réponds toujours en ${LANGUAGE[lang]}, avec des mots simples, en quelques phrases, sans mise en forme. ` +
+    "Tu informes et sensibilises : tu ne poses pas de diagnostic et tu ne modifies pas de traitement. " +
+    "En cas de symptôme inquiétant, dis de contacter un médecin. " +
+    "Pour une douleur à la poitrine, une difficulté à respirer, un malaise ou une confusion, " +
+    "commence par dire d'appeler immédiatement le SAMU au 190. Ne cite aucun autre numéro d'urgence."
+  );
 }
 
-async function askFanar(prompt: string): Promise<string | null> {
+async function askFanar(messages: ChatMessage[], system: string): Promise<string | null> {
   const key = process.env.FANAR_API_KEY;
   if (process.env.DEMO_MODE === "true" || !key) return null;
   try {
     const response = await fetch(URL, {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: MODEL,
-        messages: [
-          { role: "system", content: SYSTEM_PROMPT },
-          { role: "user", content: prompt },
-        ],
-      }),
+      body: JSON.stringify({ model: MODEL, messages: [{ role: "system", content: system }, ...messages] }),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     if (!response.ok) throw new Error(`Fanar answered ${response.status}`);
@@ -46,9 +48,18 @@ async function askFanar(prompt: string): Promise<string | null> {
   }
 }
 
-// onSource is called before the first words, so the screen can show which it is.
-export async function* generate(prompt: string, onSource: (source: Source) => void): AsyncGenerator<string> {
-  const live = await askFanar(prompt);
-  onSource(live ? "live" : "saved");
-  yield* typed(live ?? demoAnswer(prompt));
+// Answers arrive word by word: easier to follow than a block of text.
+async function* typed(text: string): AsyncGenerator<string> {
+  for (const word of text.split(" ")) {
+    await new Promise((resolve) => setTimeout(resolve, 25));
+    yield word + " ";
+  }
+}
+
+export async function answer(messages: ChatMessage[], lang: Lang, reader: Reader): Promise<{ source: Source; words: AsyncGenerator<string> }> {
+  const dict = getDict(lang);
+  const question = messages[messages.length - 1].content;
+  if (reader === "patient" && isEmergency(question)) return { source: "safety", words: typed(dict.chat.emergency) };
+  const live = await askFanar(messages, systemPrompt(lang, reader));
+  return { source: live ? "live" : "saved", words: typed(live ?? savedAnswer(question, dict)) };
 }

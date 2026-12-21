@@ -7,14 +7,6 @@ export const EPISODE_HOURS = 48;
 export const KEYS = ["hr", "rr", "temp", "spo2", "sbp"] as const;
 export type Key = (typeof KEYS)[number];
 
-export const LABELS: Record<Key, { name: string; unit: string; help: string }> = {
-  hr: { name: "Cœur (pouls)", unit: "/min", help: "Nombre de battements du cœur par minute." },
-  rr: { name: "Respiration", unit: "/min", help: "Nombre de respirations par minute." },
-  temp: { name: "Température", unit: "°C", help: "Chaleur du corps." },
-  spo2: { name: "Oxygène (SpO₂)", unit: "%", help: "Part d'oxygène transportée par le sang, mesurée au doigt." },
-  sbp: { name: "Tension", unit: "mmHg", help: "Pression du sang quand le cœur se contracte (tension systolique)." },
-};
-
 const NORMAL: Record<Key, number> = { hr: 62, rr: 14, temp: 36.6, spo2: 98, sbp: 135 };
 const NOISE: Record<Key, number> = { hr: 3, rr: 0.8, temp: 0.15, spo2: 0.6, sbp: 4 };
 

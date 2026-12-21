@@ -10,7 +10,7 @@ The same case as a lesson.
 - As a professor, I get a discussion question.
 
 ## Specification
-- `/formation`: hints hidden until done; correction shows student, twin and NEWS2 hours.
+- `/training`: hints hidden until done; correction shows student, twin and NEWS2 hours.
 
 ## Acceptance criteria
 | Given | When | Then | Verified by |
@@ -19,8 +19,8 @@ The same case as a lesson.
 | an answer at hour 15 | the correction shows | it says after the twin, before the score | Manual: browser, checked 21/12 |
 
 ## Files
-- `src/app/formation/page.tsx`
-- `src/components/Correction.tsx`
+- `src/app/[lang]/(public)/training/Training.tsx`
+- `src/components/public/Correction.tsx`
 - `src/lib/verdict.ts`
 
 ## Risks and limits

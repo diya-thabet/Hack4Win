@@ -30,6 +30,9 @@ spec:
             - configMapRef:
                 name: epicurus
           env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: { name: epicurus-database, key: url }
             # Optional: without it the assistant uses its saved answers.
             - name: FANAR_API_KEY
               valueFrom:
@@ -38,7 +41,7 @@ spec:
                   key: FANAR_API_KEY
                   optional: true
           readinessProbe:
-            httpGet: { path: /api/health, port: http }
+            httpGet: { path: /api/ready, port: http }
             periodSeconds: 5
           livenessProbe:
             httpGet: { path: /api/health, port: http }

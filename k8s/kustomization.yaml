@@ -4,6 +4,7 @@ namespace: epicurus
 resources:
   - namespace.yaml
   - configmap.yaml
+  - postgres.yaml
   - deployment.yaml
   - service.yaml
   - ingress.yaml

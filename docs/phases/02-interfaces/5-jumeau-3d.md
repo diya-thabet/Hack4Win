@@ -22,10 +22,10 @@ The twin made visible.
 | reduced motion | the screen opens | the body does not move | Manual: system setting, not yet checked |
 
 ## Files
-- `src/components/Body3D.tsx`
-- `src/components/body3d-scene.ts`
-- `src/components/skeleton-shape.ts`
-- `src/components/TwinBody.tsx`
+- `src/components/twin/Body3D.tsx`
+- `src/components/twin/body3d-scene.ts`
+- `src/components/twin/skeleton-shape.ts`
+- `src/components/twin/TwinBody.tsx`
 
 ## Risks and limits
 - Simplified drawing, not an anatomy lesson.
