@@ -35,6 +35,43 @@ Then write the demo script **before any code**:
 3. One or two more screens (60 s).
 4. Impact and next steps (30 s).
 
+## No AI slop
+
+The jury has seen plenty of generic AI projects. Ours has to look made for one
+real problem.
+
+| Slop | What we do instead |
+|---|---|
+| "Revolutionary AI-powered platform" | One plain sentence: who it helps and how |
+| A chatbot added because AI is trendy | AI only where it does a task the user can see |
+| Purple gradients, glowing cards, emoji icons | Colors and style taken from the subject |
+| Fake names like John Doe, random numbers | Realistic local data: Tunisian names, ISET courses, dinars |
+| Ten half-working features | One flow that works from start to end |
+| Invented statistics on slides | A number with its source, or no number |
+| Text nobody on the team has read | Every word on screen and slides is read and fixed by one of us |
+
+Test before the pitch: could this screen belong to any other project? If yes,
+change it.
+
+## Be ready for any subject
+
+The subject may not be about AI at all. Find the closest type, then build that.
+
+| If the subject is | Build | Wow moment |
+|---|---|---|
+| A management system (students, rooms, stock, requests) | List, add form, detail page, dashboard | An action on a phone updates the big screen |
+| Digitizing a paper process | Online request, status tracking, approval | Days of paperwork done in 1 minute, live |
+| AI or intelligent system | One input, one clear AI result, with an explanation | It handles the jury's own example |
+| Data or decision support | Dashboard with filters and alerts | It points out a problem before someone asks |
+| Public service or social topic | Simple mobile page, map or QR code | The jury scans a QR code and tries it |
+| IoT or smart campus, with no hardware | Simulated sensors and a live dashboard | A sensor value changes and an alert appears |
+
+For any type:
+- Start with fake data in a file. Add a database (Supabase) only if the demo
+  needs data shared between devices.
+- Skip login unless the story needs two roles; then use a "view as" switch.
+- Tell the jury honestly what is simulated if they ask.
+
 ## Timeline
 
 | Hours | Work | Done when |

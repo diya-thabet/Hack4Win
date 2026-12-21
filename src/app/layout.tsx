@@ -13,16 +13,25 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Hack4Win",
-  description: "Our hackathon project",
+  title: "Laughing Epicurus",
+  description: "Jumeau numérique de suivi et de prévention en santé",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="fr"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        {/* Apply the saved theme before the page is drawn, to avoid a flash. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: 'try{if(localStorage.theme==="dark")document.documentElement.classList.add("dark")}catch(e){}',
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

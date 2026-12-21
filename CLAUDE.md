@@ -4,6 +4,9 @@
 
 Goal: the most impressive 3-minute demo for a mostly non-technical jury.
 
+- No AI slop: plain specific wording, realistic local data, a design that fits
+  the subject, no invented statistics. See `PLAYBOOK.md`.
+- AI is optional: add it only if the subject or the story needs it.
 - Build only what the demo script shows. Fake the rest with seeded data.
 - One main "wow moment". It gets built first and polished most.
 - No unit tests, no refactoring, no new library without a clear demo reason.
@@ -13,5 +16,5 @@ Goal: the most impressive 3-minute demo for a mostly non-technical jury.
 - `DEMO_MODE=true` must always keep the whole demo working offline.
 - After hour 18: bug fixes and polish only.
 
-Layout: UI in `src/app/page.tsx`, AI call in `src/lib/ai.ts`, saved answers in
-`src/lib/demo.ts`, API in `src/app/api/`.
+Layout: screens in `src/app/` (`page.tsx` follow-up, `formation/` training), twin engine in
+`src/lib/` (`twin.ts`, `iforest.ts`, `news2.ts`), AI call in `src/lib/ai.ts`.

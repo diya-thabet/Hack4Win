@@ -1,4 +1,4 @@
-# Hack4Win
+# Laughing Epicurus
 
 ## Run it
 
