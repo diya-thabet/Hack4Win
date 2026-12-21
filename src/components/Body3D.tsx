@@ -41,7 +41,7 @@ export default function Body3D({ point, fallback }: { point: Point; fallback: Re
   if (failed) return fallback;
   return (
     <figure>
-      <div ref={host} className="mx-auto h-72 w-full" role="img" aria-label="Jumeau numérique du patient en 3D" />
+      <div ref={host} className="mx-auto h-96 w-full" role="img" aria-label="Jumeau numérique du patient en 3D" />
       <figcaption className="text-center text-xs text-stone-500">Cœur et poumons au rythme mesuré</figcaption>
     </figure>
   );
