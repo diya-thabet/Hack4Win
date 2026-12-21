@@ -12,6 +12,7 @@
     "check:secrets": "node scripts/check-secrets.mjs",
     "db": "node scripts/db.mjs",
     "demo": "node scripts/demo.mjs",
+    "seed": "tsc -p tsconfig.test.json && node --env-file=.env.local .test-build/scripts/seed.js",
     "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
