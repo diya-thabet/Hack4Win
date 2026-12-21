@@ -32,7 +32,7 @@ export function LiveProvider({ user, initial, children }: { user: User; initial:
       const next: Live = await response.json();
       if (id !== watched.current) return; // the screen changed meanwhile
       skew.current = next.now - Date.now();
-      setNow(next.now);
+      setNow((time) => Math.max(time, next.now)); // a slow network never moves the clock back
       setLive(next);
       setOffline(false);
     } catch {
@@ -59,7 +59,7 @@ export function LiveProvider({ user, initial, children }: { user: User; initial:
   const moving = files.some((file) => file.running);
   useEffect(() => {
     if (!moving) return;
-    const timer = setInterval(() => setNow(Date.now() + skew.current), HOUR_MS / 2);
+    const timer = setInterval(() => setNow((time) => Math.max(time, Date.now() + skew.current)), HOUR_MS / 2);
     return () => clearInterval(timer);
   }, [moving]);
 

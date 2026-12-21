@@ -19,14 +19,17 @@ test("the clock stops at the alert, then goes to the end", () => {
 test("words of danger are found in the three languages", () => {
   const danger = [
     "J'ai une douleur dans la poitrine", "j'ai mal à la poitrine", "Je n'arrive pas à respirer", "J'ai du mal à respirer", "je me suis évanoui",
+    "douleur thoracique", "je respire mal", "respiration difficile", "je suis essoufflé", "crise cardiaque", "infarctus", "je manque d'air",
+    "shortness of breath", "I'm short of breath", "I can't catch my breath", "breathing is difficult", "I passed out",
+    "ذبحة صدرية", "نوبة قلبية", "ضيق تنفس", "لا أستطيع التنفس",
     "I have chest pain", "my chest hurts", "I can't breathe", "I have trouble breathing", "I feel confused",
     "لديّ ألم في الصدر", "أتنفّس بصعوبة", "عندي ضيق في التنفس", "أشعر بوجع في القلب",
   ];
-  for (const text of danger) assert.ok(isEmergency(text), text);
+  assert.deepEqual(danger.filter((text) => !isEmergency(text)), []);
 });
 
 test("ordinary questions reach the assistant, including every suggestion", () => {
-  const calm = ["Pourquoi mon pouls monte ?", "What is a normal temperature?", "ما هو النبض الطبيعي؟", "Quel est le rythme normal du cœur ?"];
+  const calm = ["Pourquoi mon pouls monte ?", "What is a normal temperature?", "ما هو النبض الطبيعي؟", "Quel est le rythme normal du cœur ?", "Combien de fois respire-t-on par minute ?", "How does breathing work?", "What is a cardiac rhythm?", "J'ai mal au genou"];
   for (const lang of LANGS) calm.push(...getDict(lang).chat.patientIdeas, ...getDict(lang).chat.doctorIdeas);
   for (const text of calm) assert.ok(!isEmergency(text), text);
 });

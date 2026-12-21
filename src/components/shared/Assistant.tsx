@@ -1,11 +1,11 @@
 "use client";
 
 // The AI conversation. It informs, it does not diagnose. Nothing is stored.
-import { Phone } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useWords } from "@/i18n/client";
 import type { ChatMessage, Source } from "@/lib/ai";
 import type { Role } from "@/server/accounts";
+import { EmergencyCall } from "./Emergency";
 import { Epicure } from "./Epicure";
 
 type Line = ChatMessage & { source?: Source; failed?: boolean };
@@ -41,9 +41,9 @@ function Bubble({ line }: { line: Line }) {
       <div>
         <p className="text-lg leading-relaxed whitespace-pre-wrap">{line.content || `${t.chat.thinking}…`}</p>
         {line.source === "safety" && (
-          <a href="tel:190" className="btn mt-3 inline-flex items-center gap-2 bg-alert text-paper">
-            <Phone className="size-5" aria-hidden /> {t.patient.emergency}
-          </a>
+          <p className="mt-3">
+            <EmergencyCall />
+          </p>
         )}
         {line.source && <p className="mt-1 text-sm text-ink-soft">{t.chat[line.source]}</p>}
       </div>

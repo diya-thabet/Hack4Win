@@ -1,13 +1,15 @@
 "use client";
 
 // The patient's space: one face, few words, large buttons.
-import { HeartPulse, Phone, Smile, Thermometer, Wind } from "lucide-react";
+import { HeartPulse, Smile, Thermometer, Wind } from "lucide-react";
 import { useState } from "react";
 import { useWords } from "@/i18n/client";
+import { isEmergency } from "@/lib/emergency";
 import { KEYS } from "@/lib/patient";
 import { level } from "@/lib/reading";
 import { join, type FormProblem } from "@/server/auth-actions";
 import { send } from "@/server/file-actions";
+import { EmergencyCall, EmergencyNotice } from "../shared/Emergency";
 import { Epicure } from "../shared/Epicure";
 import { Field } from "../shared/Field";
 import { Messages } from "../shared/Messages";
@@ -53,8 +55,10 @@ function Feelings() {
   const { file } = useFile();
   const { refresh } = useLive();
   const [note, setNote] = useState("");
+  const [danger, setDanger] = useState(false);
 
   async function tell(text: string) {
+    setDanger(isEmergency(text)); // at once, even if the network is slow
     const ok = await send(file.id, text).catch(() => false);
     setNote(ok ? fill(t.patient.sent, { text }) : t.errors.unavailable);
     await refresh();
@@ -70,6 +74,7 @@ function Feelings() {
           </button>
         ))}
       </div>
+      {danger && <EmergencyNotice />}
       <p role="status" className="mt-4 min-h-6 font-medium">{note}</p>
     </section>
   );
@@ -88,9 +93,9 @@ export function PatientToday() {
           <h1 className="page-title mt-1">{calm ? t.patient.calm : t.patient.changed}</h1>
           <p className="mt-2 text-lg text-ink-soft">{calm ? t.patient.calmText : t.patient.changedText}</p>
         </div>
-        <a href="tel:190" className={`btn mt-6 inline-flex items-center gap-3 border-2 border-alert text-lg ${calm ? "text-alert" : "bg-alert text-paper"}`}>
-          <Phone className="size-5" aria-hidden /> {t.patient.emergency}
-        </a>
+        <p className="mt-6">
+          <EmergencyCall strong={!calm} />
+        </p>
       </div>
       <Feelings />
     </div>

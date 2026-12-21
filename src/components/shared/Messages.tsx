@@ -4,9 +4,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useWords } from "@/i18n/client";
 import { formatTime } from "@/i18n/format";
+import { isEmergency } from "@/lib/emergency";
 import { send } from "@/server/file-actions";
 import type { Message } from "@/server/patients";
 import { useLive, type FileNow } from "../app/Live";
+import { EmergencyNotice } from "./Emergency";
 
 function Conversation({ messages }: { messages: Message[] }) {
   const { t, lang } = useWords();
@@ -35,9 +37,10 @@ function Conversation({ messages }: { messages: Message[] }) {
 
 export function Messages({ file, suggestion = "" }: { file: FileNow; suggestion?: string }) {
   const { t } = useWords();
-  const { messages, watch, refresh } = useLive();
+  const { user, messages, watch, refresh } = useLive();
   const [text, setText] = useState("");
   const [failed, setFailed] = useState(false);
+  const [danger, setDanger] = useState(false);
   const { id } = file;
 
   useEffect(() => {
@@ -49,6 +52,7 @@ export function Messages({ file, suggestion = "" }: { file: FileNow; suggestion?
     event.preventDefault();
     const message = text.trim() || suggestion;
     if (!message) return;
+    setDanger(user.role === "patient" && isEmergency(message));
     const ok = await send(id, message).catch(() => false);
     setFailed(!ok);
     if (ok) setText("");
@@ -69,6 +73,7 @@ export function Messages({ file, suggestion = "" }: { file: FileNow; suggestion?
         />
         <button className="btn btn-main">{t.common.send}</button>
       </form>
+      {danger && <EmergencyNotice />}
       {failed && <p role="alert" className="mt-2 text-alert">{t.errors.unavailable}</p>}
       <p className="mt-3 text-sm text-ink-soft">{t.messages.notUrgent}</p>
     </section>

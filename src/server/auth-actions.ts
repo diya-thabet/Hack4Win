@@ -80,6 +80,9 @@ export async function logout() {
 /** A private copy of the demo for each visitor, with its own three patients. */
 export async function startDemo(form: FormData) {
   const lang = langOf(form.get("lang"));
+  // Back to a demo already open: its patient's phone stays connected.
+  const current = await currentUser();
+  if (current?.sandbox && current.role === "doctor") redirect(`/${lang}/doctor`);
   const db = await getDb();
   if (!(await allowAttempt(db, `demo:${await visitorAddress()}`, 100, MINUTES))) redirect(`/${lang}/login`);
   const words = getDict(lang).demoPatients;

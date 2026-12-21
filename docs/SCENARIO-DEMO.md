@@ -10,10 +10,12 @@ Patient (fictional): M. Hédi, 67, back home in Monastir after an operation.
 | 1:20-1:35 | Scroll to "Ce qui a changé", tap an underlined word | It says what moved. Every medical word explains itself. |
 | 1:35-1:50 | Press "Continuer" until after hour 30 | Now the hospital score alerts too: 18 hours later, in this simulation. |
 | 1:50-2:20 | On the phone (already joined): tap "J'ai de la fièvre", then write "J'ai mal à la poitrine" to the assistant | The doctor's message counter moves. For danger, no AI: call 190. |
-| 2:20-2:30 | Change the language to Arabic | The same tool for every patient. |
+| 2:20-2:30 | On Hédi's summary, change the language to Arabic | The same tool for every patient. |
 | 2:30-3:00 | Training page | The same case becomes a lesson: would you have seen it in time? |
 
 **Before going on stage:** start the demo, open Hédi's file, "Dossier", "Créer un code", scan it with the phone.
+Then press the round arrow to put Hédi back at hour 0. **Do not log out on either device**: "Essayer comme médecin"
+returns to the same demo, but a demo patient who logs out cannot come back (make a new demo and scan again).
 The phone needs the live site. Without internet, use a private window on the laptop instead.
 
 ## What the app shows (checked by running it)
