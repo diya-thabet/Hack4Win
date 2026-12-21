@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: epicurus
+spec:
+  selector:
+    app: epicurus
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

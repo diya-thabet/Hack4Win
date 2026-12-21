@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  // Set by the Dockerfile only: a small self-contained server for the image.
+  output: process.env.BUILD_STANDALONE === "true" ? "standalone" : undefined,
   async headers() {
     return [
       {

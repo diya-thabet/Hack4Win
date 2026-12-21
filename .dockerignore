@@ -1,0 +1,10 @@
+# Never put keys in the image.
+.env*
+.git
+.github
+.next
+.test-build
+node_modules
+docs
+k8s
+*.md

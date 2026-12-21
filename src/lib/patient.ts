@@ -1,13 +1,5 @@
-// Fictional patient and simulated readings, one per hour.
+// Fictional patients and simulated readings, one per hour.
 import type { Vitals } from "./news2";
-
-export const PATIENT = {
-  name: "M. Hédi B.",
-  age: 67,
-  city: "Monastir",
-  context: "Retour à domicile après une opération abdominale",
-  history: "Hypertension traitée, ancien fumeur",
-};
 
 export const BASELINE_HOURS = 7 * 24;
 export const EPISODE_HOURS = 48;
@@ -54,14 +46,24 @@ function between(a: Record<Key, number>, b: Record<Key, number>, t: number) {
   return Object.fromEntries(KEYS.map((k) => [k, a[k] + (b[k] - a[k]) * t])) as Record<Key, number>;
 }
 
-export function simulate() {
-  const random = seeded(2026);
-  const baseline = Array.from({ length: BASELINE_HOURS }, () => reading(NORMAL, random));
-  const episode = Array.from({ length: EPISODE_HOURS + 1 }, (_, hour) =>
-    reading(
-      hour <= 24 ? between(NORMAL, AT_24H, hour / 24) : between(AT_24H, AT_48H, (hour - 24) / 24),
-      random,
-    ),
-  );
+export type Scenario = {
+  seed: number;
+  complication: boolean;
+  /** This patient's own resting values, when they differ from the default. */
+  normal?: Partial<Record<Key, number>>;
+};
+
+export const DEFAULT_SCENARIO: Scenario = { seed: 2026, complication: true };
+
+export function simulate({ seed, complication, normal }: Scenario = DEFAULT_SCENARIO) {
+  const random = seeded(seed);
+  const usual = { ...NORMAL, ...normal };
+  const target = (hour: number) => {
+    if (!complication) return usual;
+    if (hour <= 24) return between(usual, AT_24H, hour / 24);
+    return between(AT_24H, AT_48H, (hour - 24) / 24);
+  };
+  const baseline = Array.from({ length: BASELINE_HOURS }, () => reading(usual, random));
+  const episode = Array.from({ length: EPISODE_HOURS + 1 }, (_, hour) => reading(target(hour), random));
   return { baseline, episode };
 }

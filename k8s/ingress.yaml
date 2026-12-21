@@ -1,0 +1,17 @@
+# Needs an ingress controller in the cluster.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: epicurus
+spec:
+  rules:
+    - host: epicurus.localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: epicurus
+                port:
+                  name: http

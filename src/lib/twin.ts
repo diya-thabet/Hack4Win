@@ -1,7 +1,7 @@
 // The twin: learns this patient's normal, then judges each new reading.
 import { trainForest } from "./iforest";
 import { news2, type Vitals } from "./news2";
-import { KEYS, seeded, simulate, type Key } from "./patient";
+import { DEFAULT_SCENARIO, KEYS, seeded, simulate, type Key, type Scenario } from "./patient";
 
 // The model must find this many unusual hours in a row before alerting.
 const HOURS_IN_A_ROW = 3;
@@ -18,8 +18,8 @@ export type Point = {
   news: ReturnType<typeof news2>;
 };
 
-export function buildTwin() {
-  const { baseline, episode } = simulate();
+export function buildTwin(scenario: Scenario = DEFAULT_SCENARIO) {
+  const { baseline, episode } = simulate(scenario);
 
   const stats = Object.fromEntries(
     KEYS.map((key) => {
@@ -64,3 +64,8 @@ export function buildTwin() {
 }
 
 export type Twin = ReturnType<typeof buildTwin>;
+
+/** The hour the twin alerted, if it already had by `hour`. */
+export function alertedAt(twin: Twin, hour: number): number | null {
+  return twin.firstAlert >= 0 && hour >= twin.firstAlert ? twin.firstAlert : null;
+}

@@ -2,10 +2,9 @@
 
 // Training: the student watches the same case and says when they would alert.
 import { useEffect, useMemo, useState } from "react";
-import { Chart } from "@/components/Chart";
+import { Correction } from "@/components/Correction";
 import { Header } from "@/components/Header";
-import { drivers } from "@/lib/explain";
-import { KEYS } from "@/lib/patient";
+import { VitalsGrid } from "@/components/VitalsGrid";
 import { buildTwin } from "@/lib/twin";
 
 export default function Training() {
@@ -26,14 +25,6 @@ export default function Training() {
     setHour(0);
     setRunning(false);
     setAnswer(null);
-  }
-
-  function verdict() {
-    if (answer === null) return "Vous n'avez pas donné l'alerte.";
-    if (answer < twin.firstAlert) return "Vous avez alerté avant le jumeau. Était-ce un signe clair, ou une intuition ?";
-    if (answer === twin.firstAlert) return "Vous avez alerté à la même heure que le jumeau.";
-    if (answer < twin.firstNews) return "Vous avez alerté après le jumeau, mais avant le score standard.";
-    return "Vous avez alerté au moment du score standard, ou après.";
   }
 
   return (
@@ -75,40 +66,9 @@ export default function Training() {
           <span className="text-stone-700 dark:text-stone-300 tabular-nums">{hour} h écoulées sur {last}</span>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {KEYS.map((key) => (
-            <Chart key={key} name={key} twin={twin} hour={hour} hints={done} />
-          ))}
-        </div>
+        <VitalsGrid twin={twin} hour={hour} hints={done} />
 
-        {done && (
-          <section role="status" className="rounded-2xl border border-amber-400/60 p-6">
-            <h2 className="text-xl font-bold">Correction</h2>
-            <p className="mt-1">{verdict()}</p>
-            <div className="mt-4 grid gap-3 sm:grid-cols-3">
-              {[
-                ["Vous", answer === null ? "—" : `Heure ${answer}`],
-                ["Jumeau numérique", `Heure ${twin.firstAlert}`],
-                ["Score NEWS2 (urgent)", `Heure ${twin.firstNews}`],
-              ].map(([who, when]) => (
-                <div key={who} className="rounded-xl bg-white dark:bg-white/5 p-4">
-                  <p className="text-sm text-stone-600 dark:text-stone-400">{who}</p>
-                  <p className="text-3xl font-bold">{when}</p>
-                </div>
-              ))}
-            </div>
-            <h3 className="mt-5 font-semibold">Ce que le jumeau a vu à l&apos;heure {twin.firstAlert}</h3>
-            <ul className="list-disc pl-5 text-sm">
-              {drivers(twin.points[twin.firstAlert], twin).map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
-            <p className="mt-3 text-sm text-stone-600 dark:text-stone-400">
-              À ce moment, le score NEWS2 était de {twin.points[twin.firstAlert].news.total}. Question pour la classe : pourquoi
-              comparer un patient à lui-même change-t-il la décision ? Et quels sont les risques d&apos;une alerte trop précoce ?
-            </p>
-          </section>
-        )}
+        {done && <Correction twin={twin} answer={answer} />}
       </main>
     </div>
   );

@@ -20,11 +20,18 @@ try {
   assert.match(await home.text(), /Laughing Epicurus/);
   assert.equal(home.headers.get("x-frame-options"), "DENY");
   assert.equal(home.headers.get("x-content-type-options"), "nosniff");
-  assert.equal((await fetch(`${base}/formation`)).status, 200);
+  for (const page of ["/medecin", "/patient", "/formation", "/logo.svg"])
+    assert.equal((await fetch(base + page)).status, 200, page);
+  assert.equal((await fetch(`${base}/nope`)).status, 404);
+  assert.deepEqual(await (await fetch(`${base}/api/health`)).json(), { status: "ok" });
   assert.equal((await post("{}")).status, 400);
   assert.equal((await post(JSON.stringify({ prompt: "x".repeat(4001) }))).status, 400);
   const answer = await post(JSON.stringify({ prompt: "température" }));
   assert.equal(answer.headers.get("x-answer-source"), "saved");
+  // 20 questions a minute per visitor, then the server says stop.
+  const statuses = [];
+  for (let i = 0; i < 25; i++) statuses.push((await post("{}")).status);
+  assert.equal(statuses.at(-1), 429);
   console.log("Smoke test passed.");
 } finally {
   server.kill();
