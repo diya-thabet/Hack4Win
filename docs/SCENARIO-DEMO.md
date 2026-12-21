@@ -4,12 +4,13 @@ Patient (fictional): M. Hédi, 67, back home in Monastir after an operation.
 
 | Time | Screen | What we say |
 |---|---|---|
-| 0:00-0:20 | His profile and twin | He is home. Nobody measures him until the next visit. |
-| 0:20-0:50 | Normal days | The twin learns what is normal for him. |
-| 0:50-1:30 | Press "simulate complication" | Each value still looks acceptable alone. The twin sees the combined drift and alerts. |
-| 1:30-2:00 | Explanation and recommendation | It says which values moved, and by how much. The doctor decides. |
-| 2:00-2:30 | Message to doctor, patient assistant | The loop between patient and professional. |
-| 2:30-3:00 | Training view | The same case becomes a lesson for medical students. |
+| 0:00-0:30 | Home: ask a professor to move the pulse slider | 62 beats is normal for Hédi, unusual for Youssef. Epicurus laughs for one, not for the other. Everyone has their own normal. |
+| 0:30-0:50 | Doctor screen, hour 0 | Hédi is home after an operation. Nobody measures him until the next visit. The twin knows his normal week. |
+| 0:50-1:20 | Press "Lancer les 48 heures"; it stops alone at hour 12 | The twin alerts. The hospital score still says 0 points. |
+| 1:20-1:40 | Scroll to "Ce qui a changé" | It says which values moved, and by how much. The doctor decides. |
+| 1:40-2:00 | Press "Continuer" until after hour 30 | Now the hospital score alerts too: 18 hours later, in this simulation. |
+| 2:00-2:25 | Patient screen in a second window: tap "J'ai de la fièvre" | The doctor sees it at once. |
+| 2:25-3:00 | Training screen | The same case becomes a lesson: would you have seen it in time? |
 
 ## What the app shows (checked by running it)
 
