@@ -6,10 +6,13 @@ import { LANG_NAMES, LANGS } from "@/i18n/langs";
 export function LanguagePicker() {
   const { lang, t } = useWords();
 
-  function choose(next: string) {
+  function choose(value: string) {
+    const next = LANGS.find((code) => code === value) ?? lang; // only a known language reaches the address
     document.cookie = `lang=${next}; path=/; max-age=31536000; samesite=lax`;
     // A full load, so the direction of the whole page changes at once.
-    window.location.assign(window.location.pathname.replace(/^\/\w+/, `/${next}`));
+    const page = window.location.pathname.split("/").slice(2).map(encodeURIComponent).join("/");
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    window.location.assign(`/${next}/${page}`);
   }
 
   return (

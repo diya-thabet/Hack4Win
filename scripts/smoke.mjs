@@ -11,7 +11,7 @@ const server = process.env.SMOKE_URL
   ? null
   : spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", "3100"], { env, stdio: ["ignore", "ignore", "inherit"] });
 
-const unescape = (text) => text.replaceAll("&quot;", '"').replaceAll("&amp;", "&").replaceAll("&#x27;", "'");
+const unescape = (text) => text.replaceAll("&quot;", '"').replaceAll("&#x27;", "'").replaceAll("&amp;", "&");
 
 /** One person's browser: keeps its cookie and sends forms without JavaScript. */
 class Person {

@@ -49,7 +49,7 @@ export const fr = {
     calmTitle: "Tous vos patients vont comme d'habitude", alertTitleOne: "Un patient a besoin de vous", alertTitle: "{n} patients ont besoin de vous",
     calmText: "Vous serez prévenu ici dès que l'un d'eux change.", alertText: "Commencez par ceux-ci. Les autres vont comme d'habitude.",
     emptyTitle: "Ajoutez votre premier patient", emptyText: "Créez son dossier, puis donnez-lui le code pour qu'il rejoigne son suivi.",
-    open: "Ouvrir le dossier", since: "Alerte à {n} h de suivi", unread: "{n} non lus", followed: "{n} patients suivis", seeAll: "Voir tous les patients",
+    open: "Ouvrir le dossier", since: "Alerte à {n} h de suivi", unread: "Non lus : {n}", followed: "Patients suivis : {n}", seeAll: "Voir tous les patients",
     add: "Ajouter un patient", searchPatient: "Chercher un patient par nom ou ville", noResult: "Aucun patient ne correspond à cette recherche.",
     colName: "Patient", colState: "État", colContext: "Situation", toCheck: "À vérifier", usual: "Comme d'habitude",
     noMessages: "Aucun message. Les conversations avec vos patients apparaîtront ici.",

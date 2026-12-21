@@ -50,7 +50,7 @@ export const en: Dict = {
     calmTitle: "All your patients are as usual", alertTitleOne: "One patient needs you", alertTitle: "{n} patients need you",
     calmText: "You will be warned here as soon as one of them changes.", alertText: "Start with these. The others are as usual.",
     emptyTitle: "Add your first patient", emptyText: "Create their file, then give them the code to join their follow-up.",
-    open: "Open the file", since: "Alert at hour {n} of follow-up", unread: "{n} unread", followed: "{n} patients followed", seeAll: "See all patients",
+    open: "Open the file", since: "Alert at hour {n} of follow-up", unread: "{n} unread", followed: "Patients followed: {n}", seeAll: "See all patients",
     add: "Add a patient", searchPatient: "Search a patient by name or city", noResult: "No patient matches this search.",
     colName: "Patient", colState: "State", colContext: "Situation", toCheck: "Needs a check", usual: "As usual",
     noMessages: "No messages. Conversations with your patients will appear here.",
