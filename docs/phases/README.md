@@ -2,7 +2,7 @@
 
 Each folder is a phase; each file is a subphase with context, user stories, specification, acceptance criteria (with how they are verified), files, risks and the demo line.
 
-Order now: connect the live database (08/3), phase 06, then 03/2, then phase 05 if time is left.
+Order now: phase 06, then 03/2, then phase 05 if time is left. The demo runs from the laptop (`pnpm demo`); the live site (08/3) comes last, if there is time.
 
 | Phase | Goal | Progress |
 |---|---|---|

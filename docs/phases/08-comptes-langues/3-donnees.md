@@ -11,6 +11,7 @@ PostgreSQL keeps accounts, files and messages.
 
 ## Specification
 - On a laptop: `pnpm db` starts PostgreSQL in Docker, reachable from this computer only.
+- For the presentation: `pnpm demo` starts the database and the built app, and prints the address for the phone.
 - If Docker is off, the app uses PGlite: the same PostgreSQL, running inside the app.
 - Live site: the hosted database in `DATABASE_URL`. Without it the app refuses to start its private pages instead of losing data silently.
 - Tables are created at the first start. A lock stops two copies doing it together.
@@ -28,6 +29,7 @@ PostgreSQL keeps accounts, files and messages.
 - `src/server/schema.ts`
 - `compose.yaml`
 - `scripts/db.mjs`
+- `scripts/demo.mjs`
 
 ## Risks and limits
 - No automatic backup in Docker or Kubernetes; a hosted database provides it.

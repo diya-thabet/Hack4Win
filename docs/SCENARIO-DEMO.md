@@ -13,10 +13,12 @@ Patient (fictional): M. Hédi, 67, back home in Monastir after an operation.
 | 2:20-2:30 | On Hédi's summary, change the language to Arabic | The same tool for every patient. |
 | 2:30-3:00 | Training page | The same case becomes a lesson: would you have seen it in time? |
 
-**Before going on stage:** start the demo, open Hédi's file, "Dossier", "Créer un code", scan it with the phone.
+**Before going on stage:** run `pnpm demo` and open the address it prints (not `localhost`, or the QR code will not
+work on the phone). Laptop and phone must be on the same Wi-Fi; if the school Wi-Fi blocks it, share the phone's
+own connection with the laptop and run `pnpm demo` again. Then press "Essayer comme médecin", open Hédi's file, "Dossier", "Créer un code", scan it with the phone.
 Then press the round arrow to put Hédi back at hour 0. **Do not log out on either device**: "Essayer comme médecin"
 returns to the same demo, but a demo patient who logs out cannot come back (make a new demo and scan again).
-The phone needs the live site. Without internet, use a private window on the laptop instead.
+No phone? Open the invitation link in a private window on the laptop. Without internet, only the AI chat changes: it gives saved answers.
 
 ## What the app shows (checked by running it)
 

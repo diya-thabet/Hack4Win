@@ -23,9 +23,12 @@ function Invitation({ code }: { code: string }) {
       <img src={image} alt={link} className="w-full max-w-60 rounded-[14px] bg-white" />
       <p dir="ltr" className="carved mt-4 text-3xl font-bold tracking-wide rtl:text-end">{code}</p>
       <p className="mt-1 text-sm text-ink-soft">{t.file.inviteOnce}</p>
-      <button onClick={copy} className="btn btn-quiet mt-3">
-        {copied ? t.common.copied : t.common.copy}
-      </button>
+      {/* Browsers only allow copying on https or localhost. */}
+      {window.isSecureContext && (
+        <button onClick={copy} className="btn btn-quiet mt-3">
+          {copied ? t.common.copied : t.common.copy}
+        </button>
+      )}
     </div>
   );
 }
