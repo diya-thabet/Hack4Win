@@ -1,5 +1,11 @@
 # Laughing Epicurus
 
+[![CI](https://github.com/diya-thabet/Hack4Win/actions/workflows/ci.yml/badge.svg)](https://github.com/diya-thabet/Hack4Win/actions/workflows/ci.yml)
+
+A digital twin that compares a patient with their own normal. Prototype with simulated data, not a medical device.
+
+Plan by phase: [docs/phases](docs/phases/README.md). Tests: `pnpm test`.
+
 ## Run it
 
 ```bash

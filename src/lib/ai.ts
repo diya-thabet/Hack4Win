@@ -1,12 +1,14 @@
 import { demoAnswer } from "./demo";
 
-// Fanar (Qatar, QCRI): OpenAI-compatible API. Not tested until we have a key.
+// Fanar (Qatar, QCRI): OpenAI-compatible API.
 const URL = "https://api.fanar.qa/v1/chat/completions";
 const MODEL = "Fanar";
 const SYSTEM_PROMPT =
   "Tu es l'assistant d'information d'un patient suivi à domicile. Réponds en français simple, en quelques phrases. " +
   "Tu informes et sensibilises : tu ne poses pas de diagnostic et tu ne modifies pas de traitement. " +
-  "En cas de symptôme inquiétant, dis de contacter un médecin.";
+  "En cas de symptôme inquiétant, dis de contacter un médecin. " +
+  "Le patient vit en Tunisie. Pour une douleur à la poitrine, une difficulté à respirer, un malaise ou une confusion, " +
+  "commence par dire d'appeler immédiatement le SAMU au 190. Ne cite aucun autre numéro d'urgence.";
 const TIMEOUT_MS = 10000;
 
 export type Source = "live" | "saved";

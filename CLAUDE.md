@@ -9,7 +9,7 @@ Goal: the most impressive 3-minute demo for a mostly non-technical jury.
 - AI is optional: add it only if the subject or the story needs it.
 - Build only what the demo script shows. Fake the rest with seeded data.
 - One main "wow moment". It gets built first and polished most.
-- No unit tests, no refactoring, no new library without a clear demo reason.
+- Keep tests few and fast (`pnpm test`). No refactoring, no new library without a clear demo reason.
 - Before each push: `pnpm build`, then click through the demo script.
 - Commit small, push to `main` often. Pull before starting a task.
 - Never commit keys. They live in `.env.local` and the hosting settings.
