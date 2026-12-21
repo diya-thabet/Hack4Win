@@ -16,5 +16,5 @@ Goal: the most impressive 3-minute demo for a mostly non-technical jury.
 - `DEMO_MODE=true` must always keep the whole demo working offline.
 - After hour 18: bug fixes and polish only.
 
-Layout: screens in `src/app/` (`page.tsx` follow-up, `formation/` training), twin engine in
+Layout: screens in `src/app/` (`medecin/`, `patient/`, `formation/`, home `page.tsx`), twin engine in
 `src/lib/` (`twin.ts`, `iforest.ts`, `news2.ts`), AI call in `src/lib/ai.ts`.

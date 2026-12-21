@@ -1,14 +1,26 @@
-# Three full run-throughs
+# Run-throughs
 
-**Status:** To do  
-**Owner:** Team
+**Status:** To do · **Owner:** Team
 
-## Goal
-Practise the talk and the clicks.
+## Context
+Practice beats features in the last hours.
+
+## User stories
+- As the speaker, I know what I click and say.
 
 ## Specification
-- One speaker, one person on the laptop
-- Time each run
+- Three full runs, one speaker, one person on the laptop.
 
-## Done when
-- [ ] Three runs under time
+## Acceptance criteria
+| Given | When | Then | Verified by |
+|---|---|---|---|
+| three runs | are timed | all fit | Manual |
+
+## Files
+- `docs/SCENARIO-DEMO.md`
+
+## Risks and limits
+- Press "Recommencer" before each run.
+
+## Line in the demo
+The whole talk

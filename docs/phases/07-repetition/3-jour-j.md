@@ -1,15 +1,28 @@
 # Checklist on the day
 
-**Status:** To do  
-**Owner:** Team
+**Status:** To do · **Owner:** Team
 
-## Goal
+## Context
 Nothing forgotten.
 
-## Specification
-- Charger, HDMI adapter, phone hotspot
-- Open the live site and the local copy
-- `DEMO_MODE=true` plan known
+## User stories
+- As the team, we have a fallback.
 
-## Done when
-- [ ] Checklist read aloud
+## Specification
+- Charger, HDMI adapter, phone hotspot.
+- Live site open and local copy running.
+- Know how to set `DEMO_MODE=true`.
+
+## Acceptance criteria
+| Given | When | Then | Verified by |
+|---|---|---|---|
+| the checklist | is read aloud | every item is there | Manual |
+
+## Files
+- `PLAYBOOK.md`
+
+## Risks and limits
+- Test the projector: check light mode is readable.
+
+## Line in the demo
+Before going on

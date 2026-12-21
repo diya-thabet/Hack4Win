@@ -1,19 +1,29 @@
 # GitHub Actions pipeline
 
-**Status:** Done  
-**Owner:** Claude
+**Status:** Done · **Owner:** Claude
 
-## Goal
-Check automatically on each push.
+## Context
+Three jobs in parallel, about a minute.
+
+## User stories
+- As a team, a red run stops us before presenting a broken app.
 
 ## Specification
-- Secret scan, dependency audit, lint, types, tests, build
-- Smoke test: pages, API limits, security headers
-- CodeQL code security scan, in parallel
-- File: `.github/workflows/ci.yml`
+- Checks: secret scan, dependency audit, lint, types, tests, build, smoke test.
+- Docker: Kubernetes files render, image builds, container answers.
+- CodeQL: GitHub's code security scan. Third-party action pinned to a commit.
 
-## Done when
-- [x] Workflow written and checks pass locally
+## Acceptance criteria
+| Given | When | Then | Verified by |
+|---|---|---|---|
+| a push to main | the pipeline runs | all three jobs are green | GitHub Actions |
 
-## Notes
-Watch the Actions tab after a push. A red run: fix before anything else.
+## Files
+- `.github/workflows/ci.yml`
+- `scripts/check-secrets.mjs`
+
+## Risks and limits
+- Vercel deploys even if a check fails: look at the run before presenting.
+
+## Line in the demo
+"Tests, security scan and container build on each change."

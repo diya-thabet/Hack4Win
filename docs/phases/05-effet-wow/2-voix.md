@@ -1,17 +1,26 @@
 # Spoken alert
 
-**Status:** To do  
-**Owner:** Claude
+**Status:** To do · **Owner:** Claude
 
-## Goal
-The twin says the alert aloud in French.
+## Context
+The twin says the alert aloud.
+
+## User stories
+- As a jury member, I hear the alert without looking.
 
 ## Specification
-- Browser speech (no key, no cost)
-- Button to mute
+- The browser's own French voice, with a mute button.
 
-## Done when
-- [ ] Audible on the presentation laptop
+## Acceptance criteria
+| Given | When | Then | Verified by |
+|---|---|---|---|
+| an alert | hour 12 is reached | one sentence is spoken once | Manual on the presentation laptop |
 
-## Notes
-Test on the real laptop; voices differ.
+## Files
+- `src/components/`
+
+## Risks and limits
+- Voices differ between computers.
+
+## Line in the demo
+(the app speaks)

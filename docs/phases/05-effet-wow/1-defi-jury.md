@@ -1,18 +1,26 @@
 # Jury challenge by QR code
 
-**Status:** To do  
-**Owner:** Claude
+**Status:** To do · **Owner:** Claude
 
-## Goal
-A professor plays against the twin on their phone.
+## Context
+A professor plays against the twin on their own phone.
+
+## User stories
+- As a jury member, I try to beat the twin.
 
 ## Specification
-- QR code on screen opening `/formation`
-- Phone layout checked
-- At the end: 'You: hour X, twin: hour 12'
+- A QR code on screen opens `/formation`. The result shows my hour against the twin's.
 
-## Done when
-- [ ] Works on two different phones
+## Acceptance criteria
+| Given | When | Then | Verified by |
+|---|---|---|---|
+| the live site | two phones scan the code | both can play | Manual |
 
-## Notes
-Best value: cheap, interactive, teaching.
+## Files
+- `src/app/formation/page.tsx`
+
+## Risks and limits
+- Needs the live site address and Wi-Fi in the room.
+
+## Line in the demo
+"Take out your phone and try."

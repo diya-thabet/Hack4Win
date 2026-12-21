@@ -4,7 +4,7 @@
 
 A digital twin that compares a patient with their own normal. Prototype with simulated data, not a medical device.
 
-Plan by phase: [docs/phases](docs/phases/README.md). Tests: `pnpm test`.
+Plan by phase: [docs/phases](docs/phases/README.md). Tests: `pnpm test`. Container and cluster: [k8s/README.md](k8s/README.md).
 
 ## Run it
 

@@ -1,18 +1,32 @@
 # Fanar connection
 
-**Status:** Done  
-**Owner:** Claude
+**Status:** Done · **Owner:** Claude
 
-## Goal
-Live answers with a safe fallback.
+## Context
+Fanar is a language model from Qatar, good in Arabic and French.
+
+## User stories
+- As a patient, I ask a question in plain French.
+- As a presenter, I am safe if the internet fails.
 
 ## Specification
-- `src/lib/ai.ts`, model `Fanar`, key `FANAR_API_KEY`
-- Saved answers if slow, failing or `DEMO_MODE=true`
-- Label `live` or `saved`
+- `POST /api/generate` with `{prompt}`, 1 to 4000 characters.
+- Saved answer if no key, `DEMO_MODE=true`, slow (10 s) or failing.
+- Header `X-Answer-Source` and a label say `live` or `saved`.
 
-## Done when
-- [x] Live answer in French on the laptop
+## Acceptance criteria
+| Given | When | Then | Verified by |
+|---|---|---|---|
+| demo mode | a question is asked | no call leaves the app | `tests/assistant.test.ts` "demo mode" |
+| Fanar fails | a question is asked | a saved answer appears | `tests/assistant.test.ts` "fails" |
 
-## Notes
-Add the key in Vercel for the live site.
+## Files
+- `src/lib/ai.ts`
+- `src/lib/demo.ts`
+- `src/app/api/generate/route.ts`
+
+## Risks and limits
+- The key must also be set in Vercel for the live site.
+
+## Line in the demo
+"Ask it anything about the measurements."

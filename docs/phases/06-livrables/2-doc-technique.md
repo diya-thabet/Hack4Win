@@ -1,15 +1,26 @@
 # Technical documentation
 
-**Status:** To do  
-**Owner:** Claude
+**Status:** To do · **Owner:** Claude
 
-## Goal
-How it works.
+## Context
+Required by the subject.
+
+## User stories
+- As the jury, I can judge the work after the talk.
 
 ## Specification
-- Architecture diagram
-- Twin engine, NEWS2, model, assistant
-- Tests, pipeline, security
+- Architecture diagram, engine, NEWS2, model, assistant, tests, pipeline, Docker, Kubernetes.
 
-## Done when
-- [ ] `docs/fr/technique.md` reviewed
+## Acceptance criteria
+| Given | When | Then | Verified by |
+|---|---|---|---|
+| a developer | follows it | can run the app | Manual: teammate review |
+
+## Files
+- `docs/fr/`
+
+## Risks and limits
+- Leave time: do not start new features after the freeze.
+
+## Line in the demo
+Handed to the jury

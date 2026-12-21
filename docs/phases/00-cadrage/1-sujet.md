@@ -1,14 +1,27 @@
 # Subject and scoring
 
-**Status:** Done  
-**Owner:** Claude
+**Status:** Done · **Owner:** Claude
 
-## Goal
-Keep the official subject as the reference.
+## Context
+Official subject: "MedTwin AI", a digital twin for health follow-up and prevention. Presentation on Tuesday 22 December 2026, in French.
+
+## User stories
+- As a teammate, I can check any feature against what the jury scores.
 
 ## Specification
-- Full transcription in `docs/SUJET.md`
-- Seven criteria and six deliverables listed
+- Scoring: innovation 25 %, teaching 20 %, technical quality 25 %, feasibility and academic fit 15 %, presentation 15 %.
+- Deliverables: interactive prototype, full follow-up scenario, AI anomaly detection, dashboard, documentation, video or talk.
 
-## Done when
-- [x] Every teammate can read it
+## Acceptance criteria
+| Given | When | Then | Verified by |
+|---|---|---|---|
+| the subject | we plan a feature | it maps to a criterion or a deliverable | Manual: `docs/IDEE.md` |
+
+## Files
+- `docs/SUJET.md`
+
+## Risks and limits
+- The transcription comes from photos; check the paper sheet if in doubt.
+
+## Line in the demo
+"We answered every deliverable of the subject."

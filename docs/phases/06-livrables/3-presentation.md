@@ -1,16 +1,27 @@
 # Slides
 
-**Status:** To do  
-**Owner:** Teammate
+**Status:** To do · **Owner:** Teammate
 
-## Goal
-3-minute pitch following the demo script.
+## Context
+Required by the subject.
+
+## User stories
+- As the jury, I can judge the work after the talk.
 
 ## Specification
-- Problem as one patient's story
-- Live demo
-- Teaching use and limits
-- No invented statistics
+- 3 minutes: one patient's story, live demo, teaching use, honest limits.
+- No invented statistics.
 
-## Done when
-- [ ] Under time in rehearsal
+## Acceptance criteria
+| Given | When | Then | Verified by |
+|---|---|---|---|
+| a rehearsal | is timed | it is under 3 minutes | Manual |
+
+## Files
+- `docs/fr/`
+
+## Risks and limits
+- Leave time: do not start new features after the freeze.
+
+## Line in the demo
+The talk
