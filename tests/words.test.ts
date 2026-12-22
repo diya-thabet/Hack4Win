@@ -4,6 +4,7 @@ import { changeClock, HOUR_MS, readClock } from "../src/lib/clock";
 import { savedAnswer } from "../src/lib/demo";
 import { isDistress, isEmergency } from "../src/lib/emergency";
 import { validateAccount, validateProfile } from "../src/lib/profile";
+import { tapPulse } from "../src/lib/tap";
 import { fill, getDict, LANGS } from "../src/i18n";
 
 test("the clock stops at the alert, then goes to the end", () => {
@@ -60,4 +61,13 @@ test("a wish to die is recognised, and gets warmer words than a chest pain", () 
   assert.deepEqual(distress.filter((text) => !isDistress(text) || !isEmergency(text)), []);
   assert.ok(!isDistress("J'ai mal à la poitrine"));
   for (const lang of LANGS) assert.match(getDict(lang).chat.distress, /190/);
+});
+
+test("a pulse is read from taps, even with one touch missed", () => {
+  const tapped = (times: number[]) => tapPulse.read(times.reduce<number[]>(tapPulse.add, []));
+  assert.equal(tapped([0, 800, 1600, 2400]), null, "four touches are not enough");
+  assert.equal(tapped([0, 800, 1600, 2400, 3200]), 75);
+  assert.equal(tapped([0, 800, 1600, 3200, 4000, 4800]), 75);
+  assert.equal(tapped([0, 800, 9000, 9800]), null, "a long pause starts again");
+  assert.equal(tapped([0, 90, 180, 270, 360]), null, "no heart is that fast");
 });

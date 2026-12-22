@@ -25,9 +25,9 @@ export function SamePulse() {
   return (
     <div className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-[1.1fr_1fr]">
       <div>
-        <h1 className="text-[clamp(2.3rem,4.4vw,4.2rem)] leading-[1.04] font-extrabold tracking-tight tabular-nums rtl:leading-[1.3] rtl:tracking-normal">
+        <h2 className="text-[clamp(2.3rem,4.4vw,4.2rem)] leading-[1.04] font-extrabold tracking-tight tabular-nums rtl:leading-[1.3] rtl:tracking-normal">
           {fill(t.home.beats, { n: pulse })} {headline(calm, t.home)}
-        </h1>
+        </h2>
         <p className="mt-6 max-w-[52ch] text-lg text-ink-soft">{t.home.intro}</p>
         <label className="mt-8 block max-w-xl">
           <span className="font-semibold">{t.home.slider}</span>

@@ -353,6 +353,79 @@
     animation: trace var(--beat) linear infinite;
   }
 
+  /* The opening film: see components/public/Film.tsx */
+  .film-words {
+    font-size: clamp(2rem, 4.6vw, 4.4rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    font-variation-settings: "FLAR" 100, "VOLM" 100;
+    text-shadow: 0 0 40px rgb(3 26 36 / 0.9);
+  }
+  [lang="ar"] .film-words {
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+  .film-line {
+    animation: film-line 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  /* Darker behind the words, whatever the picture shows. */
+  .film-shade {
+    background:
+      linear-gradient(to bottom, rgb(3 26 36 / 0.85) 15%, transparent 32%),
+      linear-gradient(to top, rgb(3 26 36 / 0.92), rgb(3 26 36 / 0.35) 55%, transparent 75%);
+  }
+  .film-bar {
+    position: absolute;
+    inset-inline: 0;
+    z-index: 10;
+    height: 9vh;
+    background: black;
+    scale: 1 0;
+    transition: scale 900ms cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  .film-bar.top-0 {
+    transform-origin: top;
+  }
+  .film-bar.bottom-0 {
+    transform-origin: bottom;
+  }
+  [data-film="playing"] .film-bar {
+    scale: 1 1;
+  }
+  /* Nothing but the film while it plays; the keyboard still finds the menu. */
+  .site-header {
+    transition: opacity 500ms;
+  }
+  body:has([data-film="playing"]) .site-header:not(:focus-within) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .film-tap {
+    min-height: 4.5rem;
+    border-radius: 999px;
+    border: 2px solid var(--calm);
+    padding: 1rem 2.2rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    touch-action: manipulation;
+    user-select: none;
+    transition: background-color 250ms, scale 90ms;
+  }
+  .film-tap:active {
+    scale: 0.95;
+    background: var(--calm-soft);
+  }
+  @media (width >= 64rem) {
+    .film-shade {
+      background: linear-gradient(to right, rgb(3 26 36 / 0.85), rgb(3 26 36 / 0.45) 35%, transparent 60%);
+    }
+    [dir="rtl"] .film-shade {
+      background: linear-gradient(to left, rgb(3 26 36 / 0.85), rgb(3 26 36 / 0.45) 35%, transparent 60%);
+    }
+  }
+
   /* The wave that leaves the heart when the twin raises the alert. */
   .wave {
     animation: wave 1.5s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
@@ -366,6 +439,10 @@
 @keyframes trace {
   0% { stroke-dashoffset: 100; }
   55%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes film-line {
+  from { opacity: 0; filter: blur(10px); }
+  to { opacity: 1; filter: blur(0); }
 }
 @keyframes wave {
   from { transform: translate(-50%, -50%) scale(0); opacity: 0.9; }

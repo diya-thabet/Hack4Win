@@ -14,8 +14,8 @@ const CAMERA: Record<View, { at: [number, number, number]; far: number; ribs: nu
   heart: { at: [0.045, 0.76, 0.07], far: 0.92, ribs: 0, lungs: 0, bones: 0.25 },
   lungs: { at: [0, 0.82, 0], far: 1.75, ribs: 0.12, lungs: 1, bones: 0.6 },
 };
-const HEART = new THREE.Vector3(0.05, 0.75, 0.075);
-const RED = new THREE.Color(0xff1f4f);
+export const HEART = new THREE.Vector3(0.05, 0.75, 0.075);
+export const RED = new THREE.Color(0xff1f4f);
 
 export function createRenderer(element: HTMLElement) {
   try {
@@ -43,7 +43,7 @@ export function loadAnatomy() {
   return anatomy;
 }
 
-const SIZE = 4; // the file stores positions between -1 and 1
+export const SIZE = 4; // the file stores positions between -1 and 1
 
 const motion = {
   /** Ventricles squeeze towards the axis from the base to the tip; the atria squeeze just before. */
@@ -67,12 +67,12 @@ const motion = {
     transformed = p / ${SIZE}.0;`,
 };
 
-type Uniforms = Record<string, THREE.IUniform>;
+export type Uniforms = Record<string, THREE.IUniform>;
 type Look = { color: number; roughness: number; wet?: number; glass?: "ribs" | "lungs"; moves?: keyof typeof motion; uniforms: Uniforms };
 
 // Each different kind costs seconds of preparation on a small graphics card, so
 // only the heart gets the costly wet layer.
-function material({ color, roughness, wet, glass, moves, uniforms }: Look) {
+export function material({ color, roughness, wet, glass, moves, uniforms }: Look) {
   const coat = wet ? { clearcoat: wet, clearcoatRoughness: 0.3 } : {};
   const made = new (wet ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial)({ ...coat, color, roughness, emissive: RED, emissiveIntensity: 0, transparent: true, depthWrite: glass !== "lungs" });
   made.onBeforeCompile = (shader) => {
@@ -97,6 +97,12 @@ function material({ color, roughness, wet, glass, moves, uniforms }: Look) {
   };
   made.customProgramCacheKey = () => `${glass}-${moves}`;
   return made;
+}
+
+/** How far one beat has gone: first the atria, then the ventricles. */
+export function beatAt(phase: number) {
+  const pulse = (start: number, length: number) => (phase > start && phase < start + length ? Math.sin(((phase - start) / length) * Math.PI) ** 2 : 0);
+  return { atria: pulse(0, 0.22), ventricles: pulse(0.16, 0.42) };
 }
 
 export function buildModel(renderer: THREE.WebGLRenderer, parts: Map<string, THREE.BufferGeometry>, aspect: number) {
@@ -178,10 +184,9 @@ export function buildModel(renderer: THREE.WebGLRenderer, parts: Map<string, THR
     // Adding up beats keeps the rhythm smooth when the pulse changes.
     beats += (step * vitals.hr) / 60;
     breaths += (step * vitals.rr) / 60;
-    const phase = beats % 1;
-    const pulse = (start: number, length: number) => (phase > start && phase < start + length ? Math.sin(((phase - start) / length) * Math.PI) ** 2 : 0);
-    shared.uAtria.value = instant ? 0 : pulse(0, 0.22);
-    shared.uBeat.value = instant ? 0 : pulse(0.16, 0.42);
+    const { atria, ventricles } = beatAt(beats % 1);
+    shared.uAtria.value = instant ? 0 : atria;
+    shared.uBeat.value = instant ? 0 : ventricles;
     shared.uBreath.value = Math.sin(breaths * 2 * Math.PI);
 
     const toward = (part: keyof typeof glow, on: boolean) => (glow[part] += ((on ? 1 : 0) - glow[part]) * (instant ? 1 : ease * 0.6));
