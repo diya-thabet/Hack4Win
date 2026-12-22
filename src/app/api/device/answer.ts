@@ -12,10 +12,9 @@ export function langOf(request: Request): Lang {
   return isLang(lang) ? lang : "fr";
 }
 
-/** Plain letters only, and a known length: easy to read for a small chip. */
+/** Never cached: the box needs the state of this second. */
 export function reply(body: Screen | { error: string }, status = 200) {
-  const text = JSON.stringify(body);
-  return new Response(text, { status, headers: { "Content-Type": "application/json", "Content-Length": String(text.length), "Cache-Control": "no-store" } });
+  return Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
 export async function screenFor(db: Db, doctor: User | null, lang: Lang) {
