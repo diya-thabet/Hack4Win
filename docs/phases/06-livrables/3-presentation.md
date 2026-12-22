@@ -7,7 +7,7 @@ Pictures are in [captures/](captures/), videos in the folder `videos/` (made by 
 
 The slides are in the folder `presentation/` (too big for git): `MedTwin-AI.pptx` with the films and the speaker notes, and `MedTwin-AI.pdf` as a backup.
 Slides 1 to 21 follow the numbers below; the cover is 0; 22 to 30 are kept for the questions. In the PDF, every page number is one higher.
-The notes come from this file: change the text here, then run `node build.cjs` in that folder. This replaces changes made by hand in PowerPoint.
+The speaker notes come from [speech-fr.md](speech-fr.md) and [speech-en.md](speech-en.md), word for word: change the text there, then run `node build.cjs` in that folder. This replaces changes made by hand in PowerPoint.
 
 **Une règle pour chaque diapo : une phrase, une image. Le reste se dit.**
 
@@ -15,27 +15,27 @@ The notes come from this file: change the text here, then run `node build.cjs` i
 
 | N° | Diapo | Durée | Fin à | Critère de la charte |
 |---|---|---|---|---|
-| 1 | Votre cœur | 1:15 | 1:15 | Innovation (25 %) |
-| 2 | Le corps ne prévient pas toujours | 0:50 | 2:05 | Pertinence |
-| 3 | Un jumeau numérique | 0:45 | 2:50 | Innovation |
-| 4 | **Démonstration : « Je vais bien »** | 2:20 | 5:10 | Innovation, qualité technique (25 %) |
-| 5 | Le boîtier d'alerte | 0:50 | 6:00 | Innovation, faisabilité |
-| 6 | **Former les futurs soignants** | 1:40 | 7:40 | Pertinence pédagogique (20 %) |
-| 7 | Les règles de la médecine | 0:55 | 8:35 | Qualité, faisabilité |
-| 8 | Isolation Forest | 1:35 | 10:10 | Qualité technique |
-| 9 | Fanar, l'IA qui écrit | 1:10 | 11:20 | Qualité technique |
-| 10 | Le médecin augmenté | 0:55 | 12:15 | Innovation, faisabilité |
-| 11 | L'empathie se travaille | 0:50 | 13:05 | Pertinence pédagogique |
-| 12 | Le secret médical | 0:35 | 13:40 | Faisabilité (15 %) |
-| 13 | Ergonomie et psychologie de l'écran | 0:55 | 14:35 | Qualité, pertinence |
-| 14 | De quoi c'est fait, et l'adresse du site | 0:35 | 15:10 | Qualité technique |
-| 15 | Docker, Kubernetes, surveillance | 1:05 | 16:15 | Qualité technique |
-| 16 | Des tests, avec une méthode | 0:55 | 17:10 | Qualité technique |
-| 17 | La santé du code : 9,7 sur 10 | 0:40 | 17:50 | Qualité technique |
-| 18 | La documentation | 0:25 | 18:15 | Qualité, faisabilité |
-| 19 | Ce que nous avons utilisé | 0:30 | 18:45 | Charte, articles 1 et 2 |
-| 20 | Ce qui manque, et la suite (circuit imprimé) | 0:45 | 19:30 | Faisabilité |
-| 21 | Fin | 0:15 | 19:45 | Présentation (15 %) |
+| 1 | Votre cœur | 1:00 | 1:25 | Innovation (25 %) |
+| 2 | Le corps ne prévient pas toujours | 0:50 | 2:15 | Pertinence |
+| 3 | Un jumeau numérique | 0:45 | 3:00 | Innovation |
+| 4 | **Démonstration : « Je vais bien »** | 1:55 | 4:55 | Innovation, qualité technique (25 %) |
+| 5 | Le boîtier d'alerte | 1:05 | 6:00 | Innovation, faisabilité |
+| 6 | **Former les futurs soignants** | 1:35 | 7:35 | Pertinence pédagogique (20 %) |
+| 7 | Les règles de la médecine | 0:55 | 8:30 | Qualité, faisabilité |
+| 8 | Isolation Forest | 1:35 | 10:05 | Qualité technique |
+| 9 | Fanar, l'IA qui écrit | 1:10 | 11:15 | Qualité technique |
+| 10 | Le médecin augmenté | 0:55 | 12:10 | Innovation, faisabilité |
+| 11 | L'empathie se travaille | 0:45 | 12:55 | Pertinence pédagogique |
+| 12 | Le secret médical | 0:40 | 13:35 | Faisabilité (15 %) |
+| 13 | Ergonomie et psychologie de l'écran | 0:55 | 14:30 | Qualité, pertinence |
+| 14 | De quoi c'est fait, et l'adresse du site | 0:35 | 15:05 | Qualité technique |
+| 15 | Docker, Kubernetes, surveillance | 1:00 | 16:05 | Qualité technique |
+| 16 | Des tests, avec une méthode | 0:55 | 17:00 | Qualité technique |
+| 17 | La santé du code : 9,7 sur 10 | 0:45 | 17:45 | Qualité technique |
+| 18 | La documentation | 0:25 | 18:10 | Qualité, faisabilité |
+| 19 | Ce que nous avons utilisé | 0:30 | 18:40 | Charte, articles 1 et 2 |
+| 20 | Ce qui manque, et la suite (circuit imprimé) | 0:55 | 19:35 | Faisabilité |
+| 21 | Fin | 0:15 | 19:50 | Présentation (15 %) |
 
 **En retard ?** Couper dans cet ordre : la vidéo de la diapo 11, la diapo 14, la prévision dans la diapo 4. Ne jamais couper 4, 6 et 19.
 
@@ -43,9 +43,9 @@ The notes come from this file: change the text here, then run `node build.cjs` i
 
 | Qui | Diapos | Durée |
 |---|---|---|
-| A : l'histoire, la démonstration, le secret et l'écran, la fin | 1 à 4, 12, 13, 21 | 6:55 |
-| B : le boîtier, puis toute la technique | 5, 14 à 20 | 5:45 |
-| C : la formation, la médecine et l'IA | 6 à 11 | 7:05 |
+| A : l'histoire, la démonstration, la technique, la fin | 0 à 4, 14 à 21 | 9:50 |
+| B : seulement l'embarqué, le boîtier et son circuit imprimé | 5, fin de 20 | 1:30 |
+| C : la formation, la médecine, l'IA, le secret et l'écran | 6 à 13 | 8:30 |
 
 Pendant la démonstration (4), C tient le téléphone du patient. Pendant les questions, celui qui a présenté la diapo répond en premier.
 Chacun doit pouvoir expliquer les diapos des autres : la charte le demande.
@@ -173,7 +173,6 @@ Chacun doit pouvoir expliquer les diapos des autres : la charte le demande.
 - **Dire** : « **C'est un miroir, pas une note.** Seul le médecin le voit, et rien n'est enregistré. »
 - **Comment c'est mesuré** : l'IA répond à une seule question par réponse, « le médecin a-t-il entendu cette émotion ? ». Le code place la réponse sur l'échelle ECCS.
 - **Honnêteté** : 24 phrases sur 24 bien classées, mais écrites par nous. L'application voit des mots, pas la sincérité.
-- **Passer la parole** : « Des mots aussi intimes doivent être protégés. {A}. »
 
 ## 12. Le secret médical
 
@@ -199,7 +198,7 @@ Chacun doit pouvoir expliquer les diapos des autres : la charte le demande.
 - **Pour un spécialiste** : critères de Bastien et Scapin (guidage, charge de travail), heuristiques de Nielsen (état visible, erreurs évitées, aide). Le tableau complet est dans les diapos de réserve.
 - **Sources** : [Hick, 1952](https://journals.sagepub.com/doi/10.1080/17470215208416600) ; [Fitts, 1954](https://pubmed.ncbi.nlm.nih.gov/13174710) ; [Wertheimer, 1923](https://www.yorku.ca/pclassic/Wertheimer/Forms/forms.htm) ; [Bastien et Scapin, INRIA, 1993](https://indico.in2p3.fr/event/18767/contributions/72167/attachments/53427/69580/RT156.pdf) ; [Nielsen](https://www.nngroup.com/articles/ten-usability-heuristics/) ; [Von Restorff et les autres lois](https://lawsofux.com/).
 - **Honnêteté** : nous avons appliqué ces règles, mais pas encore observé de vrais utilisateurs. L'accessibilité est contrôlée par un outil automatique, axe-core, qui ne voit pas tout. La norme ISO 9241-110 n'a pas été évaluée formellement.
-- **Passer la parole** : « Maintenant, ce qu'il y a derrière l'écran. {B}. »
+- **Passer la parole** : « {A} va maintenant expliquer comment nous l'avons construit. »
 
 ## 14. De quoi c'est fait
 
@@ -283,7 +282,7 @@ La charte le demande. Le dire simplement, sans attendre la question.
 - **Dire** : « Le boîtier de la vidéo est un prototype. Pour un futur plan commercial, nous avons déjà dessiné sa carte. »
 - **Honnêteté** : c'est un dessin en 3D, pas une carte fabriquée ni certifiée.
 - **Pour la faculté** : la formation s'ouvre dans un navigateur, sans compte et sans données de patients.
-- **Passer la parole** : « {A} a le dernier mot, pour Hédi. »
+- **À deux voix** : {A} pour ce qui manque, {B} pour le circuit imprimé.
 
 ## 21. Fin
 

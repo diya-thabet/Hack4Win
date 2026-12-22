@@ -2,16 +2,17 @@
 
 **Status:** Slides built, not rehearsed · **Owner:** Team
 
-Same slides, same numbers and same times as the French plan, [3-presentation.md](3-presentation.md), which has the full sources.
+The words to say are in [speech-en.md](speech-en.md), with the speakers and the times. This page keeps the details behind them.
+Same slides and same numbers as the French plan, [3-presentation.md](3-presentation.md), which has the full sources.
 In the PDF, every page number is one higher.
 `node build.cjs en` in the folder `presentation/` writes `MedTwin-AI-EN.pptx`. `node build.cjs html`, then `node build.cjs en html`, write the same slides as web pages in `presentation/html/`, films and speaker notes included. The films are made by `pnpm record en live`, in `videos/en/`.
 {A}, {B} and {C} are the three speakers: the names are in the slides, not in this public file.
 
 | Speaker | Slides | Time |
 |---|---|---|
-| A: the story, the demo, privacy and screens, the end | 1 to 4, 12, 13, 21 | 6:55 |
-| B: the alarm box, then all the engineering | 5, 14 to 20 | 5:45 |
-| C: teaching, medicine and AI | 6 to 11 | 7:05 |
+| A: the story, the demo, the engineering, the end | 0 to 4, 14 to 21 | 9:50 |
+| B: the embedded system only: the alarm box, and its circuit board | 5, end of 20 | 1:30 |
+| C: teaching, medicine, AI, privacy and screens | 6 to 13 | 8:30 |
 
 ---
 
@@ -110,7 +111,6 @@ In the PDF, every page number is one higher.
 - **How it is measured**: the AI answers one question for each reply: "did the doctor hear this emotion?" The code places the answer on the ECCS scale.
 - **Honest**: 24 sentences out of 24 were sorted correctly, but we wrote them. The app sees words, not sincerity.
 - **If someone notices**: "The menus are in English, but the patients write in French. The messages stay in the patient's own language."
-- **Hand over**: "Such private words must be protected. {A}."
 
 ## 12. Medical confidentiality
 
@@ -130,7 +130,7 @@ In the PDF, every page number is one higher.
 - **Say**: "And before the figures, a face. It laughs if all is as usual, and worries if something changes."
 - **For a specialist**: the criteria of Bastien and Scapin (guidance, mental load) and Nielsen's heuristics (visible state, errors prevented, help). The full table is in the reserve slides.
 - **Honest**: we applied these rules but have not yet watched real users. Accessibility is checked by an automatic tool, axe-core, which does not see everything. ISO 9241-110 was not formally evaluated.
-- **Hand over**: "Now, what is behind the screen. {B}."
+- **Hand over**: "Now {A} will explain how we built it."
 
 ## 14. What it is made of
 
@@ -187,7 +187,7 @@ In the PDF, every page number is one higher.
 - **Simple word**: on a printed circuit board (PCB), the wires are drawn in the material. The board, the screen, the light, the button and the buzzer plug in without loose wires.
 - **Say**: "The box in the film is a prototype. For a future business plan, its board is already designed."
 - **Honest**: it is a 3D design, not a board that has been made or certified.
-- **Hand over**: "{A} has the last word, for Hédi."
+- **Two speakers**: {A} for what is missing, {B} for the circuit board.
 
 ## 21. End
 
