@@ -260,3 +260,22 @@ test("the alarm box: only the doctor who linked it, only the chosen patients", a
   assert.equal((await doctorOfBox(db, CODE))?.id, two.id, "the box follows the last doctor");
   assert.equal(await boxOf(db, one), null);
 });
+
+test("commands hidden in a text are kept as text, never executed", async () => {
+  const attack = "'); drop table patients; --";
+  const id = (await createFile(db, doctorB, { ...profile, name: attack }, scenario))!;
+  assert.equal((await findFile(db, doctorB, id))?.name, attack);
+  await sendMessage(db, doctorB, id, attack);
+  assert.equal((await listMessages(db, doctorB, id))!.at(-1)?.text, attack);
+  assert.equal(await checkLogin(db, "' or '1'='1", "' or '1'='1"), null);
+  assert.ok((await listFiles(db, doctorB)).length > 0, "the table is still there");
+});
+
+test("two people use the same invitation at the same moment: only one gets in", async () => {
+  const id = (await createFile(db, doctorB, profile, scenario))!;
+  const code = (await inviteCode(db, doctorB, id))!;
+  const people = await Promise.all(["race-1", "race-2", "race-3"].map((name) => account(name, "patient")));
+  await Promise.all(people.map((person) => joinWithCode(db, person, code)));
+  const inside = await Promise.all(people.map(async (person) => (await listFiles(db, person)).length));
+  assert.equal(inside.reduce((sum, files) => sum + files), 1);
+});

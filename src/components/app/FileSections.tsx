@@ -36,7 +36,8 @@ export function FileSummary() {
   async function change(action: ClockAction) {
     await setClock(file.id, action);
     await refresh();
-    setDragged(null);
+    // The slider may have moved again meanwhile: that newer move is kept.
+    setDragged((current) => (action.type === "seek" && current !== action.hour ? current : null));
   }
 
   return (

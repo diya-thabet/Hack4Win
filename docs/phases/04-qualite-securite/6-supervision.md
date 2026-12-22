@@ -31,9 +31,9 @@ Grafana: http://localhost:3300. App: http://localhost:8080. Prometheus: http://l
 
 `visit` sends twelve invented doctors. `crash` kills one copy for 30 seconds while opening ten pages a second, then counts the failures.
 
-Measured on 22/12/2026, three runs of `crash`: 341, 340 and 340 pages opened, 0 failures, slowest page 0.4 second. In the
+Measured on 22/12/2026, four runs of `crash`: 341, 340, 340 and 343 pages opened, 0 failures, slowest page 0.6 second. In the
 second run the probe did mark one failure: it gave up after 0.5 second, while the copy that came back opened its first page.
-It was slow, not broken. The probe now waits 1.5 seconds; the third run shows no failure anywhere.
+It was slow, not broken. The probe now waits 1.5 seconds; the last two runs show no failure anywhere.
 
 Pictures for the slides: `docs/phases/06-livrables/captures/`.
 

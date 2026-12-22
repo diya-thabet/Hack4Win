@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { getDict, LANGS } from "../src/i18n";
-import { emotionIn, levelOf, momentsOf, scoreOf, SKILLS, skillsIn, waitingEmotion } from "../src/lib/empathy";
+import { emotionIn, levelOf, momentsOf, replyTo, scoreOf, SKILLS, skillsIn, waitingEmotion } from "../src/lib/empathy";
 import { contextOf, factsOf, withSources } from "../src/lib/facts";
 import { listenTo, readEmotions } from "../src/lib/listening";
 import { review } from "../src/lib/guard";
@@ -75,4 +75,22 @@ test("without the AI, listening and analysis still work", async () => {
     assert.ok(advice.length > 20);
     assert.match((await writeAnalysis(facts, lang)).body, /\[\d+\]/);
   }
+});
+
+test("each step of the ECCS scale, from the words alone", () => {
+  const steps: [string, number][] = [
+    ["Prenez votre température.", 1], ["Depuis quand ?", 2], ["Je suis désolé.", 3], ["Nous sommes là.", 3],
+    ["Je suis désolé. Depuis quand ?", 4], ["Je comprends.", 5],
+  ];
+  for (const [reply, level] of steps) assert.equal(levelOf(reply), level, reply);
+  const answered = (level: number) => ({ id: "x", emotion: "fear" as const, quote: "", reply: "", level });
+  assert.equal(scoreOf([answered(2), answered(3), answered(4)]).empathic, 2);
+});
+
+test("a reply is what the doctor wrote before the patient wrote again", () => {
+  const say = (from: "doctor" | "patient", text: string) => ({ id: text, from, text });
+  const said = [say("doctor", "avant"), say("patient", "J'ai peur"), say("doctor", "un"), say("doctor", "deux"), say("patient", "merci"), say("doctor", "trois")];
+  assert.equal(replyTo(said, 1), "un deux");
+  assert.equal(replyTo(said, 4), "trois");
+  assert.equal(replyTo(said, 5), null);
 });

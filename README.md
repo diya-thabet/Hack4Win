@@ -6,7 +6,7 @@ The chatbot, and the laughing face of the logo, is called Epicurus.
 
 A digital twin that compares a patient with their own normal. Prototype with simulated data, not a medical device.
 
-Plan by phase: [docs/phases](docs/phases/README.md). Tests: `pnpm test`. Container and cluster: [k8s/README.md](k8s/README.md).
+Plan by phase: [docs/phases](docs/phases/README.md). Tests: `pnpm test`, plan in [the test plan](docs/phases/04-qualite-securite/7-plan-de-test.md). Container and cluster: [k8s/README.md](k8s/README.md).
 Monitoring with Prometheus and Grafana: [6-supervision.md](docs/phases/04-qualite-securite/6-supervision.md).
 
 ## Run it

@@ -37,3 +37,39 @@ test("Hédi: level 1 when only the twin knows, higher when the hospital score ag
   assert.ok(severity(twin, twin.firstNews, false).level >= 2);
   assert.deepEqual(severity(twin, 0, true), { level: 3, reason: "message" });
 });
+
+test("the exact four lines of each screen", () => {
+  const lines = ({ line1, line2, line3, line4 }: ReturnType<typeof screenOf>) => [line1, line2, line3, line4];
+  const spo2 = { key: "spo2" as const, value: 84 };
+  const one = [{ name: "Hédi B.", alarm: alarm("ringing", 2, spo2) }];
+  const en = getDict("en").box.lcd;
+  assert.deepEqual(lines(screenOf(one, "en")), ["Hedi B.", `${ascii(en.levels[1])} 2/3`, ascii(`${getDict("en").vitals.spo2.name} 84 %`), en.press]);
+  assert.deepEqual(lines(screenOf([...one, { name: "B", alarm: alarm("ringing", 1) }, { name: "C", alarm: alarm("ringing", 1) }], "en"))[3], en.others.replace("{n}", "2"));
+  const seen = screenOf([{ name: "Hédi B.", alarm: alarm("seen", 3, "message") }], "fr");
+  const fr = getDict("fr").box.lcd;
+  assert.deepEqual(lines(seen), ["Hedi B.", ascii(fr.seen.replace("{n}", "3")), ascii(fr.message), ""]);
+  assert.deepEqual([seen.ring, seen.level, seen.waiting, seen.alert, seen.name, seen.reason], [false, 3, 0, "seen-3", "Hedi B.", ascii(fr.message)]);
+  const calm = screenOf([{ name: "A", alarm: alarm("calm", 0) }], "ar");
+  assert.deepEqual([calm.line1, calm.line2, calm.level, calm.waiting], ["MedTwin AI", ascii(fr.calm.replace("{n}", "1")), 0, 0], "French replaces Arabic letters");
+  assert.equal(screenOf([], "en").line2, ascii(en.nobody));
+  assert.equal(unpairedScreen("en").line1, ascii(en.unpaired1));
+  assert.equal(screenOf([{ name: "A", alarm: alarm("ringing", 1, { key: "hr", value: 118 }) }], "en").line3, "Pulse 118 /min");
+});
+
+test("the invented answers used to build the box", () => {
+  for (const [asked, given] of [["ringing", "ringing"], ["seen", "seen"], ["other", "calm"], ["unpaired", "unpaired"]]) assert.equal(trialScreen(asked, 1, "fr").state, given);
+  assert.deepEqual([1, 2, 3, 9].map((level) => trialScreen("ringing", level, "fr").level), [1, 2, 3, 3]);
+  assert.match(trialScreen("ringing", 1, "fr").line3, /84/);
+});
+
+test("the box names the measurement the hospital score worries about most", () => {
+  const twin = buildTwin();
+  for (let hour = twin.firstNews; hour < twin.points.length; hour++) {
+    const { points, total, urgent } = twin.points[hour].news;
+    const { reason, level } = severity(twin, hour, false);
+    if (!urgent) continue;
+    assert.ok(reason && reason !== "message");
+    assert.equal(points[reason.key], Math.max(points.hr, points.rr, points.temp, points.spo2, points.sbp), `hour ${hour}`);
+    assert.equal(level, total >= 7 ? 3 : 2);
+  }
+});
