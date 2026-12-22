@@ -10,7 +10,7 @@ Rules from interface psychology, applied to every screen.
 
 ## Specification
 - **Epicurus is the status light.** The logo is a face: he laughs while the body is as usual and stops when the twin alerts. A heart (medicine), its point is his beard, his moustache is a heartbeat line. In code: `Epicure`.
-- **Quiet cockpit.** Colours come from radiograph film (blues). Red has one meaning: something changed, or an emergency. Nothing else is red.
+- **Quiet cockpit.** Colours come from radiograph film (blues). Bright red has one meaning: something changed, or an emergency. The only other warm colours are the natural ones of the 3D body (brown-red heart and arteries); an organ in alert glows bright red.
 - **Type:** Commissioner, by a Greek designer, with flared strokes in headings like letters carved in stone.
 - **Motion:** only for data (heartbeat, breathing) or an event (one red wave from the heart at the alert).
 - Home page: one slider shows the whole idea, the same pulse is normal for Hédi and unusual for Youssef.

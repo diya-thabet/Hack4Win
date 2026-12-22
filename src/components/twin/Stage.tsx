@@ -1,6 +1,6 @@
 "use client";
 
-// The twin as a radiograph, with the five measurements around it.
+// The twin's 3D body, with the five measurements around it.
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { useWords } from "@/i18n/client";
 import type { Key } from "@/lib/patient";
