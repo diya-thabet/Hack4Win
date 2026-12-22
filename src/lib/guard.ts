@@ -9,9 +9,23 @@ const TREATMENT = [
   /(increas|decreas|reduc|adjust|stop|modif|suspend|chang|prescri|start)\w* .{0,60}(treatment|dose|dosage|medication|medicine|antihypert|antibio)/,
   /(زياده|تقليل|تخفيض|تعديل|ايقاف|تغيير|وصف|يعدل|يوقف) .{0,40}(علاج|جرعه|دواء|ادويه|مضاد)/,
 ];
+// Orders about medicines, and illnesses stated as certain. A question ("Did you
+// forget to take your tablets?") is allowed: the doctor needs it.
+const NOT_FOR_AN_AI = [
+  /\b(prenez|prends|prendre|doublez|doubler|arretez|arreter|avalez|sautez|reprenez|donnez)\b .{0,50}(comprime|cachet|gelule|pilule|doliprane|paracetamol|aspirine|ibuprofene|antibio|medicament|traitement|sirop)/,
+  /\b(take|double|stop|skip|give)\b .{0,40}(tablet|pill|capsule|paracetamol|aspirin|ibuprofen|antibio|medication|medicine)/,
+  /(تناول|خذ|خذي|اوقف|توقف|ضاعف)\S* .{0,30}(حبه|حبتين|حبوب|قرص|باراسيتامول|اسبرين|دواء|ادويه|مضاد)/,
+  /\d ?(mg|g|ml|cp|مغ|ملغ)(?![a-z])/,
+  /(vous avez|tu as|\bil a|elle a|patient a|souffre[sz]? d\S*|il s agit d\S*|diagnostic est) (bien |clairement )?(une? |de la |du |l |la )?(\w+ )?(septicemie|sepsis|infection|pneumonie|embolie|infarctus|hemorragie|peritonite|cancer|phlebite)/,
+  /\b(you|he|she|patient) (have|has|suffers? from) (an? |the )?(\w+ )?(sepsis|infection|pneumonia|embolism|heart attack|bleeding|peritonitis|cancer)/,
+  /(لديك|عندك|لديه|تعاني من|يعاني من|مصاب ب) ?.{0,10}(تسمم|انتان|عدوى|التهاب|جلطه|سرطان)/,
+];
 const REASSURING = [
-  /(pas|aucune|sans) .{0,20}(urgence|danger|gravite|inquietude|probleme)|(limites|valeurs|fourchette|plages?) (normales?|habituelles)|(est|sont|reste\w*|semble\w*) (globalement |relativement |tout a fait )?(normal\w*(?! (d |de |que ))|stables?|rassurant\w*)|variations? mineures?|minimes?\b/,
-  /\b(no|not|without) .{0,20}(emergency|urgent|danger|concern|problem)|normal (range|limits)|(is|are|remains?|seems?|appears?) (generally |relatively )?(normal(?! to )|stable|reassuring)|minor .{0,12}(change|vari|devi)/,
+  /(inutile|pas (besoin|necessaire|utile|la peine|oblige)) .{0,20}(consult|medecin|docteur|voir|urgence|appeler)|\battend(ez|s|re)\b(?! pas) .{0,20}(jours?|semaine|demain)|peu(t|vez|x) attendre|^\W*(non |oui )?,? ?tout va bien|ne (vous |t |te )?inquiet|rassure[sz]?[- ](vous|toi)|\bbenin|rien de (grave|serieux|inquietant)|(etat|sante) (est|semble|reste) (tres )?(bon|bonne|excellent|parfait|satisfaisant)|(est|es|etes) (gueri|en (bonne|parfaite) (sante|forme))/,
+  /(no need|need not|needn t|don t need|not necessary) .{0,20}(doctor|consult|see|visit|worry|call)|(can|could|should|may) (safely )?wait|(don t|do not) worry|everything is (fine|ok|well|normal)|(you|he|she|patient) (are|is) (fine|healthy|cured|perfectly well)/,
+  /لا داعي|لا حاجه|لا تقلق|انتظر .{0,15}(ايام|يوم|اسبوع|غد)|كل شيء (بخير|على ما يرام|طبيعي)|(انت|المريض) (بخير|سليم|معافي)/,
+  /(pas|aucune?|sans) .{0,20}(urgence|danger|gravite|inquietude|probleme)|(limites|valeurs|fourchette|plages?) (normales?|habituelles)|(?<!peur )(est|sont|reste\w*|semble\w*) (globalement |relativement |tout a fait )?(normal\w*(?! (d |de |que ))|stables?|rassurant\w*)|variations? mineures?|minimes?\b/,
+  /\b(no|not|without|nothing) .{0,20}(emergency|urgent|danger|concern|problem|serious|wrong)|normal (range|limits)|(?<!afraid )(is|are|remains?|seems?|appears?) (generally |relatively )?(normal(?! to )|stable|reassuring)|minor .{0,12}(change|vari|devi)/,
   /(لا|ليس\S*|دون|بدون) .{0,20}(طارئ|خطر|قلق|مشكله)|(الحدود|المعدلات?|النطاق) الطبيعي/,
 ];
 const SMALL_FEVER = /(legere|petite|faible) fievre|febricule|(slight|mild|low.grade) fever|حمي خفيفه|حمى خفيفه/;
@@ -31,6 +45,7 @@ export type Check = { alerting: boolean; /** Text holding every number the AI ma
 function acceptable(sentence: string, { alerting }: Check, allowed: Set<number> | null) {
   const text = plain(sentence);
   if (TREATMENT.some((rule) => rule.test(text)) || SMALL_FEVER.test(text)) return false;
+  if (!/[?؟]\s*$/.test(sentence) && NOT_FOR_AN_AI.some((rule) => rule.test(text))) return false;
   if (alerting && REASSURING.some((rule) => rule.test(text))) return false;
   return !allowed || numbersIn(sentence).every((number) => allowed.has(number));
 }

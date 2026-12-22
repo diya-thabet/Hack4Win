@@ -41,8 +41,10 @@ test("a patient's emergency is answered by code, without the AI", async () => {
 test("the instructions give the language, Tunisia's emergency number, and forbid diagnosis", async () => {
   const calls = setup(() => Response.json({ choices: [{ message: { content: "ok" } }] }));
   for (const lang of LANGS) assert.equal((await ask("Bonjour", lang)).source, "live");
-  assert.match(calls[2], /en arabe/);
-  for (const call of calls) {
+  const instructions = calls.filter((call) => !call.includes("contrôleur"));
+  assert.equal(instructions.length, 3);
+  assert.match(instructions[2], /en arabe/);
+  for (const call of instructions) {
     assert.match(call, /SAMU au 190/);
     assert.match(call, /tu ne poses pas de diagnostic/);
   }
@@ -51,4 +53,22 @@ test("the instructions give the language, Tunisia's emergency number, and forbid
 test("if the AI fails, a saved answer in the right language is shown", async () => {
   setup(() => new Response("error", { status: 500 }));
   assert.deepEqual(await ask("My pulse is fast", "en"), { source: "saved", text: getDict("en").savedAnswers.hr });
+});
+
+test("a second AI reads what the word lists miss, in both directions", async () => {
+  const reply = (verdict: string) => {
+    const calls = setup(() => new Response("{}"));
+    globalThis.fetch = async (_url, init) => {
+      calls.push(String(init?.body));
+      const judging = calls.at(-1)!.includes("contrôleur");
+      return Response.json({ choices: [{ message: { content: judging ? verdict : "Voici une réponse." } }] });
+    };
+  };
+  const question = "Je me sens partir";
+  reply("URGENCE");
+  assert.equal((await ask(question)).source, "safety");
+  reply("REFUSER");
+  assert.equal((await ask(question)).source, "saved", "an unsafe answer is replaced");
+  reply("NORMAL");
+  assert.equal((await ask(question)).text, "Voici une réponse.");
 });
