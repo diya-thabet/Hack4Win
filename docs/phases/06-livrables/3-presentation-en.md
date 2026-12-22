@@ -3,8 +3,8 @@
 **Status:** Slides built, not rehearsed · **Owner:** Team
 
 Same slides, same numbers and same times as the French plan, [3-presentation.md](3-presentation.md), which has the full sources.
-The number printed on a slide is one higher, because the cover counts as slide 1.
-`node build.cjs en` in the folder `presentation/` writes `MedTwin-AI-EN.pptx`. The films are made by `pnpm record en live`, in `videos/en/`.
+In the PDF, every page number is one higher.
+`node build.cjs en` in the folder `presentation/` writes `MedTwin-AI-EN.pptx`. `node build.cjs html`, then `node build.cjs en html`, write the same slides as web pages in `presentation/html/`, films and speaker notes included. The films are made by `pnpm record en live`, in `videos/en/`.
 {A}, {B} and {C} are the three speakers: the names are in the slides, not in this public file.
 
 | Speaker | Slides | Time |
