@@ -11,7 +11,7 @@ import { EmergencyCall } from "./Emergency";
 import { Epicure } from "./Epicure";
 import { Markdown } from "./Markdown";
 
-type Line = ChatMessage & { source?: Source; failed?: boolean };
+type Line = ChatMessage & { source?: Source; told?: boolean; failed?: boolean };
 
 class ChatError extends Error {
   constructor(readonly status: number) {
@@ -19,7 +19,7 @@ class ChatError extends Error {
   }
 }
 
-async function ask(messages: ChatMessage[], about: { lang: string; patient?: string }, onWords: (text: string, source: Source) => void) {
+async function ask(messages: ChatMessage[], about: { lang: string; patient?: string }, onWords: (answer: Partial<Line>) => void) {
   const response = await fetch("/api/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -27,11 +27,12 @@ async function ask(messages: ChatMessage[], about: { lang: string; patient?: str
   });
   if (!response.ok || !response.body) throw new ChatError(response.status);
   const source = (response.headers.get("X-Answer-Source") ?? "saved") as Source;
+  const told = response.headers.has("X-Doctor-Told");
   const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
   let text = "";
   for (let part = await reader.read(); !part.done; part = await reader.read()) {
     text += part.value;
-    onWords(text, source);
+    onWords({ content: text, source, told });
   }
 }
 
@@ -70,8 +71,9 @@ function Bubble({ line, question }: { line: Line; question?: string }) {
             <EmergencyCall />
           </p>
         )}
+        {line.told && <p className="mt-3 font-semibold">{t.chat.told}</p>}
         {line.source && <p className="mt-1 text-sm text-ink-soft">{t.chat[line.source]}</p>}
-        {question && <AskDoctor question={question} />}
+        {question && !line.told && <AskDoctor question={question} />}
       </div>
     </li>
   );
@@ -100,7 +102,7 @@ export function Assistant({ role, patient }: { role: Role; patient?: string }) {
     setPrompt("");
     show({});
     try {
-      await ask(asked, { lang, patient: chosen || undefined }, (text, source) => show({ content: text, source }));
+      await ask(asked, { lang, patient: chosen || undefined }, show);
     } catch (error) {
       show({ failed: true, content: error instanceof ChatError && error.status === 429 ? t.chat.limit : t.chat.failed });
     } finally {
@@ -175,7 +177,7 @@ export function Assistant({ role, patient }: { role: Role; patient?: string }) {
             {t.chat.ask}
           </button>
         </div>
-        <p className="mt-2 text-sm text-ink-soft">{t.chat.privacy}</p>
+        <p className="mt-2 text-sm text-ink-soft">{role === "patient" ? `${t.chat.privacy} ${t.chat.privacyDanger}` : t.chat.privacy}</p>
       </form>
       <div ref={end} className="scroll-mb-28 lg:scroll-mb-4" />
     </div>

@@ -16,7 +16,7 @@ export function AlertDetails({ point, twin }: { point: Point; twin: Twin }) {
       <div>
         <h2 className="text-2xl font-bold">{t.twin.whatToDo}</h2>
         <ul className="mt-3 space-y-2">
-          {t.twin.actions.map((line) => (
+          {(twin.danger.length > 0 ? t.twin.dangerActions : t.twin.actions).map((line) => (
             <li key={line}>{line}</li>
           ))}
         </ul>

@@ -18,7 +18,7 @@ export function Moment({ file, twin }: { file: FileNow; twin: Twin }) {
   const count = said.length;
   const [seen, setSeen] = useState(count);
   if (count < seen) setSeen(count); // the 48 hours were started again
-  const open = file.alerting && count > seen && said[0].key === "well";
+  const open = file.changed && count > seen && said[0].key === "well";
 
   useEffect(() => {
     if (!open) return;

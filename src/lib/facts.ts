@@ -17,6 +17,8 @@ export type Facts = {
   history: string;
   hour: number;
   alertAt: number | null;
+  /** Measurements at a dangerous level that raised the alert at once. */
+  danger: Key[];
   newsAt: number | null;
   news: number;
   changed: number;
@@ -53,6 +55,7 @@ export function factsOf(person: Person, twin: Twin, hour: number, { messages = [
     history: clean(person.history),
     hour,
     alertAt: happened(twin.firstAlert, hour),
+    danger: happened(twin.firstAlert, hour) === null ? [] : twin.danger,
     newsAt: happened(twin.firstNews, hour),
     news: point.news.total,
     changed: drivers(point, twin).length,
@@ -74,9 +77,19 @@ export function rowText({ key, now, usual, state }: Facts["rows"][number], lang:
   return `${name} : ${formatNumber(now, lang)} ${unit} (${fill(t.twin.usually, { n: formatNumber(usual, lang) })}), ${t.levels[state]}`;
 }
 
+export const names = (keys: Key[], lang: Lang) => keys.map((key) => getDict(lang).vitals[key].name).join(getDict(lang).common.comma);
+
+function alertText(facts: Facts, lang: Lang) {
+  const words = getDict(lang).facts;
+  if (facts.alertAt === null) return words.noAlert;
+  return facts.danger.length > 0
+    ? fill(words.danger, { n: facts.alertAt, what: names(facts.danger, lang) })
+    : fill(words.alert, { n: facts.alertAt, count: facts.changed });
+}
+
 export function situation(facts: Facts, lang: Lang) {
   const { facts: words } = getDict(lang);
-  const alert = facts.alertAt === null ? words.noAlert : fill(words.alert, { n: facts.alertAt, count: facts.changed });
+  const alert = alertText(facts, lang);
   const score = facts.newsAt === null ? fill(words.score, { n: facts.news }) : fill(words.scoreAlert, { n: facts.news, at: facts.newsAt });
   return `${alert} ${score}`;
 }
@@ -105,7 +118,7 @@ export function contextOf(facts: Facts, lang: Lang): { factors: Factor[]; links:
   const context = add("person", `${t.file.context} : ${facts.context || "-"}`);
   const history = add("person", `${t.file.history} : ${facts.history || "-"}`);
   const rows = new Map(facts.rows.map((row) => [row.key, add("body", rowText(row, lang))]));
-  const alert = add("body", facts.alertAt === null ? t.facts.noAlert : fill(t.facts.alert, { n: facts.alertAt, count: facts.changed }));
+  const alert = add("body", alertText(facts, lang));
   add("body", facts.newsAt === null ? fill(t.facts.score, { n: facts.news }) : fill(t.facts.scoreAlert, { n: facts.news, at: facts.newsAt }));
   const feeling = add("voice", facts.feeling ? fill(t.facts.said, { text: t.patient.feelings[facts.feeling.key], n: facts.feeling.hour }) : t.facts.saidNothing);
   const barrier = facts.barrier && add("voice", fill(t.silent.barrier, { text: t.patient.barriers[facts.barrier.key] }));

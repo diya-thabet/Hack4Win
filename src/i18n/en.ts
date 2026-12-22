@@ -46,6 +46,7 @@ export const en: Dict = {
     notFound: "This page does not exist", goHome: "Go to the home page", crash: "This screen could not be shown", close: "Close",
   },
   doctor: {
+    dangerTitle: "{name} wrote a worrying message", dangerText: "This message stays here until someone takes care of it.", dangerReply: "Reply", dangerCare: "I am taking care of it",
     demoHint: "Demo: open {name}'s file, then start the 48 hours.",
     calmTitle: "All your patients are as usual", alertTitleOne: "One patient needs you", alertTitle: "{n} patients need you",
     calmText: "You will be warned here as soon as one of them changes.", alertText: "Start with these. The others are as usual.",
@@ -69,6 +70,11 @@ export const en: Dict = {
     calm: "{name} is as usual", changed: "{name}'s condition is changing",
     calmText: "The twin compares every hour with this patient's normal week.",
     changedText: "Several measurements are moving away from their normal. A clinician must check.",
+    dangerText: "Dangerous level: {what}. Check at once, without waiting for another measurement.",
+    dangerActions: ["Measure again at once: a badly placed sensor can be wrong.", "Call the patient now. No answer: send help, on 190.", "Tell the care team, for an urgent examination."],
+    future: "If nothing changes, the hospital score will ask for urgent help between hour {from} and hour {to}.",
+    futureHow: "Estimate: the twin continues the last 12 hours. On our simulated patients, the real hour is in this range about 3 times out of 4. The doctor can still change what happens.",
+    futureSee: "See the body at that moment", futureBack: "Back to now", futureTitle: "{name} around hour {n}, if nothing changes", futureText: "A projection, not a measurement. This is what we want to avoid.", futureBand: "estimate",
     start: "Start the 48 hours", resume: "Continue", pause: "Pause", restart: "Start again from zero",
     hospital: "Hospital score", twin: "Digital twin", twinHint: "this patient's limits", you: "You", youHint: "your decision",
     points: "NEWS2: {n}", alertAt: "Alert at {n} h", seek: "Drag to change the hour", seekLabel: "Hour of the simulation",
@@ -101,6 +107,7 @@ export const en: Dict = {
     joinTitle: "Link your account to your doctor", joinText: "Enter the code your doctor gave you. You will then see your measurements.", join: "Join my follow-up",
   },
   facts: {
+    danger: "Immediate alert at hour {n} of follow-up, dangerous level: {what}.",
     alert: "The twin raised the alert at hour {n} of follow-up: {count} measurements out of 5 are far from this patient's habits.",
     noAlert: "The twin has not raised an alert: the measurements stay close to this patient's habits.",
     score: "NEWS2 score: {n}. Its limits are the same for all adults.", scoreAlert: "NEWS2 score: {n}. It has asked for urgent review since hour {at}.",
@@ -145,12 +152,12 @@ export const en: Dict = {
   proof: {
     title: "How do we know?", intro: "Our results, good and bad. Everything is simulated: this tests the method, not its effect on real patients.",
     twinTitle: "Does the twin find the right moment?", twinText: "We create different virtual patients, with their days and nights, then count the alerts.",
-    cases: { ill: "Getting worse", stable: "Stable", shortEffort: "Stable, 1 h of effort", longEffort: "Stable, 4 h of effort" },
+    cases: { ill: "Getting worse", drop: "Oxygen drops suddenly", stable: "Stable", shortEffort: "Stable, 1 h of effort", longEffort: "Stable, 4 h of effort" },
     methods: { twin: "Our twin", rule: "Simple rule", forest: "Model alone", news: "NEWS2 score" },
     caseName: "Situation", alerts: "{n}%", when: "around hour {n}", want: "Expected", all: "an alert", nobody: "no alert",
     run: "Repeat the test with new patients", running: "Calculating: {n}%", tested: "{n} virtual patients per line, calculated in your browser or while the site was prepared.",
     limitsTitle: "What we do not know yet",
-    limits: ["A long effort often triggers a false alert. This is why the app asks the patient what they were doing, and a doctor decides.", "A simple rule does almost as well as our model on this simulated data.", "No real patient was followed. It would take hospital data, then a study with doctors.", "The listening level shown has not been compared with that of specialists."],
+    limits: ["A long effort often triggers a false alert. This is why the app asks the patient what they were doing, and a doctor decides.", "A simple rule does almost as well as our model on this simulated data.", "No real patient was followed. It would take hospital data, then a study with doctors.", "The listening level shown has not been compared with that of specialists.", "The projection follows a straight line. A real body can get worse faster, or recover."],
     methodsTitle: "The methods we follow", methodsText: "These are published methods. Following them does not mean the app is certified.", source: "Source",
     protocols: {
       news2: { name: "NEWS2", what: "The score British hospitals use to spot a patient who is getting worse.", where: "Shown next to the twin. The guide also says that any concern justifies an urgent review, whatever the score." },
@@ -196,6 +203,8 @@ export const en: Dict = {
     notUrgent: "In an emergency, call 190: messages are not read all the time.", doctor: "Doctor", patient: "Patient",
   },
   chat: {
+    distress: "Thank you for telling me. What you feel matters, and you do not have to carry it alone. Call 190 now, or ask someone close to stay with you.",
+    told: "Your doctor has been told, but may not be in front of the screen. Do not wait for a reply before calling 190.", privacyDanger: "If you describe a danger, that message is sent to your doctor.",
     toDoctor: "Send my question to my doctor", toDoctorDone: "Your doctor has received your question.",
     about: "Talk about", nobody: "No patient in particular", knows: "Epicurus reads this patient's measurements, age and situation. The name is never sent.",
     fileIdeas: ["Summarise this patient's situation", "What should I ask, even if they say they feel well?", "Explain the alert in simple words"],

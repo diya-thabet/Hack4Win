@@ -10,7 +10,7 @@ import type { User } from "@/server/accounts";
 import type { Live, LiveFile } from "@/server/live";
 import type { Message } from "@/server/patients";
 
-export type FileNow = LiveFile & { hour: number; running: boolean; alerting: boolean };
+export type FileNow = LiveFile & { hour: number; running: boolean; /** The twin alerted. */ changed: boolean; /** The doctor is needed: the twin alerted, or the patient wrote a danger. */ alerting: boolean };
 type Value = { user: User; files: FileNow[]; messages: Message[] | null; refresh: () => Promise<void>; watch: (id: string | null) => void };
 
 const Context = createContext<Value | null>(null);
@@ -53,12 +53,13 @@ export function LiveProvider({ user, initial, children }: { user: User; initial:
     () =>
       live.files.map((file) => {
         const clock = readClock(file.clock, now, file.firstAlert);
-        return { ...file, ...clock, alerting: file.firstAlert >= 0 && clock.hour >= file.firstAlert };
+        const changed = file.firstAlert >= 0 && clock.hour >= file.firstAlert;
+        return { ...file, ...clock, changed, alerting: changed || (user.role === "doctor" && file.danger !== null) };
       }),
-    [live.files, now],
+    [live.files, now, user.role],
   );
 
-  const alerts = files.filter((file) => file.alerting).length;
+  const alerts = files.reduce((sum, file) => sum + Number(file.changed) + Number(user.role === "doctor" && file.danger !== null), 0);
   const before = useRef(alerts);
   useEffect(() => {
     if (user.role === "doctor" && alerts > before.current) chime();

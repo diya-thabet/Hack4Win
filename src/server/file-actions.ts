@@ -64,6 +64,11 @@ export async function send(id: string, message: string) {
   return patients.sendMessage(await getDb(), user, text(id), text(message));
 }
 
+export async function takeCare(id: string) {
+  const user = await me();
+  return patients.handleDanger(await getDb(), user, text(id));
+}
+
 export async function tellFeeling(id: string, key: SignalKey, lang: string) {
   const user = await me();
   if (!isSignal(key)) return false;

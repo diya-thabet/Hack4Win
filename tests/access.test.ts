@@ -5,7 +5,7 @@ import { allowAttempt, checkLogin, closeSession, createSandboxUser, createUser, 
 import { openLocal, type Db } from "../src/server/db";
 import { fillDemo } from "../src/server/demo-data";
 import {
-  createFile, deleteFile, deleteReport, editReport, findFile, inviteCode, joinWithCode, listFiles, listMessages, listReports, markRead, moveClock,
+  createFile, deleteFile, handleDanger, deleteReport, editReport, findFile, inviteCode, joinWithCode, listFiles, listMessages, listReports, markRead, moveClock,
   listDecisions, readFacts, setAiReads, sandboxNameForCode, saveDecision, saveReport, sendMessage, sendSignal, updateFile, validateReport,
 } from "../src/server/patients";
 
@@ -193,4 +193,20 @@ test("only the patient decides whether the AI reads their messages", async () =>
   assert.equal(await setAiReads(db, reader, id, false), true);
   assert.equal(await read(), false);
   assert.ok((await listMessages(db, doctorB, id))!.some(({ text }) => text === "un secret"), "the doctor still reads them");
+});
+
+test("words of danger wait in front of the patient's own doctor until handled", async () => {
+  const worried = await account("worried", "patient");
+  const id = (await createFile(db, doctorB, profile, scenario))!;
+  await joinWithCode(db, worried, (await inviteCode(db, doctorB, id))!);
+  const waiting = async () => (await findFile(db, doctorB, id))!.danger?.text ?? null;
+  await sendMessage(db, worried, id, "Bonjour docteur");
+  await sendMessage(db, doctorB, id, "Avez-vous mal à la poitrine ?");
+  assert.equal(await waiting(), null, "a doctor's own words raise nothing");
+  await sendMessage(db, worried, id, "je veux mourir");
+  assert.equal(await waiting(), "je veux mourir");
+  const other = await createUser(db, { name: "C", email: "doctor-c@test.tn", password: "a long password", role: "doctor" });
+  for (const nobody of [other!, worried, stranger]) assert.equal(await handleDanger(db, nobody, id), false);
+  assert.equal(await handleDanger(db, doctorB, id), true);
+  assert.equal(await waiting(), null);
 });

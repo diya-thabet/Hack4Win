@@ -145,10 +145,10 @@ function Feelings() {
   const { file } = useFile();
   const { refresh } = useLive();
   const [note, setNote] = useState("");
-  const [danger, setDanger] = useState(false);
+  const [danger, setDanger] = useState("");
 
   async function tell(key: SignalKey, text: string) {
-    setDanger(isEmergency(text)); // at once, even if the network is slow
+    setDanger(isEmergency(text) ? text : ""); // at once, even if the network is slow
     const ok = await tellFeeling(file.id, key, lang).catch(() => false);
     setNote(ok ? fill(t.patient.sent, { text }) : t.errors.unavailable);
     await refresh();
@@ -167,7 +167,7 @@ function Feelings() {
           );
         })}
       </div>
-      {danger && <EmergencyNotice />}
+      {danger && <EmergencyNotice text={danger} told={file.danger !== null} />}
       <Hesitation onAnswer={(key) => tell(key, t.patient.barriers[key])} />
       <BeforeAlert onAnswer={tell} />
       <p role="status" className="mt-4 min-h-6 font-medium">{note}</p>

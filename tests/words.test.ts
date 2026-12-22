@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { changeClock, HOUR_MS, readClock } from "../src/lib/clock";
 import { savedAnswer } from "../src/lib/demo";
-import { isEmergency } from "../src/lib/emergency";
+import { isDistress, isEmergency } from "../src/lib/emergency";
 import { validateAccount, validateProfile } from "../src/lib/profile";
 import { fill, getDict, LANGS } from "../src/i18n";
 
@@ -53,4 +53,11 @@ test("forms refuse bad input", () => {
   assert.deepEqual(validateAccount({ name: "", email: "x", password: "short" }), { name: "required", email: "email", password: "password" });
   assert.deepEqual(validateAccount({ name: "A", email: "a@b.tn", password: "long enough" }), {});
   assert.equal(validateProfile({ name: "A", age: 130, city: "", context: "", history: "" }).age, "age");
+});
+
+test("a wish to die is recognised, and gets warmer words than a chest pain", () => {
+  const distress = ["je veux mourir", "J'ai envie d'en finir", "I want to kill myself", "أريد أن أموت", "n7eb nmout"];
+  assert.deepEqual(distress.filter((text) => !isDistress(text) || !isEmergency(text)), []);
+  assert.ok(!isDistress("J'ai mal à la poitrine"));
+  for (const lang of LANGS) assert.match(getDict(lang).chat.distress, /190/);
 });

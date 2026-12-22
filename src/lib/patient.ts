@@ -45,17 +45,23 @@ export type Scenario = {
   normal?: Partial<Record<Key, number>>;
   /** Physical effort: the body changes for a few hours, then comes back. */
   effort?: { from: number; hours: number };
+  /** From this hour, breathing suddenly gets worse, as in an asthma attack. */
+  attackAt?: number;
 };
 
 export const EFFORT: Record<Key, number> = { hr: 35, rr: 6, temp: 0.2, spo2: -1, sbp: 20 };
 
+export const ATTACK: Record<Key, number> = { hr: 25, rr: 8, temp: 0, spo2: -9, sbp: 5 };
+
 export const DEFAULT_SCENARIO: Scenario = { seed: 2026, complication: true };
 
-export function simulate({ seed, complication, normal, effort }: Scenario = DEFAULT_SCENARIO) {
+export function simulate({ seed, complication, normal, effort, attackAt }: Scenario = DEFAULT_SCENARIO) {
   const random = seeded(seed);
   const usual = { ...NORMAL, ...normal };
   const target = (hour: number) => {
-    if (effort && hour >= effort.from && hour < effort.from + effort.hours) return Object.fromEntries(KEYS.map((k) => [k, usual[k] + EFFORT[k]])) as Record<Key, number>;
+    const plus = (change: Record<Key, number>) => Object.fromEntries(KEYS.map((k) => [k, usual[k] + change[k]])) as Record<Key, number>;
+    if (effort && hour >= effort.from && hour < effort.from + effort.hours) return plus(EFFORT);
+    if (attackAt !== undefined && hour >= attackAt) return plus(ATTACK);
     if (!complication) return usual;
     if (hour <= 24) return between(usual, AT_24H, hour / 24);
     return between(AT_24H, AT_48H, (hour - 24) / 24);

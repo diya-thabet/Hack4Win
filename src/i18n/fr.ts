@@ -45,6 +45,7 @@ export const fr = {
     notFound: "Cette page n'existe pas", goHome: "Aller à l'accueil", crash: "L'écran n'a pas pu s'afficher", close: "Fermer",
   },
   doctor: {
+    dangerTitle: "{name} a écrit un message inquiétant", dangerText: "Ce message reste ici jusqu'à ce que quelqu'un s'en occupe.", dangerReply: "Répondre", dangerCare: "Je m'en occupe",
     demoHint: "Démonstration : ouvrez le dossier de {name}, puis lancez les 48 heures.",
     calmTitle: "Tous vos patients vont comme d'habitude", alertTitleOne: "Un patient a besoin de vous", alertTitle: "{n} patients ont besoin de vous",
     calmText: "Vous serez prévenu ici dès que l'un d'eux change.", alertText: "Commencez par ceux-ci. Les autres vont comme d'habitude.",
@@ -68,6 +69,11 @@ export const fr = {
     calm: "{name} va comme d'habitude", changed: "L'état de {name} change",
     calmText: "Le jumeau compare chaque heure à la semaine normale de ce patient.",
     changedText: "Plusieurs mesures s'éloignent de ses habitudes. Un soignant doit vérifier.",
+    dangerText: "Niveau dangereux : {what}. À vérifier tout de suite, sans attendre une autre mesure.",
+    dangerActions: ["Refaire la mesure tout de suite : un capteur mal placé peut se tromper.", "Appeler le patient maintenant. Pas de réponse : envoyer les secours, le 190.", "Prévenir l'équipe soignante pour un examen urgent."],
+    future: "Si rien ne change, le score de l'hôpital demandera une aide urgente entre {from} h et {to} h.",
+    futureHow: "Estimation : le jumeau prolonge les 12 dernières heures. Sur nos patients simulés, l'heure réelle est dans cette fourchette environ 3 fois sur 4. Le médecin peut encore changer la suite.",
+    futureSee: "Voir son corps à ce moment", futureBack: "Revenir à maintenant", futureTitle: "{name} vers {n} h, si rien ne change", futureText: "Projection, pas une mesure. C'est ce que l'on veut éviter.", futureBand: "estimation",
     start: "Lancer les 48 heures", resume: "Continuer", pause: "Pause", restart: "Recommencer à zéro",
     hospital: "Score de l'hôpital", twin: "Jumeau numérique", twinHint: "limites de ce patient", you: "Vous", youHint: "votre décision",
     points: "NEWS2 : {n}", alertAt: "Alerte à {n} h", seek: "Déplacez pour changer d'heure", seekLabel: "Heure de la simulation",
@@ -100,6 +106,7 @@ export const fr = {
     joinTitle: "Reliez votre compte à votre médecin", joinText: "Entrez le code que votre médecin vous a donné. Vous verrez ensuite vos mesures.", join: "Rejoindre mon suivi",
   },
   facts: {
+    danger: "Alerte immédiate à {n} h de suivi, niveau dangereux : {what}.",
     alert: "Le jumeau a donné l'alerte à {n} h de suivi : {count} mesures sur 5 s'éloignent des habitudes de ce patient.",
     noAlert: "Le jumeau n'a pas donné d'alerte : les mesures restent proches des habitudes de ce patient.",
     score: "Score NEWS2 : {n}. Ses limites sont les mêmes pour tous les adultes.", scoreAlert: "Score NEWS2 : {n}. Il demande un avis urgent depuis {at} h.",
@@ -144,12 +151,12 @@ export const fr = {
   proof: {
     title: "Comment on le sait ?", intro: "Nos résultats, les bons comme les mauvais. Tout est simulé : cela teste la méthode, pas son effet sur de vrais patients.",
     twinTitle: "Le jumeau repère-t-il le bon moment ?", twinText: "Nous créons des patients virtuels différents, avec leurs jours et leurs nuits, puis nous comptons les alertes.",
-    cases: { ill: "État qui s'aggrave", stable: "État stable", shortEffort: "Stable, 1 h d'effort", longEffort: "Stable, 4 h d'effort" },
+    cases: { ill: "État qui s'aggrave", drop: "Oxygène qui chute d'un coup", stable: "État stable", shortEffort: "Stable, 1 h d'effort", longEffort: "Stable, 4 h d'effort" },
     methods: { twin: "Notre jumeau", rule: "Règle simple", forest: "Modèle seul", news: "Score NEWS2" },
     caseName: "Situation", alerts: "{n} %", when: "vers {n} h", want: "Attendu", all: "une alerte", nobody: "aucune alerte",
     run: "Refaire le test avec de nouveaux patients", running: "Calcul en cours : {n} %", tested: "{n} patients virtuels par ligne, calculés dans votre navigateur ou pendant la préparation du site.",
     limitsTitle: "Ce que nous ne savons pas encore",
-    limits: ["Un long effort déclenche souvent une fausse alerte. C'est pourquoi l'application demande au patient ce qu'il faisait, et un médecin décide.", "Une règle simple fait presque aussi bien que notre modèle sur ces données simulées.", "Aucun vrai patient n'a été suivi. Il faudrait des données d'hôpital, puis une étude avec des médecins.", "Le niveau d'écoute affiché n'a pas été comparé à celui de spécialistes."],
+    limits: ["Un long effort déclenche souvent une fausse alerte. C'est pourquoi l'application demande au patient ce qu'il faisait, et un médecin décide.", "Une règle simple fait presque aussi bien que notre modèle sur ces données simulées.", "Aucun vrai patient n'a été suivi. Il faudrait des données d'hôpital, puis une étude avec des médecins.", "Le niveau d'écoute affiché n'a pas été comparé à celui de spécialistes.", "La projection suit une ligne droite. Un vrai corps peut s'aggraver plus vite, ou guérir."],
     methodsTitle: "Les méthodes que nous suivons", methodsText: "Ce sont des méthodes publiées. Les suivre ne veut pas dire que l'application est certifiée.", source: "Source",
     protocols: {
       news2: { name: "NEWS2", what: "Le score des hôpitaux britanniques pour repérer un patient qui s'aggrave.", where: "Affiché à côté du jumeau. Le guide dit aussi que toute inquiétude justifie un examen urgent, quel que soit le score." },
@@ -195,6 +202,8 @@ export const fr = {
     notUrgent: "Pour une urgence, appelez le 190 : les messages ne sont pas lus en continu.", doctor: "Médecin", patient: "Patient",
   },
   chat: {
+    distress: "Merci de me l'avoir dit. Ce que vous ressentez compte, et vous n'avez pas à le porter seul. Appelez le 190 maintenant, ou demandez à un proche de rester près de vous.",
+    told: "Votre médecin est prévenu, mais il n'est peut-être pas devant son écran. N'attendez pas sa réponse pour appeler le 190.", privacyDanger: "Si vous décrivez un danger, ce message est envoyé à votre médecin.",
     toDoctor: "Envoyer ma question à mon médecin", toDoctorDone: "Votre médecin a reçu votre question.",
     about: "Parler de", nobody: "Aucun patient en particulier", knows: "Epicurus lit les mesures de ce patient, son âge et sa situation. Le nom n'est jamais envoyé.",
     fileIdeas: ["Résume la situation de ce patient", "Que lui demander, même s'il dit aller bien ?", "Explique l'alerte avec des mots simples"],

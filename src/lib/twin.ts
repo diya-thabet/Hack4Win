@@ -18,6 +18,15 @@ export type Point = {
   news: ReturnType<typeof news2>;
 };
 
+/**
+ * A level that is dangerous for anyone must not wait three hours: it alerts at
+ * once if the hospital score calls it urgent and it is not usual for this patient.
+ */
+export function dangers(vitals: Vitals, z: Record<Key, number>): Key[] {
+  const { urgent, points } = news2(vitals);
+  return urgent ? KEYS.filter((key) => points[key] > 0 && Math.abs(z[key]) >= FAR).sort((a, b) => points[b] - points[a]) : [];
+}
+
 export function buildTwin(scenario: Scenario = DEFAULT_SCENARIO) {
   const { baseline, episode } = simulate(scenario);
 
@@ -49,18 +58,18 @@ export function buildTwin(scenario: Scenario = DEFAULT_SCENARIO) {
   };
 
   const points = episode.map(judge);
-  const firstAlert = points.findIndex((_, i) =>
-    i >= HOURS_IN_A_ROW - 1 && points.slice(i - HOURS_IN_A_ROW + 1, i + 1).every((p) => p.unusual),
-  );
+  const drifting = (list: Point[], i: number) => i >= HOURS_IN_A_ROW - 1 && list.slice(i - HOURS_IN_A_ROW + 1, i + 1).every((p) => p.unusual);
+  const alerts = (list: Point[]) => (p: Point, i: number) => drifting(list, i) || dangers(p.vitals, p.z).length > 0;
+  const firstAlert = points.findIndex(alerts(points));
+  /** Measurements at a dangerous level, when that is what raised the alert. */
+  const danger = firstAlert >= 0 && !drifting(points, firstAlert) ? dangers(points[firstAlert].vitals, points[firstAlert].z) : [];
   const firstNews = points.findIndex((p) => p.news.urgent);
 
   // Count alerts the same rule would have raised during the normal week.
   const normal = baseline.map(judge);
-  const falseAlerts = normal.filter((_, i) =>
-    i >= HOURS_IN_A_ROW - 1 && normal.slice(i - HOURS_IN_A_ROW + 1, i + 1).every((p) => p.unusual),
-  ).length;
+  const falseAlerts = normal.filter(alerts(normal)).length;
 
-  return { baseline, points, stats, threshold, firstAlert, firstNews, falseAlerts };
+  return { baseline, points, stats, threshold, firstAlert, danger, firstNews, falseAlerts };
 }
 
 export type Twin = ReturnType<typeof buildTwin>;

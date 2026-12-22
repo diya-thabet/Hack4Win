@@ -3,6 +3,7 @@
 import { trainForest } from "./iforest";
 import { news2, type Vitals } from "./news2";
 import { EFFORT, KEYS, seeded, type Key } from "./patient";
+import { dangers } from "./twin";
 
 type Values = Record<Key, number>;
 const USUAL: Values = { hr: 62, rr: 14, temp: 36.6, spo2: 98, sbp: 135 };
@@ -12,13 +13,15 @@ const DAY: Values = { hr: 6, rr: 1, temp: 0.3, spo2: -0.4, sbp: 8 }; // day and 
 const ILL_24: Values = { hr: 26, rr: 6, temp: 1.2, spo2: -2, sbp: -23 };
 const ILL_48: Values = { hr: 56, rr: 11, temp: 2.3, spo2: -6, sbp: -39 };
 
-export const CASES = { ill: { ill: true, effort: 0 }, stable: { ill: false, effort: 0 }, shortEffort: { ill: false, effort: 1 }, longEffort: { ill: false, effort: 4 } };
+type Setting = { ill: boolean; effort: number; drop?: boolean };
+const DROP = 11; // oxygen lost in one hour, nothing else moves
+export const CASES = { ill: { ill: true, effort: 0 }, drop: { ill: true, effort: 0, drop: true }, stable: { ill: false, effort: 0 }, shortEffort: { ill: false, effort: 1 }, longEffort: { ill: false, effort: 4 } } satisfies Record<string, Setting>;
 export type Case = keyof typeof CASES;
 export const METHODS = ["twin", "rule", "forest", "news"] as const;
 export type Method = (typeof METHODS)[number];
 export type Result = Record<Method, { percent: number; hour: number | null }>;
 
-function virtualPatient(seed: number, { ill, effort }: { ill: boolean; effort: number }) {
+function virtualPatient(seed: number, { ill, effort, drop }: Setting) {
   const random = seeded(seed);
   const usual = Object.fromEntries(KEYS.map((k) => [k, USUAL[k] + (random() * 2 - 1) * PERSON[k]])) as Values;
   const severity = 0.5 + random() * 0.7;
@@ -26,7 +29,8 @@ function virtualPatient(seed: number, { ill, effort }: { ill: boolean; effort: n
   const read = (h: number, followUp: boolean): Vitals => {
     const value = (k: Key) => {
       let raw = usual[k] + (random() + random() + random() - 1.5) * 2 * NOISE[k] + DAY[k] * Math.sin(((h - 9) / 12) * Math.PI);
-      if (followUp && ill) raw += severity * illness(k, h);
+      if (followUp && drop && k === "spo2" && h >= 20) raw -= DROP;
+      if (followUp && ill && !drop) raw += severity * illness(k, h);
       if (followUp && h >= 20 && h < 20 + effort) raw += EFFORT[k];
       return k === "temp" ? Math.round(raw * 10) / 10 : Math.round(raw);
     };
@@ -37,7 +41,7 @@ function virtualPatient(seed: number, { ill, effort }: { ill: boolean; effort: n
 }
 
 /** First hour each method alerts, -1 if never. */
-function firstAlerts(seed: number, setting: { ill: boolean; effort: number }): Record<Method, number> {
+function firstAlerts(seed: number, setting: Setting): Record<Method, number> {
   const { week, next } = virtualPatient(seed, setting);
   const stats = KEYS.map((k) => {
     const values = week.map((v) => v[k]);
@@ -51,7 +55,9 @@ function firstAlerts(seed: number, setting: { ill: boolean; effort: number }): R
   const far = (v: Vitals) => z(v).filter((x) => Math.abs(x) >= 2).length >= 2;
   const unusual = (v: Vitals) => score(z(v)) > threshold;
   const threeInARow = (test: (v: Vitals) => boolean) => next.findIndex((_, i) => i >= 2 && [0, 1, 2].every((j) => test(next[i - j])));
-  return { twin: threeInARow((v) => far(v) && unusual(v)), rule: threeInARow(far), forest: threeInARow(unusual), news: next.findIndex((v) => news2(v).urgent) };
+  const drift = threeInARow((v) => far(v) && unusual(v));
+  const danger = next.findIndex((v) => dangers(v, Object.fromEntries(KEYS.map((k, i) => [k, z(v)[i]])) as Values).length > 0);
+  return { twin: drift < 0 || danger < 0 ? Math.max(drift, danger) : Math.min(drift, danger), rule: threeInARow(far), forest: threeInARow(unusual), news: next.findIndex((v) => news2(v).urgent) };
 }
 
 /** Percentage of patients with an alert, and the hour by which half of them had it. */

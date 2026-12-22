@@ -61,7 +61,7 @@ export function Messages({ file, suggestion = "" }: { file: FileNow; suggestion?
   const { user, messages, watch, refresh } = useLive();
   const [text, setText] = useState("");
   const [failed, setFailed] = useState(false);
-  const [danger, setDanger] = useState(false);
+  const [danger, setDanger] = useState("");
   const { id } = file;
 
   useEffect(() => {
@@ -73,7 +73,7 @@ export function Messages({ file, suggestion = "" }: { file: FileNow; suggestion?
     event.preventDefault();
     const message = text.trim() || suggestion;
     if (!message) return;
-    setDanger(user.role === "patient" && isEmergency(message));
+    setDanger(user.role === "patient" && isEmergency(message) ? message : "");
     const ok = await send(id, message).catch(() => false);
     setFailed(!ok);
     if (ok) setText("");
@@ -95,7 +95,7 @@ export function Messages({ file, suggestion = "" }: { file: FileNow; suggestion?
         />
         <button className="btn btn-main">{t.common.send}</button>
       </form>
-      {danger && <EmergencyNotice />}
+      {danger && <EmergencyNotice text={danger} told={file.danger !== null} />}
       {failed && <p role="alert" className="mt-2 text-alert">{t.errors.unavailable}</p>}
       <p className="mt-3 text-sm text-ink-soft">{t.messages.notUrgent}</p>
     </section>

@@ -155,8 +155,8 @@ export const STORIES: Story[] = [
   },
   {
     id: "leila",
-    person: { name: "Leïla M.", age: 39, city: "Monastir", context: "Suivi après une hospitalisation pour asthme", history: "Asthme", scenario: { seed: 11, complication: false, normal: { hr: 72, sbp: 118 } } },
+    person: { name: "Leïla M.", age: 39, city: "Monastir", context: "Suivi après une hospitalisation pour asthme", history: "Asthme", scenario: { seed: 11, complication: false, normal: { hr: 72, sbp: 118 }, attackAt: 9 } },
     account: false, hour: 0, unread: 0, lines: [],
-    shows: "Has not joined yet: open \"Dossier\", \"Créer un code\", then join with a new patient account",
+    shows: "Run the 48 hours: her oxygen drops and the alert is immediate, at hour 9. Has not joined yet: open \"Dossier\", \"Créer un code\", then join with a new patient account",
   },
 ];

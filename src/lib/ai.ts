@@ -2,11 +2,11 @@
 // patient's file, watched by a judge, then a prepared answer if all else fails.
 import { getDict, type Lang } from "../i18n";
 import { savedAnswer } from "./demo";
-import { isEmergency } from "./emergency";
+import { isDistress, isEmergency } from "./emergency";
 import { withSources, type Facts } from "./facts";
 import { askFanar, type ChatMessage } from "./fanar";
 import { review } from "./guard";
-import { soundsDangerous, soundsUnsafe } from "./judge";
+import { dangerIn, soundsUnsafe } from "./judge";
 import { CITE, LANGUAGE, rulesFor } from "./writing";
 
 export type { ChatMessage };
@@ -45,16 +45,17 @@ type Asked = { messages: ChatMessage[]; lang: Lang; reader: Reader; facts?: Fact
 export async function answer({ messages, lang, reader, facts }: Asked): Promise<{ source: Source; words: AsyncGenerator<string> }> {
   const dict = getDict(lang);
   const question = messages[messages.length - 1].content;
-  const emergency = { source: "safety" as const, words: typed(dict.chat.emergency) };
+  const safety = (kind: "emergency" | "distress") => ({ source: "safety" as const, words: typed(dict.chat[kind]) });
   const patient = reader === "patient";
-  if (patient && isEmergency(question)) return emergency;
+  if (patient && isEmergency(question)) return safety(isDistress(question) ? "distress" : "emergency");
 
   // The judge reads the question while the answer is being written: a danger is
   // announced as soon as it is seen, without waiting for that answer.
   // The reminder sits next to the question, where the model follows it best.
   const asked = patient || !facts ? messages : [...messages.slice(0, -1), { role: "user" as const, content: `${question}\n\n${CITE}` }];
   const writing = askFanar(asked, systemPrompt(lang, reader, facts));
-  if (patient && (await soundsDangerous(question))) return emergency;
+  const danger = patient ? await dangerIn(question) : null;
+  if (danger) return safety(danger);
   const live = await writing;
   const reviewed = live && review(live, { alerting: Boolean(facts && facts.alertAt !== null) }).text;
   // Nobody stands between the AI and a patient, so the answer is read once more.

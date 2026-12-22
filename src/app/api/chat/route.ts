@@ -2,7 +2,7 @@ import { isLang } from "@/i18n";
 import { answer, type ChatMessage } from "@/lib/ai";
 import { allowAttempt } from "@/server/accounts";
 import { getDb } from "@/server/db";
-import { listFiles, readFacts } from "@/server/patients";
+import { listFiles, readFacts, sendMessage } from "@/server/patients";
 import { currentUser } from "@/server/session";
 import { withoutName } from "@/lib/facts";
 
@@ -41,6 +41,8 @@ export async function POST(request: Request) {
   const safe = messages.map((message) => ({ ...message, content: names.reduce(withoutName, message.content) }));
 
   const { source, words } = await answer({ messages: safe, lang: isLang(body.lang) ? body.lang : "fr", reader: user.role, facts });
+  // A danger said to a machine must reach a human.
+  const told = source === "safety" && file ? await sendMessage(db, user, file.id, messages[messages.length - 1].content, true).catch(() => false) : false;
   const encoder = new TextEncoder();
   const stream = new ReadableStream({
     async pull(controller) {
@@ -52,5 +54,5 @@ export async function POST(request: Request) {
       await words.return(undefined);
     },
   });
-  return new Response(stream, { headers: { "Content-Type": "text/plain; charset=utf-8", "X-Answer-Source": source } });
+  return new Response(stream, { headers: { "Content-Type": "text/plain; charset=utf-8", "X-Answer-Source": source, ...(told && { "X-Doctor-Told": "yes" }) } });
 }

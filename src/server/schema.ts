@@ -48,6 +48,8 @@ create index if not exists messages_patient on messages(patient_id, id);
 alter table patients add column if not exists ai_reads boolean not null default true;
 alter table messages add column if not exists signal text;
 alter table messages add column if not exists hour int;
+alter table messages add column if not exists danger boolean not null default false;
+alter table messages add column if not exists handled_at timestamptz;
 create table if not exists reports (
   id uuid primary key default gen_random_uuid(),
   patient_id uuid not null references patients(id) on delete cascade,

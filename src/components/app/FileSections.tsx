@@ -81,7 +81,7 @@ export function FileMessages() {
   const { file } = useFile();
   return (
     <div>
-      <Messages file={file} suggestion={file.alerting ? t.messages.suggestion : ""} />
+      <Messages file={file} suggestion={file.changed ? t.messages.suggestion : ""} />
       <Listening id={file.id} />
     </div>
   );

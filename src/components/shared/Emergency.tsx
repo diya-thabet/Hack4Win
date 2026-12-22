@@ -2,6 +2,7 @@
 
 import { Phone } from "lucide-react";
 import { useWords } from "@/i18n/client";
+import { isDistress } from "@/lib/emergency";
 
 export function EmergencyCall({ strong = true }: { strong?: boolean }) {
   const { t } = useWords();
@@ -13,11 +14,12 @@ export function EmergencyCall({ strong = true }: { strong?: boolean }) {
 }
 
 /** Shown when a patient's own words describe a danger: do not wait for a reply. */
-export function EmergencyNotice() {
+export function EmergencyNotice({ text, told }: { text: string; told: boolean }) {
   const { t } = useWords();
   return (
     <div role="alert" className="mt-4 space-y-3 rounded-[14px] bg-alert-soft p-5">
-      <p className="text-lg font-semibold">{t.chat.emergency}</p>
+      <p className="text-lg font-semibold">{isDistress(text) ? t.chat.distress : t.chat.emergency}</p>
+      {told && <p>{t.chat.told}</p>}
       <EmergencyCall />
     </div>
   );

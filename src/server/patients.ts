@@ -5,13 +5,14 @@ import { contextOf, factsOf, type Factor, type Facts } from "../lib/facts";
 import type { Lang } from "../i18n";
 import type { Scenario } from "../lib/patient";
 import type { ProfileInput } from "../lib/profile";
+import { isEmergency } from "../lib/emergency";
 import type { Signal } from "../lib/signals";
 import { buildTwin, type Twin } from "../lib/twin";
 import type { Role, User } from "./accounts";
 import type { Db } from "./db";
 import { hashCode, newCode } from "./secrets";
 
-export type PatientFile = ProfileInput & { id: string; scenario: Scenario; clock: Clock; joined: boolean; unread: number; last: string | null; signals: Signal[]; /** The patient lets the AI read their messages. */ aiReads: boolean };
+export type PatientFile = ProfileInput & { id: string; scenario: Scenario; clock: Clock; joined: boolean; unread: number; last: string | null; signals: Signal[]; /** The patient lets the AI read their messages. */ aiReads: boolean; /** Words of danger from the patient that no doctor has taken care of yet. */ danger: { text: string; at: string } | null };
 export type Message = { id: string; from: Role; text: string; at: string };
 
 type Row = ProfileInput & {
@@ -24,6 +25,7 @@ type Row = ProfileInput & {
   last: string | null;
   signals: Signal[] | null;
   aiReads: boolean;
+  danger: PatientFile["danger"];
 };
 
 const MINE: Record<Role, string> = { doctor: "patients.doctor_id = $1", patient: "patients.user_id = $1" };
@@ -37,7 +39,9 @@ const select = (role: Role) => `
     (select count(*)::int from messages m where m.patient_id = patients.id and m.read_at is null and m.sender <> '${role}') as unread,
     (select text from messages m where m.patient_id = patients.id order by m.id desc limit 1) as last,
     (select json_agg(json_build_object('key', signal, 'hour', hour) order by id desc)
-     from (select id, signal, hour from messages m where m.patient_id = patients.id and signal is not null order by id desc limit 20) said) as signals
+     from (select id, signal, hour from messages m where m.patient_id = patients.id and signal is not null order by id desc limit 20) said) as signals,
+    (select json_build_object('text', text, 'at', created_at) from messages m
+     where m.patient_id = patients.id and m.danger and m.handled_at is null order by id desc limit 1) as danger
   from patients where ${MINE[role]}`;
 
 // Building a twin takes a few milliseconds; a list of patients adds up.
@@ -147,10 +151,18 @@ export async function listMessages(db: Db, user: User, id: string): Promise<Mess
   return rows.map((row) => ({ id: String(row.id), from: row.sender, text: row.text, at: new Date(row.created_at).toISOString() }));
 }
 
-export async function sendMessage(db: Db, user: User, id: string, text: string) {
+/** `danger` puts the message at the top of the doctor's screen until they take care of it. */
+export async function sendMessage(db: Db, user: User, id: string, text: string, danger = isEmergency(text)) {
   const clean = text.trim().slice(0, 500);
   if (!clean || !(await findFile(db, user, id))) return false;
-  await db.query("insert into messages (patient_id, sender, text) values ($1, $2, $3)", [id, user.role, clean]);
+  await db.query("insert into messages (patient_id, sender, text, danger) values ($1, $2, $3, $4)", [id, user.role, clean, user.role === "patient" && danger]);
+  return true;
+}
+
+/** The doctor says "I am taking care of it". */
+export async function handleDanger(db: Db, doctor: User, id: string) {
+  if (!(await ownedByDoctor(db, doctor, id))) return false;
+  await db.query("update messages set handled_at = now() where patient_id = $1 and danger and handled_at is null", [id]);
   return true;
 }
 
@@ -165,7 +177,7 @@ const hourOf = (file: PatientFile) => readClock(file.clock, Date.now(), twinOf(f
 export async function sendSignal(db: Db, patient: User, id: string, key: Signal["key"], text: string) {
   const file = patient.role === "patient" ? await findFile(db, patient, id) : null;
   if (!file) return false;
-  await db.query("insert into messages (patient_id, sender, text, signal, hour) values ($1, 'patient', $2, $3, $4)", [id, text.slice(0, 500), key, hourOf(file)]);
+  await db.query("insert into messages (patient_id, sender, text, signal, hour, danger) values ($1, 'patient', $2, $3, $4, $5)", [id, text.slice(0, 500), key, hourOf(file), isEmergency(text)]);
   return true;
 }
 

@@ -39,7 +39,16 @@ export function plain(text: string) {
     .replace(/['’]/g, " ");
 }
 
+// Someone who wants to die needs other words than someone with chest pain.
+const DISTRESS = [
+  /suicid|me tuer|me faire du mal|envie d en finir|plus envie de vivre|(veux|envie de|prefer\w*|voudrais) (mourir|en finir|disparaitre)/,
+  /kill(ing)? myself|end my life|(want|going) to die|hurt(ing)? myself|(n7eb|nheb) nmout/,
+  /انتحار|انتحر|(نحب|اريد|بدي)( ان)? (نموت|اموت|الموت)|اقتل نفسي|نقتل روحي|اوذي نفسي/,
+];
+
+export const isDistress = (text: string) => DISTRESS.some((sign) => sign.test(plain(text)));
+
 export function isEmergency(text: string) {
   const clean = plain(text);
-  return SIGNS.some((sign) => sign.test(clean));
+  return isDistress(text) || SIGNS.some((sign) => sign.test(clean));
 }

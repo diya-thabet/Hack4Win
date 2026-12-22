@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { useWords } from "@/i18n/client";
 import { Epicure } from "../shared/Epicure";
+import { DangerMessage } from "./DangerMessage";
 import { useLive } from "./Live";
 import { PatientRow } from "./PatientRow";
 
@@ -11,6 +12,7 @@ export function DoctorToday() {
   const { t, to, fill } = useWords();
   const { files, user } = useLive();
   const alerts = files.filter((file) => file.alerting);
+  const changed = files.filter((file) => file.changed);
   const wrote = files.filter((file) => !file.alerting && file.unread > 0);
   const firstDemo = user.sandbox ? files[0] : undefined;
 
@@ -38,9 +40,11 @@ export function DoctorToday() {
         </div>
       </div>
 
-      {alerts.length > 0 && (
+      {files.map((file) => file.danger && <DangerMessage key={file.id} file={file} />)}
+
+      {changed.length > 0 && (
         <ul className="space-y-3">
-          {alerts.map((file) => (
+          {changed.map((file) => (
             <li key={file.id} className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] bg-alert-soft p-6">
               <div>
                 <h2 className="text-2xl font-bold">{file.name}</h2>

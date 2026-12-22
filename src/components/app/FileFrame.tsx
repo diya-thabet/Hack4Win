@@ -7,6 +7,7 @@ import { createContext, useContext, useMemo } from "react";
 import { useWords } from "@/i18n/client";
 import { buildTwin, type Twin } from "@/lib/twin";
 import { Epicure } from "../shared/Epicure";
+import { DangerMessage } from "./DangerMessage";
 import { useLive, type FileNow } from "./Live";
 
 const Context = createContext<{ file: FileNow; twin: Twin } | null>(null);
@@ -63,6 +64,7 @@ export function FileFrame({ id, children }: { id: string; children: React.ReactN
           ))}
         </nav>
       </div>
+      {file.danger && <div className="mb-5"><DangerMessage file={file} /></div>}
       {children}
     </FileProvider>
   );
