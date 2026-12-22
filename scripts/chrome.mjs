@@ -25,7 +25,7 @@ const HELPERS = (t) => `
 
 export async function openChrome() {
   const profile = mkdtempSync(join(tmpdir(), "shots-"));
-  const chrome = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--hide-scrollbars", "--mute-audio", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", "--disable-background-timer-throttling", "about:blank"], { stdio: "ignore" });
+  const chrome = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--hide-scrollbars", "--mute-audio", "--enable-unsafe-swiftshader", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", "--disable-background-timer-throttling", "about:blank"], { stdio: "ignore" });
   const file = join(profile, "DevToolsActivePort");
   for (let i = 0; i < 100 && !existsSync(file); i++) await pause(100);
   await pause(200);
@@ -33,9 +33,11 @@ export async function openChrome() {
   const socket = new WebSocket(`ws://127.0.0.1:${port}${path}`);
   await new Promise((resolve) => socket.addEventListener("open", resolve, { once: true }));
   const waiting = new Map();
+  const heard = new Map(); // what Chrome tells without being asked
   let last = 0;
   socket.addEventListener("message", ({ data }) => {
-    const { id, result, error } = JSON.parse(data);
+    const { id, result, error, method, params, sessionId } = JSON.parse(data);
+    if (method) return heard.get(`${sessionId} ${method}`)?.(params);
     const answer = waiting.get(id);
     waiting.delete(id);
     if (error) answer?.reject(new Error(error.message));
@@ -46,7 +48,7 @@ export async function openChrome() {
       waiting.set(++last, { resolve, reject });
       socket.send(JSON.stringify({ id: last, method, params, sessionId }));
     });
-  return { send, close: () => chrome.kill() };
+  return { send, on: (sessionId, method, react) => heard.set(`${sessionId} ${method}`, react), close: () => chrome.kill() };
 }
 
 export class Tab {
@@ -54,7 +56,7 @@ export class Tab {
     const tab = new this();
     const { targetId } = await browser.send("Target.createTarget", { url: "about:blank", browserContextId: context, newWindow: true });
     const { sessionId } = await browser.send("Target.attachToTarget", { targetId, flatten: true });
-    Object.assign(tab, { lang, phone, send: (method, params) => browser.send(method, params, sessionId) });
+    Object.assign(tab, { lang, phone, on: (method, react) => browser.on(sessionId, method, react), send: (method, params) => browser.send(method, params, sessionId) });
     await tab.send("Page.enable");
     await tab.send("Page.addScriptToEvaluateOnNewDocument", { source: HELPERS(DICTS[lang]) });
     await tab.size(phone ? 900 : 860);
@@ -94,8 +96,8 @@ export const button = (words) => `T(${words}, "button, button *").closest("butto
 export const link = (words) => `T(${words}, "a, a *").closest("a")`;
 
 /** The built app with invented patients and a database in memory. */
-export async function startApp() {
-  const env = { ...process.env, DEMO_MODE: "true", LOCAL_DB: "memory", DATABASE_URL: "" };
+export async function startApp(more = {}) {
+  const env = { ...process.env, DEMO_MODE: "true", ...more, LOCAL_DB: "memory", DATABASE_URL: "" };
   const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", "3100"], { env, stdio: ["ignore", "ignore", "inherit"] });
   for (let i = 0; i < 100 && !(await fetch(`${BASE}/api/ready`).then((r) => r.ok, () => false)); i++) await pause(300);
   return server;

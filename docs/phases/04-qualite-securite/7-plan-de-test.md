@@ -23,7 +23,7 @@ Every result below was measured on 22/12/2026 on the team's laptop. Run the comm
 **Branch**: each time the program must choose ("is the pulse above 90?"), there are two roads. Branch coverage counts the
 roads the tests really took. It is stricter than counting lines.
 
-**What the percentage covers**: the logic (`src/lib`, `src/server`) and the texts, in the 44 files that the unit and integration tests load.
+**What the percentage covers**: the logic (`src/lib`, `src/server`) and the texts, in the 48 files that the unit and integration tests load.
 It does not count the screens, nor 7 small files that only work inside the running app (session, forms, sound). Those are
 exercised by the browser journeys, without a percentage.
 

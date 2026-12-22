@@ -6,5 +6,6 @@ Everything the subject asks for, in French.
 |---|---|---|
 | [Functional documentation](1-doc-fonctionnelle.md) | To do | Claude |
 | [Technical documentation](2-doc-technique.md) | To do | Claude |
-| [Slides](3-presentation.md) | To do | Teammate |
-| [Backup video](4-video.md) | To do | Teammate |
+| [Slides: content for 20 minutes](3-presentation.md) | Content done, slides to build | Claude, team |
+| [Videos](4-video.md) | Done, except the alarm box filmed by the team | Claude, team |
+| [Pictures](captures/README.md) | Done | Claude |

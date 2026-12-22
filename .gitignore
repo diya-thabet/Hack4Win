@@ -47,3 +47,6 @@ next-env.d.ts
 
 # Demo logins, written by `pnpm seed`
 COMPTES-DEMO.md
+
+# films for the slides, too big for git: `pnpm record`
+/videos/
