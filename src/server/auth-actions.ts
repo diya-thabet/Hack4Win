@@ -3,10 +3,10 @@
 import { redirect } from "next/navigation";
 import { getDict, isLang, type Lang } from "@/i18n";
 import { validateAccount, type FieldError } from "@/lib/profile";
-import { DEMO_PATIENTS } from "@/lib/roster";
 import { allowAttempt, checkLogin, createSandboxUser, createUser, deleteUser, type Role } from "./accounts";
 import { getDb } from "./db";
-import { createFile, joinWithCode, sandboxNameForCode } from "./patients";
+import { fillDemo } from "./demo-data";
+import { joinWithCode, sandboxNameForCode } from "./patients";
 import { currentUser, signIn, signOut, visitorAddress } from "./session";
 
 export type FormProblem = FieldError | "login" | "taken" | "tooMany" | "code" | "confirm" | "unavailable";
@@ -77,7 +77,7 @@ export async function logout() {
   await signOut();
 }
 
-/** A private copy of the demo for each visitor, with its own three patients. */
+/** A private copy of the demo for each visitor, with its own patients and their history. */
 export async function startDemo(form: FormData) {
   const lang = langOf(form.get("lang"));
   // Back to a demo already open: its patient's phone stays connected.
@@ -85,9 +85,8 @@ export async function startDemo(form: FormData) {
   if (current?.sandbox && current.role === "doctor") redirect(`/${lang}/doctor`);
   const db = await getDb();
   if (!(await allowAttempt(db, `demo:${await visitorAddress()}`, 100, MINUTES))) redirect(`/${lang}/login`);
-  const words = getDict(lang).demoPatients;
-  const doctor = await createSandboxUser(db, words.doctor, "doctor");
-  for (const { id, age, scenario } of DEMO_PATIENTS) await createFile(db, doctor, { ...words[id], age }, scenario);
+  const doctor = await createSandboxUser(db, getDict(lang).demoPatients.doctor, "doctor");
+  await fillDemo(db, doctor, lang);
   await signIn(doctor);
   redirect(`/${lang}/doctor`);
 }

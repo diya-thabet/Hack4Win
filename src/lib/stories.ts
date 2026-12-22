@@ -1,10 +1,10 @@
 // Fictional patients with a past: conversations, one-tap answers, decisions
 // and reports, so that every screen has something to test. Nobody here exists.
-import { fill } from "../src/i18n";
-import { fr } from "../src/i18n/fr";
-import type { Scenario } from "../src/lib/patient";
-import { MOODS, type Mood, type SignalKey } from "../src/lib/signals";
-import type { ProfileInput } from "../src/lib/profile";
+import { fill } from "../i18n";
+import { fr } from "../i18n/fr";
+import type { Scenario } from "./patient";
+import { MOODS, type Mood, type SignalKey } from "./signals";
+import type { ProfileInput } from "./profile";
 
 /** Days before today and time, or minutes before now. */
 type When = [days: number, time: string] | number;

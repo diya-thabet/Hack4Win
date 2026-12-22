@@ -98,8 +98,8 @@ async function demoAndPrivacy(stranger) {
   const demo = new Person();
   await demo.submit("/ar", 'name="lang"');
   const { files } = await demo.live();
-  assert.equal(files.length, 3);
-  assert.equal((await demo.live(`?messages=${files[0].id}`)).messages.length, 0);
+  assert.equal(files.length, 9);
+  assert.equal((await demo.live(`?messages=${files[0].id}`)).messages.length, 9, "the demo has a past");
   assert.equal(await status(stranger, `/api/live?messages=${files[0].id}`), 404, "another doctor's patient");
   return demo;
 }
@@ -115,7 +115,8 @@ async function reports(demo, stranger) {
   assert.equal(await status(stranger, `/api/context?patient=${patient}`), 404);
   const known = await (await demo.open(`/api/context?patient=${patient}&lang=en`)).json();
   assert.ok(known.factors.length >= 10);
-  assert.equal((await (await demo.post("/api/empathy", { patient, lang: "en" })).json()).score.mean, null);
+  const { score } = await (await demo.post("/api/empathy", { patient, lang: "en" })).json();
+  if (!process.env.SMOKE_URL) assert.equal(score.mean, null, "without the AI, no score is invented");
   const report = await (await demo.post("/api/reports", { patient, lang: "fr" })).json();
   assert.match(report.body, /\| Pouls \|/);
   assert.equal(report.validated, null, "a new report is a draft");

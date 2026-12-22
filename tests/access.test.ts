@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { before, test } from "node:test";
 import { allowAttempt, checkLogin, closeSession, createSandboxUser, createUser, deleteUser, openSession, userOfSession, type User } from "../src/server/accounts";
 import { openLocal, type Db } from "../src/server/db";
+import { fillDemo } from "../src/server/demo-data";
 import {
   createFile, deleteFile, deleteReport, editReport, findFile, inviteCode, joinWithCode, listFiles, listMessages, listReports, markRead, moveClock,
   listDecisions, readFacts, setAiReads, sandboxNameForCode, saveDecision, saveReport, sendMessage, sendSignal, updateFile, validateReport,
@@ -40,6 +41,22 @@ test("login needs the right password, and never returns the hash", async () => {
 test("a demo account cannot be entered with a password", async () => {
   const demo = await createSandboxUser(db, "Demo", "doctor");
   assert.equal(await checkLogin(db, demo.email, ""), null);
+});
+
+test("each demo has its own patients with a past, closed to other doctors", async () => {
+  const [one, two] = await Promise.all([createSandboxUser(db, "One", "doctor"), createSandboxUser(db, "Two", "doctor")]);
+  await Promise.all([fillDemo(db, one, "fr"), fillDemo(db, two, "ar")]);
+  const files = await listFiles(db, one);
+  assert.equal(files.length, 9);
+  assert.equal(files[0].name, "Hédi B.", "the main story comes first");
+  const by = (name: string) => files.find((entry) => entry.name.startsWith(name))!;
+  assert.equal(by("Fatma").unread, 3);
+  assert.equal(by("Noura").aiReads, false);
+  assert.equal((await listReports(db, one, by("Mongi").id))!.length, 2);
+  assert.equal((await listDecisions(db, one, by("Mongi").id))!.length, 2);
+  const talk = (await listMessages(db, one, by("Mongi").id))!;
+  assert.match(talk[1].text, /Je n'ai pas mal/, "the conversation keeps its order");
+  assert.equal(await listMessages(db, two, by("Mongi").id), null);
 });
 
 test("a session ends at logout and when it expires", async () => {

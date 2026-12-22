@@ -15,7 +15,7 @@ export const fr = {
     slider: "Faites varier le pouls",
     hedi: "Hédi", hediAbout: "67 ans, ancien fumeur", youssef: "Youssef", youssefAbout: "29 ans, sportif", habit: "Son habitude : {n}",
     laughs: "Épicure rit", worried: "Épicure ne rit plus",
-    demo: "Essayer comme médecin", demoText: "Trois patients fictifs, sans créer de compte.",
+    demo: "Essayer comme médecin", demoText: "Neuf patients fictifs avec leur histoire, sans créer de compte.",
     create: "Créer un compte", createText: "Médecin ou patient, avec votre propre espace.",
     train: "S'entraîner", trainText: "Étudiants : repérez le problème avant le jumeau.",
     disclaimer: "Prototype étudiant. Patients fictifs, données simulées : ce n'est pas un dispositif médical. L'exemple ci-dessus n'utilise qu'une mesure ; le vrai jumeau en compare cinq.",

@@ -7,10 +7,10 @@ import { fr } from "../src/i18n/fr";
 import { DEMO_PATIENTS } from "../src/lib/roster";
 import { createUser, type Role } from "../src/server/accounts";
 import { getDb, type Db } from "../src/server/db";
-import { writeReport } from "../src/lib/writing";
 import type { User } from "../src/server/accounts";
-import { createFile, inviteCode, joinWithCode, readFacts, saveDecision, saveReport, setAiReads, validateReport } from "../src/server/patients";
-import { STORIES, type Story } from "./history";
+import { createFile, inviteCode, joinWithCode } from "../src/server/patients";
+import { STORIES, type Story } from "../src/lib/stories";
+import { tellStory } from "../src/server/demo-data";
 
 const FILE = "COMPTES-DEMO.md";
 // Easy to type on stage. Only for fictional people on this computer: see main().
@@ -32,41 +32,6 @@ async function addPatient(db: Db, doctor: User, id: string, person: Parameters<t
   const patient = await account(db, id, person.name, "patient", password);
   if (!(await joinWithCode(db, patient, (await inviteCode(db, doctor, file))!))) throw new Error(`${id} could not join`);
   return { id, name: person.name, file, patient };
-}
-
-function dateOf(at: Story["lines"][number]["at"]) {
-  if (typeof at === "number") return new Date(Date.now() - at * 60_000);
-  const [hours, minutes] = at[1].split(":").map(Number);
-  const date = new Date();
-  date.setDate(date.getDate() - at[0]);
-  date.setHours(hours, minutes, 0, 0);
-  return date;
-}
-
-/** Goes through the app's own functions; only the dates are moved to the past. */
-async function tell(db: Db, doctor: User, { file, patient }: Entry, story: Story) {
-  const theirs = story.lines.filter(({ from }) => from === "patient").length;
-  let seen = 0;
-  for (const { at, from, text, signal, hour } of story.lines) {
-    const date = dateOf(at);
-    const read = from === "doctor" || ++seen <= theirs - story.unread;
-    await db.query("insert into messages (patient_id, sender, text, signal, hour, created_at, read_at) values ($1, $2, $3, $4, $5, $6, $7)", [
-      file, from, text, signal ?? null, hour ?? null, date, read ? date : null,
-    ]);
-  }
-  const goTo = (hour: number) => db.query("update patients set clock_base = $2 where id = $1", [file, hour]);
-  for (const { hour, text } of story.decisions ?? []) {
-    await goTo(hour);
-    await saveDecision(db, doctor, file, text, "fr");
-  }
-  for (const { hour, validated } of story.reports ?? []) {
-    await goTo(hour);
-    const facts = (await readFacts(db, doctor, file))!;
-    const report = await saveReport(db, doctor, file, { ...(await writeReport(facts, "fr")), hour }, "fr");
-    if (validated) await validateReport(db, doctor, report!.id);
-  }
-  if (story.hour >= 0) await goTo(story.hour);
-  if (patient && story.aiReads === false) await setAiReads(db, patient, file, false);
 }
 
 async function reset(db: Db, password: string) {
@@ -98,7 +63,7 @@ async function addHistory(db: Db, password: string) {
     }
     const entry = known ? { id, name, file: known.id, patient: await find(db, id) } : await addPatient(db, doctor, id, person!, person!.scenario, hasAccount, password);
     // Someone is already using this file: add the conversation, move nothing else.
-    await tell(db, doctor, entry, known?.used ? { ...story, hour: -1, decisions: [], reports: [] } : story);
+    await tellStory(db, doctor, entry.file, known?.used ? { ...story, hour: -1, decisions: [], reports: [] } : story);
   }
 }
 
@@ -141,7 +106,6 @@ async function main() {
   if (host !== "127.0.0.1" && host !== "localhost") throw new Error("Demo accounts are only for this computer's database. Run `pnpm db` first.");
   Object.assign(process.env, { NODE_ENV: "production", LOCAL_DB: "" }); // no silent switch to the built-in database
   const full = process.argv.includes("full");
-  process.env.DEMO_MODE = "true"; // prepared texts: quick, and nothing is sent to the AI service
   await (full ? addHistory : reset)(await getDb(), PASSWORD);
   writeFileSync(FILE, page(PASSWORD, full));
   console.log(`${full ? "Demo accounts with their history" : "Five demo accounts"} are ready. Logins: ${FILE}`);

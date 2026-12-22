@@ -16,7 +16,7 @@ export const en: Dict = {
     slider: "Change the pulse",
     hedi: "Hédi", hediAbout: "67, former smoker", youssef: "Youssef", youssefAbout: "29, athlete", habit: "His normal: {n}",
     laughs: "Epicurus laughs", worried: "Epicurus has stopped laughing",
-    demo: "Try it as a doctor", demoText: "Three fictional patients, no account needed.",
+    demo: "Try it as a doctor", demoText: "Nine fictional patients with their history, no account needed.",
     create: "Create an account", createText: "Doctor or patient, with your own space.",
     train: "Practise", trainText: "Students: spot the problem before the twin does.",
     disclaimer: "Student prototype. Fictional patients, simulated data: this is not a medical device. The example above uses one measurement; the real twin compares five.",

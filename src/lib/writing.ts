@@ -57,11 +57,11 @@ function changedSources(facts: Facts, lang: Lang) {
 }
 
 /** A report in the SAED order (the French SBAR): situation, background, assessment, request. */
-export async function writeReport(facts: Facts, lang: Lang): Promise<Written> {
+export async function writeReport(facts: Facts, lang: Lang, ask = askFanar): Promise<Written> {
   const t = getDict(lang);
   const { report } = t;
   const alerting = facts.alertAt !== null;
-  const live = await askFanar(
+  const live = await ask(
     [
       {
         role: "user",

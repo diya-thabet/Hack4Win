@@ -13,7 +13,7 @@ Doctors and patients each have their own space.
 ## Specification
 - Sign up with a name, email, password (10 characters or more) and a role. Same error for a wrong email and a wrong password.
 - Passwords are hashed with scrypt (slow on purpose, so stolen data is hard to use). The login cookie holds a random token; the database stores only its hash. It ends after 7 days or at logout.
-- "Try it as a doctor" creates a private demo with three fictional patients, deleted after 24 hours. Two jurors never disturb each other.
+- "Try it as a doctor" creates a private demo with nine fictional patients and their history (messages, one-tap answers, decisions, reports; `src/server/demo-data.ts`), deleted after 24 hours. Two jurors never disturb each other.
 - 10 login attempts per email and address in 15 minutes.
 
 ## Acceptance criteria
