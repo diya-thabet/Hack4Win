@@ -8,7 +8,9 @@ import { validateProfile, type ProfileInput } from "@/lib/profile";
 import { fill } from "@/i18n/format";
 import { isSignal, MOODS, type Mood, type SignalKey } from "@/lib/signals";
 import type { User } from "./accounts";
+import { allowAttempt } from "./accounts";
 import { getDb } from "./db";
+import { acknowledge, pairBox, unpairBox, watchPatient } from "./device";
 import * as patients from "./patients";
 import { newSeed } from "./secrets";
 import { currentUser } from "./session";
@@ -67,6 +69,27 @@ export async function send(id: string, message: string) {
 export async function takeCare(id: string) {
   const user = await me();
   return patients.handleDanger(await getDb(), user, text(id));
+}
+
+/** The alarm box: link it, unlink it, choose its patients, answer it. */
+export async function linkBox(code: string) {
+  const user = await me();
+  const db = await getDb();
+  return (await allowAttempt(db, `box:${user.id}`, 10, 15)) && pairBox(db, user, text(code));
+}
+
+export async function unlinkBox() {
+  await unpairBox(await getDb(), await me());
+}
+
+export async function watch(id: string, on: boolean) {
+  const user = await me();
+  return watchPatient(await getDb(), user, text(id), on === true);
+}
+
+export async function seen(alert: string) {
+  const user = await me();
+  return acknowledge(await getDb(), user, text(alert));
 }
 
 export async function tellFeeling(id: string, key: SignalKey, lang: string) {

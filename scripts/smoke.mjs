@@ -125,6 +125,20 @@ async function reports(demo, stranger) {
   assert.ok((await (await demo.post("/api/draft", { patient, lang: "ar" })).json()).text.length > 40);
 }
 
+/** Speaks to the app like the alarm box does. */
+async function alarmBox() {
+  const ask = (query = "", key) => fetch(`${base}/api/device${query}`, { headers: key ? { "X-Device-Key": key } : {} });
+  assert.equal((await ask()).status, 401);
+  const unknown = await ask("", "SMOKE-NOBODY-1");
+  assert.equal(unknown.status, 200);
+  assert.equal((await unknown.json()).state, "unpaired");
+  const trial = await (await ask("?test=ringing&level=2")).json();
+  assert.deepEqual([trial.ring, trial.line1, trial.line2], [true, "Patient Test", "URGENT 2/3"]);
+  const press = (alert) => fetch(`${base}/api/device/ack`, { method: "POST", headers: { "X-Device-Key": "SMOKE-NOBODY-1" }, body: JSON.stringify({ alert }) });
+  assert.equal((await (await press("test")).json()).state, "seen");
+  assert.equal((await press("anything")).status, 403);
+}
+
 async function assistant(person) {
   const answer = await person.ask({ lang: "en", messages: [{ role: "user", content: "What is a normal temperature?" }] });
   assert.equal(answer.headers.get("x-answer-source"), process.env.SMOKE_URL ? answer.headers.get("x-answer-source") : "saved");
@@ -148,6 +162,7 @@ try {
   const doctor = await accounts();
   const demo = await demoAndPrivacy(doctor);
   await reports(demo, doctor);
+  await alarmBox();
   await assistant(demo);
   console.log("Smoke test passed.");
 } finally {

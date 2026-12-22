@@ -11,7 +11,7 @@ import type { Live, LiveFile } from "@/server/live";
 import type { Message } from "@/server/patients";
 
 export type FileNow = LiveFile & { hour: number; running: boolean; /** The twin alerted. */ changed: boolean; /** The doctor is needed: the twin alerted, or the patient wrote a danger. */ alerting: boolean };
-type Value = { user: User; files: FileNow[]; messages: Message[] | null; refresh: () => Promise<void>; watch: (id: string | null) => void };
+type Value = { user: User; files: FileNow[]; box: Live["box"]; now: number; messages: Message[] | null; refresh: () => Promise<void>; watch: (id: string | null) => void };
 
 const Context = createContext<Value | null>(null);
 const POLL_MS = 2000;
@@ -83,7 +83,7 @@ export function LiveProvider({ user, initial, children }: { user: User; initial:
   );
 
   return (
-    <Context value={{ user, files, messages: live.messages ?? null, refresh, watch }}>
+    <Context value={{ user, files, box: live.box, now, messages: live.messages ?? null, refresh, watch }}>
       {children}
       {offline && (
         <p role="status" className="fixed inset-x-0 top-0 z-50 bg-ink p-2 text-center font-medium text-paper">

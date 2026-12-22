@@ -18,9 +18,14 @@ export function PatientDirectory() {
     <div>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="page-title">{t.nav.patients}</h1>
-        <Link href={to("/doctor/patients/new")} className="btn btn-main">
-          {t.doctor.add}
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link href={to("/doctor/box")} className="btn btn-quiet">
+            {t.box.title}
+          </Link>
+          <Link href={to("/doctor/patients/new")} className="btn btn-main">
+            {t.doctor.add}
+          </Link>
+        </div>
       </div>
       <input
         type="search"

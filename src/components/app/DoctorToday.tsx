@@ -3,13 +3,14 @@
 // Only what needs attention now. Everything else is one click away.
 import Link from "next/link";
 import { useWords } from "@/i18n/client";
+import { formatTime } from "@/i18n/format";
 import { Epicure } from "../shared/Epicure";
 import { DangerMessage } from "./DangerMessage";
 import { useLive } from "./Live";
 import { PatientRow } from "./PatientRow";
 
 export function DoctorToday() {
-  const { t, to, fill } = useWords();
+  const { t, to, fill, lang } = useWords();
   const { files, user } = useLive();
   const alerts = files.filter((file) => file.alerting);
   const changed = files.filter((file) => file.changed);
@@ -50,6 +51,7 @@ export function DoctorToday() {
                 <h2 className="text-2xl font-bold">{file.name}</h2>
                 <p>{file.context}</p>
                 <p className="mt-1 font-semibold text-alert">{fill(t.doctor.since, { n: file.firstAlert })}</p>
+                {file.alarm?.on && file.alarm.seenAt && <p>{fill(t.box.seenAt, { time: formatTime(file.alarm.seenAt, lang) })}</p>}
               </div>
               <Link href={to(`/doctor/patients/${file.id}`)} className="btn btn-main">
                 {t.doctor.open}

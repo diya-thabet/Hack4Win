@@ -4,6 +4,7 @@ import { changeClock, readClock, type Clock, type ClockAction } from "../lib/clo
 import { contextOf, factsOf, type Factor, type Facts } from "../lib/facts";
 import type { Lang } from "../i18n";
 import type { Scenario } from "../lib/patient";
+import type { Seen } from "../lib/alarm";
 import type { ProfileInput } from "../lib/profile";
 import { isEmergency } from "../lib/emergency";
 import type { Signal } from "../lib/signals";
@@ -12,7 +13,7 @@ import type { Role, User } from "./accounts";
 import type { Db } from "./db";
 import { hashCode, newCode } from "./secrets";
 
-export type PatientFile = ProfileInput & { id: string; scenario: Scenario; clock: Clock; joined: boolean; unread: number; last: string | null; signals: Signal[]; /** The patient lets the AI read their messages. */ aiReads: boolean; /** Words of danger from the patient that no doctor has taken care of yet. */ danger: { text: string; at: string } | null };
+export type PatientFile = ProfileInput & { id: string; scenario: Scenario; clock: Clock; joined: boolean; unread: number; last: string | null; signals: Signal[]; /** The patient lets the AI read their messages. */ aiReads: boolean; /** Words of danger from the patient that no doctor has taken care of yet. */ danger: { text: string; at: string } | null; /** For the doctor only: is the alarm box on for this patient, and what was already seen. */ seen: (Seen & { on: boolean; at: string | null }) | null };
 export type Message = { id: string; from: Role; text: string; at: string };
 
 type Row = ProfileInput & {
@@ -26,6 +27,7 @@ type Row = ProfileInput & {
   signals: Signal[] | null;
   aiReads: boolean;
   danger: PatientFile["danger"];
+  seen: PatientFile["seen"];
 };
 
 const MINE: Record<Role, string> = { doctor: "patients.doctor_id = $1", patient: "patients.user_id = $1" };
@@ -41,7 +43,8 @@ const select = (role: Role) => `
     (select json_agg(json_build_object('key', signal, 'hour', hour) order by id desc)
      from (select id, signal, hour from messages m where m.patient_id = patients.id and signal is not null order by id desc limit 20) said) as signals,
     (select json_build_object('text', text, 'at', created_at) from messages m
-     where m.patient_id = patients.id and m.danger and m.handled_at is null order by id desc limit 1) as danger
+     where m.patient_id = patients.id and m.danger and m.handled_at is null order by id desc limit 1) as danger,
+    ${role === "doctor" ? "json_build_object('on', alarm, 'level', alarm_level, 'said', alarm_said, 'at', alarm_at)" : "null"} as seen
   from patients where ${MINE[role]}`;
 
 // Building a twin takes a few milliseconds; a list of patients adds up.
@@ -136,6 +139,7 @@ export async function moveClock(db: Db, doctor: User, id: string, action: ClockA
   await db.query("update patients set clock_base = $2, clock_started = $3 where id = $1", [id, clock.base, clock.startedAt]);
   // What was said about the previous run no longer describes the patient.
   if (action.type === "restart") {
+    await db.query("update patients set alarm_level = 0, alarm_at = null where id = $1", [id]);
     await db.query("update messages set signal = null where patient_id = $1", [id]);
     await db.query("update decisions set past = true where patient_id = $1", [id]); // kept, but no longer current
   }
@@ -171,7 +175,7 @@ export async function markRead(db: Db, user: User, id: string) {
   await db.query("update messages set read_at = now() where patient_id = $1 and sender <> $2 and read_at is null", [id, user.role]);
 }
 
-const hourOf = (file: PatientFile) => readClock(file.clock, Date.now(), twinOf(file.scenario).firstAlert).hour;
+export const hourOf = (file: PatientFile) => readClock(file.clock, Date.now(), twinOf(file.scenario).firstAlert).hour;
 
 /** How the patient feels, in one tap: a message the twin can be compared with. */
 export async function sendSignal(db: Db, patient: User, id: string, key: Signal["key"], text: string) {

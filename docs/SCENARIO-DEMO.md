@@ -15,6 +15,8 @@ Patient (fictional): M. Hédi, 67, back home in Monastir after an operation.
 
 The film adds about 20 seconds: if time is short, press "Passer", or skip the training step.
 
+**With the alarm box:** before the stage, open Patients, "Boîtier d'alerte", type the code of the box and choose Hédi only. At hour 12 the box rings by itself: let it ring two seconds, then give the button to a professor. If the box fails, use its copy on that page.
+
 **If someone asks why 62 beats can be abnormal:** scroll down on the home page and move the pulse slider: normal for Hédi, unusual for Youssef.
 
 **If someone asks what happens next:** on the file after the alert, press "Voir son corps à ce moment".

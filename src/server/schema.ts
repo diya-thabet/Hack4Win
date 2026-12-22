@@ -71,6 +71,16 @@ create table if not exists decisions (
   past boolean not null default false,
   created_at timestamptz not null default now()
 );
+create table if not exists boxes (
+  code_hash text primary key,
+  doctor_id uuid not null references users(id) on delete cascade,
+  seen_at timestamptz
+);
+create index if not exists boxes_doctor on boxes(doctor_id);
+alter table patients add column if not exists alarm boolean not null default false;
+alter table patients add column if not exists alarm_level int not null default 0;
+alter table patients add column if not exists alarm_said bigint not null default 0;
+alter table patients add column if not exists alarm_at timestamptz;
 create index if not exists decisions_patient on decisions(patient_id, created_at);
 create index if not exists reports_patient on reports(patient_id, created_at);
 `;

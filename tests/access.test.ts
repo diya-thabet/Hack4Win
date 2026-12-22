@@ -2,7 +2,9 @@
 import assert from "node:assert/strict";
 import { before, test } from "node:test";
 import { allowAttempt, checkLogin, closeSession, createSandboxUser, createUser, deleteUser, openSession, userOfSession, type User } from "../src/server/accounts";
+import { screenOf } from "../src/lib/box";
 import { openLocal, type Db } from "../src/server/db";
+import { acknowledge, boxOf, boxPatients, doctorOfBox, pairBox, watchPatient } from "../src/server/device";
 import { fillDemo } from "../src/server/demo-data";
 import {
   createFile, deleteFile, handleDanger, deleteReport, editReport, findFile, inviteCode, joinWithCode, listFiles, listMessages, listReports, markRead, moveClock,
@@ -209,4 +211,52 @@ test("words of danger wait in front of the patient's own doctor until handled", 
   for (const nobody of [other!, worried, stranger]) assert.equal(await handleDanger(db, nobody, id), false);
   assert.equal(await handleDanger(db, doctorB, id), true);
   assert.equal(await waiting(), null);
+});
+
+test("the alarm box: only the doctor who linked it, only the chosen patients", async () => {
+  const [one, two] = [await account("box-one", "doctor"), await account("box-two", "doctor")];
+  const attack = { seed: 11, complication: false, normal: { hr: 72, sbp: 118 }, attackAt: 9 };
+  const id = (await createFile(db, one, { ...profile, name: "Leïla M." }, attack))!;
+  const CODE = "TEST-BOX-2345";
+  const show = async (lang: "fr" | "en" = "fr") => screenOf(await boxPatients(db, one), lang);
+
+  assert.equal(await doctorOfBox(db, CODE), null, "unknown until a doctor types its code");
+  assert.equal(await pairBox(db, one, "short"), false);
+  assert.equal(await pairBox(db, stranger, CODE), false, "a patient has no box");
+  assert.ok(await pairBox(db, one, CODE));
+  assert.equal((await doctorOfBox(db, "test box 2345"))?.id, one.id);
+
+  await moveClock(db, one, id, { type: "seek", hour: 9 });
+  assert.equal((await show()).state, "calm", "not chosen: silent");
+  assert.equal(await watchPatient(db, two, id, true), false, "another doctor cannot choose");
+  assert.ok(await watchPatient(db, one, id, true));
+  const ringing = await show();
+  assert.deepEqual([ringing.ring, ringing.line1, ringing.line2, ringing.level], [true, "Leila M.", "URGENT 2/3", 2]);
+
+  assert.equal(await acknowledge(db, two, ringing.alert), false, "another doctor cannot silence it");
+  for (const wrong of ["", null, id, `${id}.9.0`]) assert.equal(await acknowledge(db, one, wrong), false);
+  assert.ok(await acknowledge(db, one, ringing.alert));
+  assert.equal((await show()).state, "seen");
+  assert.equal((await findFile(db, one, id))!.danger, null);
+
+  const owner = await account("box-patient", "patient");
+  await joinWithCode(db, owner, (await inviteCode(db, one, id))!);
+  assert.equal((await findFile(db, owner, id))!.seen, null, "the patient does not see the box");
+  await sendMessage(db, owner, id, "je veux mourir");
+  const worse = await show();
+  assert.deepEqual([worse.state, worse.level, worse.line3], ["ringing", 3, "Message inquiet"], "something new rings again");
+  assert.ok(await acknowledge(db, one, worse.alert));
+  assert.ok((await findFile(db, one, id))!.danger, "seen is not handled: the message stays on the doctor's screen");
+  await sendMessage(db, owner, id, "j'ai mal à la poitrine");
+  assert.equal((await show()).state, "ringing", "a second message rings too");
+
+  await handleDanger(db, one, id);
+  await moveClock(db, one, id, { type: "restart" });
+  assert.equal((await show()).state, "calm");
+  await moveClock(db, one, id, { type: "seek", hour: 9 });
+  assert.equal((await show()).state, "ringing", "a new run rings again");
+
+  await pairBox(db, two, CODE);
+  assert.equal((await doctorOfBox(db, CODE))?.id, two.id, "the box follows the last doctor");
+  assert.equal(await boxOf(db, one), null);
 });
