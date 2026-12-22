@@ -6,7 +6,7 @@ export type Topic = (typeof TOPICS)[number];
 
 // Tested on text without accents: "ئ" has become "ي".
 const WHEN: Record<Exclude<Topic, "move">, RegExp> = {
-  surgery: /opera|chirurg|surg|عملي|جراح/,
+  surgery: /opera|chirurg|surg|cesar|c-section|قيصري|عملي|جراح/,
   pressure: /hypertens|tension|blood pressure|ضغط/,
   diabetes: /diabet|سكر/,
   lungs: /fumeu|tabac|smok|pneumo|poumon|lung|تدخين|مدخن|ريوي|الري[هت]/,

@@ -127,7 +127,8 @@ export function contextOf(facts: Facts, lang: Lang): { factors: Factor[]; links:
     if (/opera|surg|جراح|عملي/.test(plain(facts.context)) && state("temp") === "high") link(words.links.surgery, context, rows.get("temp"));
   }
   if (mood && facts.mood !== null && facts.mood >= LOW_MOOD) link(words.links.mood, mood, barrier);
-  if (waiting) link(words.links.waiting, waiting);
+  // Good news deserves a word too, but it does not come before the measurements.
+  if (waiting && facts.waiting?.emotion !== "progress") link(words.links.waiting, waiting);
   return { factors, links };
 }
 
