@@ -5,7 +5,7 @@ Patient (fictional): M. Hédi, 67, back home in Monastir after an operation.
 | Time | Screen | What we say |
 |---|---|---|
 | 0:00-0:25 | Home: ask a professor to move the pulse slider | 62 beats is normal for Hédi, unusual for Youssef. Epicurus laughs for one, not for the other. Everyone has their own normal. |
-| 0:25-0:40 | Press "Essayer comme médecin", open Hédi's file | Hédi is home after an operation. The twin knows his normal week. |
+| 0:25-0:40 | Press "Essayer comme médecin", then Patients, open Hédi's file (the first screen shows Fatma and Mongi, who already have an alert) | Hédi is home after an operation. The twin knows his normal week. |
 | 0:40-1:00 | Press "Lancer les 48 heures"; it stops alone at hour 12, with a sound | The twin alerts. The hospital score still says 0. |
 | 1:00-1:30 | **Main moment.** On the phone (already joined): tap "Je vais bien". The doctor's screen fills by itself. Pause, say nothing for 3 seconds. Then tap "J'ai peur de ce qu'on va trouver" and press "Voir le dossier". | "Le patient dit aller bien. Son corps dit autre chose." In Tunisia, about 6 in 10 adults with high blood pressure did not know they had it (TAHINA study, 2012). |
 | 1:30-1:50 | Tab "Messages": press "Comprendre" and "Soutenir", send, then "Relire mon écoute" | The app saw the fear before we answered. It is a mirror for the doctor, not a grade. |
@@ -27,7 +27,7 @@ Patient (fictional): M. Hédi, 67, back home in Monastir after an operation.
 
 **Before going on stage:** run `pnpm demo` and open the address it prints (not `localhost`, or the QR code will not
 work on the phone). Laptop and phone must be on the same Wi-Fi; if the school Wi-Fi blocks it, share the phone's
-own connection with the laptop and run `pnpm demo` again. Then press "Essayer comme médecin", open Hédi's file, "Dossier", "Créer un code", scan it with the phone.
+own connection with the laptop and run `pnpm demo` again. Then press "Essayer comme médecin", then Patients, open Hédi's file, "Dossier", "Créer un code", scan it with the phone.
 Run the 48 hours once, tap "Je vais bien" on the phone, make one report and do not approve it: it is the one you open on stage.
 Open `/fr/training` in a second tab and finish step 1, so that step 2 waits for you. Check that the laptop sound is on.
 Then press the round arrow to put Hédi back at hour 0 (the report stays). **Do not log out on either device**: "Essayer comme médecin"
