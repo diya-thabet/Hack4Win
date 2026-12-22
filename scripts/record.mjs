@@ -141,9 +141,11 @@ const SCENES = {
     await doctor.scroll("T(t.twin.hospital, \"main section.film *\")", 2500);
     say("Ce que le jumeau prévoit, avec sa marge d'erreur");
     await doctor.press(button("t.twin.futureSee"), 3500);
+    say("Et si personne n'agit ?");
     await doctor.press(button("t.twin.resume"), 0);
+    await doctor.until(`Number(${HOUR}.value) >= 30`);
     say("Heure 30 : le score de l'hôpital réagit à son tour, 18 heures plus tard (simulation)");
-    await pause(15000);
+    await pause(9000);
   }],
 
   "03-je-vais-bien": ["« Je vais bien »", async (browser, start) => {
@@ -168,7 +170,7 @@ const SCENES = {
     await doctor.scroll("T(t.silent.prepare)", 1500);
     say("L'IA propose un message. Le médecin le relit, et lui seul l'envoie");
     await doctor.press(button("t.silent.prepare"), 0);
-    await doctor.until('V("main textarea").length');
+    await say.waiting(doctor.until('V("main textarea").length'));
     await pause(4500);
     await doctor.press('V("main textarea")[0].parentElement.querySelector("button")', 0);
     await pause(5000);
@@ -185,14 +187,14 @@ const SCENES = {
     await pause(4000);
     await doctor.scroll("T(t.context.analyse)", 800);
     await doctor.press(button("t.context.analyse"), 0);
-    await doctor.until('V("main .prose").length');
+    await say.waiting(doctor.until('V("main .prose").length'));
     await doctor.scroll('V("main .prose")[0]', 0);
-    say("L'IA relie les faits, et cite ses sources : [4], [9]…");
+    say("L'IA relie les faits, et cite le numéro de chacun. Tout peut être vérifié");
     await pause(6000);
     await doctor.go(file("hedi", "/reports"), "T(t.report.create)");
     say("Un compte rendu : les chiffres viennent du dossier, l'IA écrit la lecture");
     await doctor.press(button("t.report.create"), 0);
-    await doctor.until("T(t.report.validate)");
+    await say.waiting(doctor.until("T(t.report.validate)"));
     await pause(3000);
     await doctor.run('scrollBy({ top: 620, behavior: "smooth" })');
     await pause(4000);
@@ -215,7 +217,9 @@ const SCENES = {
     await doctor.until("T(t.chat.fileIdeas[2])");
     await pause(900);
     await doctor.press(button("t.chat.fileIdeas[2]"), 0);
-    await doctor.until('T(t.chat.saved) || T(t.chat.live)');
+    await pause(500);
+    await say.waiting(doctor.until("!T(t.chat.thinking)"));
+    await doctor.until('!V("main form button").at(-1).disabled');
     await pause(3500);
     say("Le patient écrit une urgence : aucune IA ne répond, c'est le code qui dit d'appeler le 190");
     await patient.write('V("main form input")[0]', "J'ai mal à la poitrine");
@@ -253,7 +257,7 @@ const SCENES = {
     await doctor.go(file("amira", "/messages"), "T(t.listen.run)");
     await doctor.scroll("T(t.listen.run)", 600);
     await doctor.press(button("t.listen.run"), 0);
-    await doctor.until("T(t.listen.advice)");
+    await say.waiting(doctor.until("T(t.listen.advice)"));
     await doctor.scroll("T(t.listen.advice)", 0);
     say("Un miroir pour le médecin, jamais une note");
     await pause(6500);
@@ -324,7 +328,7 @@ const SCENES = {
     await pause(3500);
     await doctor.go("/evaluation", 'V("table").length');
     say("« Comment on le sait ? » : 200 patients virtuels, calculés devant vous");
-    await doctor.press(button("t.proof.run"), 0);
+    await doctor.press('V("main button.btn-main")[0]', 0);
     await pause(7000);
   }],
 };
@@ -398,26 +402,36 @@ const table = createServer(async (request, response) => {
 async function play(browser, name) {
   const [title, story] = SCENES[name];
   const says = [];
+  const cuts = [];
   let actors, zero;
   await story(browser, async (...people) => {
     actors = people;
     await Promise.all(people.map((person) => person.film()));
     await pause(700);
     zero = Date.now();
-    return (text) => says.push([Date.now() - zero, text]);
+    const say = (text) => says.push([Date.now() - zero, text]);
+    // The AI writes for some seconds: the film keeps the first two.
+    say.waiting = async (done) => {
+      const from = Date.now() - zero + 2000;
+      await done;
+      const to = Date.now() - zero;
+      if (to > from) cuts.push([from, to]);
+    };
+    return say;
   });
-  const length = Date.now() - zero;
+  const shorter = (at) => cuts.reduce((time, [from, to]) => time - Math.max(0, Math.min(at, to) - from), at);
+  const length = shorter(Date.now() - zero);
   await Promise.all(actors.map((actor) => actor.send("Page.stopScreencast")));
   await Promise.all(actors.map((actor, i) => actor.send("Page.captureScreenshot", { format: "png" }).then(({ data }) => writeFileSync(`videos/photos/${name}-${i + 1}.png`, Buffer.from(data, "base64")))));
   await Promise.all(actors.map((actor) => actor.leave()));
   console.log(`${name}: ${Math.round(length / 1000)} s, ${actors.map(({ frames }) => frames.length).join(" + ")} images`);
   // 30 pictures a second are enough, and only the last one before the start.
   const reel = ({ frames }) => {
-    const timed = frames.map(([at, file]) => [at - zero, `/${file}`]);
+    const timed = frames.map(([at, file]) => [shorter(at - zero), `/${file}`]);
     const first = Math.max(0, timed.findLastIndex(([at]) => at <= 0));
     return timed.slice(first).filter(([at], i, all) => i === all.length - 1 || Math.floor(at / 33) !== Math.floor(all[i + 1][0] / 33));
   };
-  return { title, says, length, reels: actors.map(reel) };
+  return { title, says: says.map(([at, text]) => [shorter(at), text]), length, reels: actors.map(reel) };
 }
 
 mkdirSync("videos/photos", { recursive: true });

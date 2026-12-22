@@ -13,7 +13,7 @@ Required by the subject, and our second way if the live demo fails.
 - `pnpm build && pnpm record live` films the real app in Chrome, with invented patients. About 15 minutes. Without `live`, the AI's texts are the prepared ones. `pnpm record 03 07 live` films only two scenes.
 - Result in `videos/` (not in git, too big): one film with everything, ten short clips, and `videos/photos/` with the last screen of each scene.
 - 1920 x 1080, MP4 (H.264), 30 images a second, French sentences at the bottom, **no sound**: a person speaks over them.
-- Nothing is a mock-up: a program moves the mouse and presses the buttons, the app answers. The title and the sentences are added after.
+- Nothing is a mock-up: a program moves the mouse and presses the buttons, the app answers. The title and the sentences are added after, and the seconds of waiting for the AI are shortened (about 10 seconds for a report): say so if asked.
 
 | File | What it shows | Slide |
 |---|---|---|

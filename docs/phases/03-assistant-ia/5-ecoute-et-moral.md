@@ -19,7 +19,7 @@ Words used here:
 
 ## Specification
 - **While writing:** when an emotion waits for a reply, five NURSE buttons appear. Each adds a sentence, and lights up when the message already does it.
-- **"Mon écoute":** the AI finds the emotions in the last 30 messages. Then, for each reply (8 at most), it answers one question: "did the doctor hear this emotion?". Code sets the level and calculates the average. Nothing is saved.
+- **"Mon écoute":** the AI finds the emotions in the last 30 messages. Then, for each reply (8 at most), it answers one question: "did the doctor hear this emotion?". Code sets the level and calculates the average. The advice at the end is one of our own sentences: the AI sometimes spoke to the patient instead of the doctor. Nothing is saved.
 - Text only: no camera, no voice.
 - **Mood:** two optional questions on the patient's page. The answer goes to the doctor. The page reminds the patient of 190.
 - **"Que faisiez-vous juste avant ?":** effort, stress, bad sleep or nothing unusual, asked only during an alert. The doctor sees what to do with the answer.

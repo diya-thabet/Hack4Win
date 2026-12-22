@@ -100,11 +100,11 @@ const talk = [
 ];
 
 test("the AI finds an emotion the word lists miss, and never hides one they saw", async () => {
-  says((asked) => (asked.includes("CONVERSATION") ? "P1|fear\nCONSEIL|Nommez d'abord ce que le patient ressent, puis posez votre question." : "NON"));
+  says((asked) => (asked.includes("CONVERSATION") ? "P1|fear\nCONSEIL|Prenez soin de vous." : "NON"));
   const { source, moments, advice, score } = await listenTo(talk, "fr");
   assert.equal(source, "live");
   assert.deepEqual(moments.map(({ id, emotion }) => [id, emotion]), [["a", "fear"], ["c", "cost"]]);
-  assert.match(advice, /Nommez d'abord/);
+  assert.ok(Object.values(getDict("fr").listen.tips).includes(advice), "the advice is ours, whatever the AI adds");
   assert.equal(score.empathic, 0, "an appointment is not an answer to fear");
 });
 
