@@ -1,6 +1,6 @@
 # Alarm box on the doctor's desk
 
-**Status:** App and API done. Box itself: being built by the team · **Owner:** Claude (app), teammate (ESP8266)
+**Status:** App and API done. Box built and filmed; full test list not done yet · **Owner:** Claude (app), teammate (ESP8266)
 
 ## Context
 An alert on a closed screen helps nobody. A small box with a red light, a buzzer, a screen and a button brings it into the room.
@@ -18,6 +18,7 @@ An alert on a closed screen helps nobody. A small box with a red light, a buzzer
 - The box receives the name, the degree and one measurement of the chosen patients. Nothing else.
 - The app says when the box stops answering (20 seconds).
 - The page shows a working copy of the box's screen.
+- Program of the box: [Embedded Code](../../../Embedded%20Code/README.md). A printed circuit board is drawn for a future product, not made yet.
 - Technical guide: [BOITIER-API.md](../../BOITIER-API.md).
 
 ## Acceptance criteria
@@ -28,7 +29,7 @@ An alert on a closed screen helps nobody. A small box with a red light, a buzzer
 | an alert already seen | the patient gets worse, or writes again | the box rings again | `tests/access.test.ts` "alarm box" |
 | any name, in Arabic too | it is shown | plain letters, 16 at most | `tests/box.test.ts` |
 | a simulated box | Hédi's 48 hours run | rings, button, "Vu à" in the app | Manual: done with `scripts/box.mjs` |
-| the real box | the test list of the guide | everything passes | Manual: **not done yet** |
+| the real box | the test list of the guide | everything passes | Manual: ring, button and "Vu" seen on the film of 22/12; **full list not done yet** |
 
 ## Files
 - `src/lib/alarm.ts`, `src/lib/box.ts`, `src/server/device.ts`

@@ -1,12 +1,12 @@
 # Présentation de 20 minutes
 
-**Status:** Slides built, film of the alarm box missing on slide 5, not rehearsed · **Owner:** Team
+**Status:** Slides built with the film of the alarm box, not rehearsed · **Owner:** Team
 
 Written in French because it is said in French. The charter fixes 20 minutes. Ask whether the questions are inside or after.
 Pictures are in [captures/](captures/), videos in the folder `videos/` (made by `pnpm build && pnpm record live`, too big for git).
 
 The slides are in the folder `presentation/` (too big for git): `MedTwin-AI.pptx` with the films and the speaker notes, and `MedTwin-AI.pdf` as a backup.
-Slides 1 to 19 follow the numbers below; the cover is 0; 20 to 26 are kept for the questions. In the PDF, every page number is one higher.
+Slides 1 to 21 follow the numbers below; the cover is 0; 22 to 29 are kept for the questions. In the PDF, every page number is one higher.
 The notes come from this file: change the text here, then run `node build.cjs` in that folder. This replaces changes made by hand in PowerPoint.
 
 **Une règle pour chaque diapo : une phrase, une image. Le reste se dit.**
@@ -16,28 +16,30 @@ The notes come from this file: change the text here, then run `node build.cjs` i
 | N° | Diapo | Durée | Fin à | Critère de la charte |
 |---|---|---|---|---|
 | 1 | Votre cœur | 1:15 | 1:15 | Innovation (25 %) |
-| 2 | Le corps ne prévient pas toujours | 0:55 | 2:10 | Pertinence |
-| 3 | Un jumeau numérique | 0:45 | 2:55 | Innovation |
-| 4 | **Démonstration : « Je vais bien »** | 2:30 | 5:25 | Innovation, qualité technique (25 %) |
-| 5 | Le boîtier d'alerte | 0:45 | 6:10 | Innovation, faisabilité |
-| 6 | **Former les futurs soignants** | 1:50 | 8:00 | Pertinence pédagogique (20 %) |
-| 7 | Les règles de la médecine | 1:05 | 9:05 | Qualité, faisabilité |
-| 8 | Isolation Forest | 1:45 | 10:50 | Qualité technique |
-| 9 | Fanar, l'IA qui écrit | 1:15 | 12:05 | Qualité technique |
-| 10 | Le médecin augmenté | 1:00 | 13:05 | Innovation, faisabilité |
-| 11 | L'empathie se travaille | 0:55 | 14:00 | Pertinence pédagogique |
-| 12 | Le secret médical | 0:40 | 14:40 | Faisabilité (15 %) |
-| 13 | De quoi c'est fait | 0:40 | 15:20 | Qualité technique |
-| 14 | Docker, Kubernetes, surveillance | 1:10 | 16:30 | Qualité technique |
-| 15 | Des tests, avec une méthode | 1:00 | 17:30 | Qualité technique |
-| 16 | La santé du code : 9,7 sur 10 | 0:45 | 18:15 | Qualité technique |
-| 17 | Ce que nous avons utilisé | 0:30 | 18:45 | Charte, articles 1 et 2 |
-| 18 | Ce qui manque, et la suite | 0:35 | 19:20 | Faisabilité |
-| 19 | Fin | 0:20 | 19:40 | Présentation (15 %) |
+| 2 | Le corps ne prévient pas toujours | 0:50 | 2:05 | Pertinence |
+| 3 | Un jumeau numérique | 0:45 | 2:50 | Innovation |
+| 4 | **Démonstration : « Je vais bien »** | 2:20 | 5:10 | Innovation, qualité technique (25 %) |
+| 5 | Le boîtier d'alerte | 0:50 | 6:00 | Innovation, faisabilité |
+| 6 | **Former les futurs soignants** | 1:40 | 7:40 | Pertinence pédagogique (20 %) |
+| 7 | Les règles de la médecine | 0:55 | 8:35 | Qualité, faisabilité |
+| 8 | Isolation Forest | 1:35 | 10:10 | Qualité technique |
+| 9 | Fanar, l'IA qui écrit | 1:10 | 11:20 | Qualité technique |
+| 10 | Le médecin augmenté | 0:55 | 12:15 | Innovation, faisabilité |
+| 11 | L'empathie se travaille | 0:50 | 13:05 | Pertinence pédagogique |
+| 12 | Le secret médical | 0:35 | 13:40 | Faisabilité (15 %) |
+| 13 | Ergonomie et psychologie de l'écran | 0:55 | 14:35 | Qualité, pertinence |
+| 14 | De quoi c'est fait, et l'adresse du site | 0:35 | 15:10 | Qualité technique |
+| 15 | Docker, Kubernetes, surveillance | 1:05 | 16:15 | Qualité technique |
+| 16 | Des tests, avec une méthode | 0:55 | 17:10 | Qualité technique |
+| 17 | La santé du code : 9,7 sur 10 | 0:40 | 17:50 | Qualité technique |
+| 18 | La documentation | 0:25 | 18:15 | Qualité, faisabilité |
+| 19 | Ce que nous avons utilisé | 0:30 | 18:45 | Charte, articles 1 et 2 |
+| 20 | Ce qui manque, et la suite (circuit imprimé) | 0:45 | 19:30 | Faisabilité |
+| 21 | Fin | 0:15 | 19:45 | Présentation (15 %) |
 
-**En retard ?** Couper dans cet ordre : la vidéo de la diapo 11, la diapo 13, la prévision dans la diapo 4. Ne jamais couper 4, 6 et 17.
+**En retard ?** Couper dans cet ordre : la vidéo de la diapo 11, la diapo 14, la prévision dans la diapo 4. Ne jamais couper 4, 6 et 19.
 
-**À trois** : une personne raconte (1 à 6, 19), une explique la médecine et l'IA (7 à 12), une explique la technique (13 à 18).
+**À trois** : une personne raconte (1 à 6, 21), une explique la médecine, l'IA et l'écran (7 à 13), une explique la technique (14 à 20).
 Chacun doit pouvoir expliquer les diapos des autres : la charte le demande.
 
 ---
@@ -77,10 +79,10 @@ Chacun doit pouvoir expliquer les diapos des autres : la charte le demande.
 
 ## 5. Le boîtier d'alerte
 
-- **Montrer** : **votre vidéo de l'ESP8266**, ou le vrai boîtier. Secours : `08-boitier.mp4`.
+- **Montrer** : `boitier-esp.mp4`, la vidéo du vrai boîtier, ou le vrai boîtier. Secours : `08-boitier.mp4`.
 - **Dire** : « Un médecin ne regarde pas un écran toute la journée. Il choisit les patients qui l'inquiètent. Si l'un d'eux va mal, ce boîtier sonne, avec le nom et la gravité. Un bouton : "j'ai vu". Le son s'arrête, l'alerte reste au dossier. »
 - **Mot simple** : l'ESP8266 est une petite carte électronique bon marché qui sait se connecter au Wi-Fi. Toutes les quelques secondes, elle demande au serveur : « quelqu'un va mal ? »
-- **À filmer (30 secondes)** : 1. les quatre lignes au calme ; 2. l'alerte sur l'écran de l'ordinateur **et** le boîtier dans la même image ; 3. la lumière rouge et le son ; 4. un doigt sur le bouton ; 5. « Vu » dans l'application. Ne pas filmer le code du boîtier ni le mot de passe du Wi-Fi.
+- **Avec le film (45 secondes, avec le son)** : le lancer tout de suite et parler dessus. Se taire à la 29e seconde : la lumière rouge et la sonnerie arrivent. À la 37e, le doigt sur le bouton : « Vu ».
 - **Honnêteté** : objet de démonstration, pas une alarme médicale : ni batterie, ni deuxième réseau.
 
 ## 6. Former les futurs soignants
@@ -170,7 +172,22 @@ Chacun doit pouvoir expliquer les diapos des autres : la charte le demande.
 - **Mot simple** : l'empreinte (hachage) est comme un steak haché : on ne peut pas refaire la vache.
 - **Honnêteté** : pour de vrais patients, il faut un hébergement agréé, un accord avec Fanar, un journal des accès et l'autorisation de protection des données. Aujourd'hui, tous les patients sont inventés.
 
-## 13. De quoi c'est fait
+## 13. Ergonomie : la psychologie de l'écran
+
+- **Montrer** : l'écran du médecin et l'écran du patient, avec cinq numéros.
+- **Dire** : « Une personne inquiète lit mal et choisit mal. Nous avons donc suivi des lois connues de l'interface homme-machine, l'étude de la façon dont une personne utilise une machine. »
+- **Les cinq numéros** :
+  1. Isolement, Von Restorff : ce qui est différent se remarque. Le rouge veut dire une seule chose : un changement, ou une urgence.
+  2. Gestalt : l'œil regroupe ce qui est proche ou semblable. Le nom, la valeur et l'habitude restent ensemble.
+  3. Redondance : la couleur, le symbole et les mots disent la même chose. Un daltonien comprend aussi.
+  4. Loi de Hick : plus il y a de choix, plus on hésite. Le patient a quatre réponses.
+  5. Loi de Fitts : un grand bouton se touche plus vite. Important pour une personne âgée.
+- **Dire** : « Et avant les chiffres, un visage. Il rit si tout est comme d'habitude, il s'inquiète si quelque chose change. »
+- **Pour un spécialiste** : critères de Bastien et Scapin (guidage, charge de travail), heuristiques de Nielsen (état visible, erreurs évitées, aide). Le tableau complet est dans les diapos de réserve.
+- **Sources** : [Hick, 1952](https://journals.sagepub.com/doi/10.1080/17470215208416600) ; [Fitts, 1954](https://pubmed.ncbi.nlm.nih.gov/13174710) ; [Wertheimer, 1923](https://www.yorku.ca/pclassic/Wertheimer/Forms/forms.htm) ; [Bastien et Scapin, INRIA, 1993](https://indico.in2p3.fr/event/18767/contributions/72167/attachments/53427/69580/RT156.pdf) ; [Nielsen](https://www.nngroup.com/articles/ten-usability-heuristics/) ; [Von Restorff et les autres lois](https://lawsofux.com/).
+- **Honnêteté** : nous avons appliqué ces règles, mais pas encore observé de vrais utilisateurs. L'accessibilité est contrôlée par un outil automatique, axe-core, qui ne voit pas tout. La norme ISO 9241-110 n'a pas été évaluée formellement.
+
+## 14. De quoi c'est fait
 
 - **Montrer** : quatre lignes.
 
@@ -181,9 +198,10 @@ Chacun doit pouvoir expliquer les diapos des autres : la charte le demande.
 | **Three.js** | Le corps en 3D dans le navigateur | On comprend sans vocabulaire médical |
 | **GitHub Actions, Vercel, Neon** | Vérifier et mettre en ligne tout seul ; héberger l'application ; héberger les dossiers | Chaque changement est vérifié puis en ligne en quelques minutes |
 
+- **Dire** : « L'application est en ligne maintenant, à l'adresse medtwin-ia.vercel.app. Vous pouvez l'ouvrir sur votre téléphone. »
 - **Si on demande « pourquoi pas Python ? »** : l'algorithme fait 40 lignes. L'écrire dans le même langage évite un deuxième serveur, et il marche sans Internet.
 
-## 14. Docker, Kubernetes, surveillance
+## 15. Docker, Kubernetes, surveillance
 
 - **Montrer** : `02-grafana-une-copie-arretee.png`, puis `08-kubernetes-copie-supprimee.png`.
 - **Docker, en mots simples** : « Une boîte-repas. L'application est rangée avec tout ce qu'il lui faut. On l'ouvre sur n'importe quel ordinateur, et c'est le même plat. »
@@ -193,7 +211,7 @@ Chacun doit pouvoir expliquer les diapos des autres : la charte le demande.
 - **Pourquoi pour un hôpital** : il peut installer l'application chez lui, et les données ne sortent pas.
 - **Honnêteté** : essayé sur notre ordinateur. Le site en ligne est chez Vercel. Il n'y a qu'une base de données : si elle tombe, l'application le dit et s'arrête. Ne pas dire « ne tombe jamais ».
 
-## 15. Des tests, avec une méthode
+## 16. Des tests, avec une méthode
 
 - **Montrer** : `13-tests-pyramide.png`. En réserve : 14 à 19.
 - **ISTQB, en mots simples** : « L'organisme international qui certifie les testeurs de logiciels. Il donne un vocabulaire commun, comme le NEWS2 pour les soignants. »
@@ -203,7 +221,7 @@ Chacun doit pouvoir expliquer les diapos des autres : la charte le demande.
 - **Source** : [ISTQB](https://www.istqb.org/what-we-do). Notre plan : [7-plan-de-test.md](../04-qualite-securite/7-plan-de-test.md).
 - **Honnêteté** : nous suivons la méthode, nous ne sommes pas certifiés.
 
-## 16. La santé du code : 9,7 sur 10
+## 17. La santé du code : 9,7 sur 10
 
 - **Montrer** : `22-codescene.png`, et votre capture de la page CodeScene.
 - **CodeScene, en mots simples** : « Un bilan de santé du code, de 1 à 10. Il regarde plus de 25 signes : fonctions trop longues, trop de cas imbriqués, copier-coller. »
@@ -215,7 +233,13 @@ Chacun doit pouvoir expliquer les diapos des autres : la charte le demande.
 - **Sources** : [comparaison par secteur](https://codescene.com/measure-code-health-roi) ; [article de 2024](https://codescene.com/blog/benchmarking-code-health-refactoring-roi) ; [étude « Code Red », 2022](https://arxiv.org/abs/2203.04374).
 - **Honnêteté** : notre projet est petit et neuf, ces logiciels ont des années. Les auteurs de l'étude travaillent pour ou avec CodeScene. Dire « 5,15 dans un secteur », **pas** « 5,5 dans les entreprises » : ce chiffre n'a pas de source.
 
-## 17. Ce que nous avons utilisé
+## 18. La documentation
+
+- **Montrer** : le mode d'emploi, en ligne : medtwin-ia.vercel.app/fr/guide.
+- **Dire** : « Un outil que personne ne comprend ne sert à personne. L'utilisateur a un mode d'emploi illustré, dans l'application, en trois langues. À côté de chaque idée difficile, un petit "?" l'explique. L'équipe a 61 documents : le besoin, le choix, comment on vérifie, et les limites. »
+- **Honnêteté** : les documents de l'équipe sont en anglais simple. L'arabe doit être relu par une personne qui le parle bien.
+
+## 19. Ce que nous avons utilisé
 
 La charte le demande. Le dire simplement, sans attendre la question.
 
@@ -226,11 +250,12 @@ La charte le demande. Le dire simplement, sans attendre la question.
 | Hébergement | Vercel, Neon (PostgreSQL), GitHub et GitHub Actions |
 | Bibliothèques | Next.js, React, Three.js, Tailwind, pg, PGlite, prom-client, react-markdown, lucide |
 | Qualité et exploitation | CodeScene, CodeQL, axe-core, Docker, Kubernetes, Prometheus, Grafana |
+| Boîtier d'alerte | NodeMCU ESP8266, Arduino, bibliothèque LiquidCrystal I2C ; circuit imprimé : **ajouter le nom du logiciel** |
 | Corps en 3D | BodyParts3D, The Database Center for Life Science, licence CC BY 4.0 |
 
 - **Dire** : « L'IA a écrit les lignes, et elle a aidé à trouver les idées. Nous l'avons dirigée, nous avons choisi, refusé et corrigé, nous avons construit le boîtier, et la responsabilité est à nous. Posez-nous une question sur n'importe quelle partie. »
 
-## 18. Ce qui manque, et la suite
+## 20. Ce qui manque, et la suite
 
 - **Aujourd'hui** : patients simulés, aucune validation médicale, aucun capteur branché.
 - **Ensuite** :
@@ -238,9 +263,14 @@ La charte le demande. Le dire simplement, sans attendre la question.
   2. Une classe essaie la formation, avec un petit test avant et après.
   3. Des données d'hôpital publiques et anonymes, pour mesurer le jumeau sur de vrais cas.
   4. Une montre connectée à la place du simulateur.
+  5. Le boîtier devient un produit : notre circuit imprimé est dessiné.
+- **Montrer** : le circuit imprimé (PCB).
+- **Mot simple** : un circuit imprimé est une plaque où les fils sont dessinés dans la matière. La carte, l'écran, la lumière, le bouton et la sonnerie s'y branchent sans fils volants.
+- **Dire** : « Le boîtier de la vidéo est un prototype. Pour un futur plan commercial, nous avons déjà dessiné sa carte. »
+- **Honnêteté** : c'est un dessin en 3D, pas une carte fabriquée ni certifiée.
 - **Pour la faculté** : la formation s'ouvre dans un navigateur, sans compte et sans données de patients.
 
-## 19. Fin
+## 21. Fin
 
 - **Montrer** : l'application en arabe, puis l'adresse medtwin-ia.vercel.app et son QR code.
 - **Dire** : « Hédi disait : "je vais bien". Son jumeau a demandé une vérification. Et c'est un médecin qui a répondu. Merci. »
@@ -262,5 +292,5 @@ Réponses détaillées : [2-questions.md](../07-repetition/2-questions.md). En p
 
 - La clé USB : toutes les vidéos, les diapos, **votre vidéo du boîtier**.
 - Vérifier que les vidéos se lisent **dans PowerPoint, sur l'ordinateur de la salle**, et sans Internet.
-- Répéter deux fois avec un chronomètre. Arrêter la démonstration à 5:25, même si elle n'est pas finie.
+- Répéter deux fois avec un chronomètre. Arrêter la démonstration à 5:10, même si elle n'est pas finie.
 - Signer la charte. Lire l'article 6 : après la délibération, les solutions deviennent la propriété du comité.

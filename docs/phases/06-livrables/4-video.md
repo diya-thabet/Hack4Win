@@ -1,6 +1,6 @@
 # Videos
 
-**Status:** App done, alarm box to be filmed by the team · **Owner:** Claude, team
+**Status:** Done · **Owner:** Claude, team
 
 ## Context
 Required by the subject, and our second way if the live demo fails.
@@ -27,8 +27,8 @@ Required by the subject, and our second way if the live demo fails.
 | `07-empathie.mp4` | The unanswered emotion, and the listening mirror | 11 |
 | `08-boitier.mp4` | The copy of the alarm box in the app | 5, if the real box fails |
 | `09-formation.mp4` | A student decides, then falls into the trap | 6 |
-| `10-trois-langues.mp4` | Arabic, the user guide, the words explained, the proof page | 18, 19 |
-| Filmed by the team | The real ESP8266 box: shot list in [3-presentation.md](3-presentation.md), slide 5 | 5 |
+| `10-trois-langues.mp4` | Arabic, the user guide, the words explained, the proof page | 18, 21 |
+| `presentation/clips/boitier-esp.mp4` | The real ESP8266 box, filmed by the team, with sound (buzzer made louder, low noise removed) | 5 |
 
 ## Acceptance criteria
 | Given | When | Then | Verified by |

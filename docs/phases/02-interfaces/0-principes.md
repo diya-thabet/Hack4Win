@@ -23,6 +23,19 @@ Rules from interface psychology, applied to every screen.
 - Medical words explained where they appear, in the reader's language.
 - One subject per page; the menu never has more than six entries.
 
+## The laws behind the screens
+| Law or principle | In simple words | In the app |
+|---|---|---|
+| Hick, 1952 | More choices, slower decision | Three choices on the home page, four answers for the patient |
+| Fitts, 1954 | A big, near button is faster to touch | Large answers and the 190 button |
+| Gestalt (Wertheimer, 1923) | The eye groups what is near or alike | Each measurement is one block of the same shape |
+| Von Restorff, 1933 | What is different is noticed | Red only for a change or an emergency |
+| Bastien and Scapin, 1993 | Guide, and reduce the mental load | One subject per page, details on demand |
+| Nielsen | Show the state, prevent errors, help | The face, drafts to read before sending, "?" buttons |
+| WCAG 2.1 A and AA | Readable by everyone | Automatic check with axe-core in `scripts/e2e.mjs` |
+
+Sources: slide 13 of [3-presentation.md](../06-livrables/3-presentation.md). ISO 9241-110, the standard of the field, was not formally evaluated.
+
 ## Acceptance criteria
 | Given | When | Then | Verified by |
 |---|---|---|---|
