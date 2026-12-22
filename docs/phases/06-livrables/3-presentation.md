@@ -6,7 +6,7 @@ Written in French because it is said in French; the English talk is in [3-presen
 Pictures are in [captures/](captures/), videos in the folder `videos/` (made by `pnpm build && pnpm record live`, too big for git).
 
 The slides are in the folder `presentation/` (too big for git): `MedTwin-AI.pptx` with the films and the speaker notes, and `MedTwin-AI.pdf` as a backup.
-Slides 1 to 21 follow the numbers below; the cover is 0; 22 to 30 are kept for the questions. In the PDF, every page number is one higher.
+Slides 1 to 21 follow the numbers below; the cover is 0; 22 to 30 are kept for the questions. The number printed on a slide is one higher, because the cover counts as slide 1.
 The notes come from this file: change the text here, then run `node build.cjs` in that folder. This replaces changes made by hand in PowerPoint.
 
 **Une règle pour chaque diapo : une phrase, une image. Le reste se dit.**
