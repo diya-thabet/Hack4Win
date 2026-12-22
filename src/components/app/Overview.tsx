@@ -154,6 +154,7 @@ export function Overview() {
         <h2 className="text-3xl font-extrabold">{t.context.title}</h2>
         <p className="mt-1 mb-7 max-w-[65ch] text-lg text-ink-soft">{t.context.intro}</p>
         <Facts factors={known.factors} />
+        {!file.aiReads && <p className="mt-6 font-medium">{t.privacy.refused}</p>}
       </section>
       <section className="rounded-[20px] bg-sheet p-6 sm:p-8">
         <h2 className="text-2xl font-bold">{t.context.linksHead}</h2>

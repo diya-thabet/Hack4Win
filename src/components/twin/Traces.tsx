@@ -45,7 +45,7 @@ function Trace({ name, twin, hour, hints }: Required<Props> & { name: Key }) {
         </span>
       </div>
       <div dir="ltr" className="relative">
-        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-20 w-full" role="img" aria-label={fill(t.twin.evolution, { name: t.vitals[name].name })}>
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-[clamp(3rem,9vh,5rem)] w-full" role="img" aria-label={fill(t.twin.evolution, { name: t.vitals[name].name })}>
           {hints && <rect width={W} y={y(high)} height={y(low) - y(high)} className="fill-calm/15" />}
           {hints && <polygon points={gap} className="fill-alert/35" />}
           <line x1={x(PAST)} x2={x(PAST)} y2={H} className="stroke-line" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />

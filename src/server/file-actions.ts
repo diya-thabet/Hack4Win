@@ -73,6 +73,11 @@ export async function tellFeeling(id: string, key: SignalKey, lang: string) {
   return patients.sendSignal(await getDb(), user, text(id), key, words);
 }
 
+export async function letAiRead(id: string, allowed: boolean) {
+  const user = await me();
+  return patients.setAiReads(await getDb(), user, text(id), allowed === true);
+}
+
 export async function decide(id: string, decision: string, lang: string) {
   const user = await me();
   return patients.saveDecision(await getDb(), user, text(id), text(decision), isLang(lang) ? lang : "fr");

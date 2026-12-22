@@ -5,7 +5,7 @@ import { allowAttempt, checkLogin, closeSession, createSandboxUser, createUser, 
 import { openLocal, type Db } from "../src/server/db";
 import {
   createFile, deleteFile, deleteReport, editReport, findFile, inviteCode, joinWithCode, listFiles, listMessages, listReports, markRead, moveClock,
-  listDecisions, readFacts, sandboxNameForCode, saveDecision, saveReport, sendMessage, sendSignal, updateFile, validateReport,
+  listDecisions, readFacts, setAiReads, sandboxNameForCode, saveDecision, saveReport, sendMessage, sendSignal, updateFile, validateReport,
 } from "../src/server/patients";
 
 let db: Db;
@@ -57,6 +57,7 @@ test("another doctor can do nothing with the file", async () => {
   assert.equal(await findFile(db, doctorB, file), null);
   assert.equal(await listMessages(db, doctorB, file), null);
   assert.equal(await sendMessage(db, doctorB, file, "hello"), false);
+  assert.equal(await setAiReads(db, doctorB, file, false), false);
   assert.equal(await updateFile(db, doctorB, file, { ...profile, name: "changed" }), false);
   assert.equal(await moveClock(db, doctorB, file, { type: "start" }), null);
   assert.equal(await inviteCode(db, doctorB, file), null);
@@ -161,4 +162,18 @@ test("deleting a patient account keeps the file; deleting a doctor erases it", a
   await deleteUser(db, doctorA);
   assert.deepEqual(await db.query("select id from patients where id = $1", [file]), []);
   assert.deepEqual(await db.query("select id from messages where patient_id = $1", [file]), []);
+});
+
+test("only the patient decides whether the AI reads their messages", async () => {
+  const reader = await account("reader", "patient");
+  const id = (await createFile(db, doctorB, profile, scenario))!;
+  await joinWithCode(db, reader, (await inviteCode(db, doctorB, id))!);
+  await sendMessage(db, reader, id, "un secret");
+  const read = async () => JSON.stringify(await readFacts(db, doctorB, id)).includes("un secret");
+  assert.equal(await read(), true);
+  assert.equal(await setAiReads(db, doctorB, id, false), false);
+  assert.equal(await setAiReads(db, stranger, id, false), false);
+  assert.equal(await setAiReads(db, reader, id, false), true);
+  assert.equal(await read(), false);
+  assert.ok((await listMessages(db, doctorB, id))!.some(({ text }) => text === "un secret"), "the doctor still reads them");
 });

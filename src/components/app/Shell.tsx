@@ -11,6 +11,7 @@ import { Epicure } from "../shared/Epicure";
 import { LanguagePicker } from "../shared/LanguagePicker";
 import { ThemeToggle } from "../shared/ThemeToggle";
 import { useLive } from "./Live";
+import { SoundToggle } from "./SoundToggle";
 
 type Item = { path: string; label: "overview" | "patients" | "measures" | "messages" | "assistant" | "glossary" | "account"; Icon: LucideIcon };
 
@@ -59,7 +60,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </nav>
         <div className="flex items-center lg:mt-auto lg:justify-between">
           <LanguagePicker />
-          <ThemeToggle />
+          <span className="flex">
+            {user.role === "doctor" && <SoundToggle />}
+            <ThemeToggle />
+          </span>
         </div>
       </aside>
       <main className="mx-auto w-full max-w-[1240px] min-w-0 flex-1 px-4 pt-6 pb-28 sm:px-8 lg:pt-10 lg:pb-10">{children}</main>

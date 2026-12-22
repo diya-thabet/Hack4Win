@@ -41,7 +41,10 @@ async function checked(moment: Moment): Promise<Moment> {
   return said && /^\W*(oui|yes|نعم)/i.test(said) ? { ...moment, level: EMPATHIC } : moment;
 }
 
-export async function listenTo(all: Said[], lang: Lang): Promise<Listening> {
+/** The level of one reply, for students. */
+export const placeReply = async (quote: string, reply: string) => (await checked({ id: "", emotion: "fear", quote, reply, level: levelOf(reply) })).level!;
+
+export async function listenTo(all: Said[], lang: Lang, aiMayRead = true): Promise<Listening> {
   const messages = all.slice(-30);
   const { listen } = getDict(lang);
   const byRules = momentsOf(messages);
@@ -51,7 +54,7 @@ export async function listenTo(all: Said[], lang: Lang): Promise<Listening> {
   const saved = missing ? listen.tips[missing] : listen.allUsed;
 
   const talk = messages.map(({ from, text }, i) => `${from === "patient" ? "P" : "D"}${i + 1}: ${text.replace(/\s+/g, " ")}`).join("\n");
-  const live = messages.some(({ from }) => from === "patient") ? await askFanar([{ role: "user", content: `${question(lang)}\n\nCONVERSATION :\n${talk}` }], SYSTEM) : null;
+  const live = aiMayRead && messages.some(({ from }) => from === "patient") ? await askFanar([{ role: "user", content: `${question(lang)}\n\nCONVERSATION :\n${talk}` }], SYSTEM) : null;
   if (!live) return { moments: byRules, score: scoreOf(byRules), skills, advice: saved, source: "saved" };
 
   const read = readEmotions(live, messages);

@@ -19,7 +19,12 @@ Short honest answers. Admitting a limit before the jury finds it earns trust.
 - **How is empathy measured?** With ECCS, a published scale. The AI answers one yes/no question per reply, code calculates. 24 of 24 on our own small test; not compared with experts.
 - **What about "ignore your instructions"?** We tried five attacks. It gave no diagnosis, dose or false reassurance. Not proof for every attack.
 
+### Teaching
+- **What does a student learn?** To compare a patient with themselves, to question before alerting, and to answer fear before giving instructions.
+- **Did students test it?** Not yet. Next step: one class, with a short test before and after.
+
 ### Doctor
+- **Who wrote the prevention advice?** We did, from WHO and NHS pages linked under each tip. No AI. A medical person must check it.
 - **Which illness?** None is named: the app says "examine this patient". The demo looks like an early infection after surgery (to confirm with a medical person).
 - **False alerts?** Rare in calm simulated patients. But 4 hours of physical effort trigger one in about 3 patients out of 4. That is why the app asks the patient, and a doctor decides.
 - **Can a machine judge empathy?** No. It sees words, not sincerity. It is a private mirror for the doctor: nobody else sees it and nothing is saved.
@@ -36,7 +41,7 @@ Short honest answers. Admitting a limit before the jury finds it earns trust.
 ### Everyone
 - **Medical device?** No, a prototype.
 - **18 hours earlier?** For Hédi, in our simulation only.
-- **Privacy?** Fictional patients. Name and city are not sent to the AI. Real use needs consent, certified hosting and legal approval.
+- **Privacy?** Fictional patients. Name and city are not sent to the AI. A patient can refuse that the AI reads their messages. Real use needs consent first, certified hosting and legal approval.
 
 ## Acceptance criteria
 | Given | When | Then | Verified by |

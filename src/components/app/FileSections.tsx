@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useWords } from "@/i18n/client";
 import type { ClockAction } from "@/lib/clock";
+import { FEELINGS, latest } from "@/lib/signals";
 import { deletePatient, savePatient, setClock } from "@/server/file-actions";
 import { Assistant } from "../shared/Assistant";
 import { Messages } from "../shared/Messages";
@@ -15,15 +16,22 @@ import { useFile } from "./FileFrame";
 import { InvitePanel } from "./InvitePanel";
 import { Listening } from "./Listening";
 import { useLive } from "./Live";
+import { Moment } from "./Moment";
+import { Prevention } from "./Prevention";
 import { ProfileForm } from "./ProfileForm";
 import { SilentSignal } from "./SilentSignal";
 
 export function FileSummary() {
+  const { t } = useWords();
   const { file, twin } = useFile();
   const { refresh } = useLive();
   // While the slider is dragged, show its hour at once; the server follows.
   const [dragged, setDragged] = useState<number | null>(null);
   const hour = dragged ?? file.hour;
+  const alerting = twin.firstAlert >= 0 && hour >= twin.firstAlert;
+  // Once the patient has spoken, the contrast comes first: no scrolling to see it.
+  const told = alerting && latest(file.signals, FEELINGS, hour) !== null;
+  const contrast = <SilentSignal file={file} twin={twin} hour={hour} />;
 
   async function change(action: ClockAction) {
     await setClock(file.id, action);
@@ -33,19 +41,21 @@ export function FileSummary() {
 
   return (
     <div className="space-y-4">
+      <Moment file={file} twin={twin} />
+      {told && contrast}
       <Stage
         name={file.name}
         twin={twin}
         hour={hour}
-        alerting={twin.firstAlert >= 0 && hour >= twin.firstAlert}
+        alerting={alerting}
         running={file.running && dragged === null}
         onToggle={() => change({ type: file.running ? "pause" : "start" })}
         onRestart={() => change({ type: "restart" })}
         onSeek={setDragged}
         onSeekEnd={() => dragged !== null && change({ type: "seek", hour: dragged })}
       />
-      {twin.firstAlert >= 0 && hour >= twin.firstAlert && <SilentSignal file={file} twin={twin} hour={hour} />}
-      {twin.firstAlert >= 0 && hour >= twin.firstAlert && <AlertDetails point={twin.points[hour]} twin={twin} />}
+      {alerting && !told && contrast}
+      {alerting ? <AlertDetails point={twin.points[hour]} twin={twin} /> : <Prevention file={file} title={t.prevention.forDoctor} />}
     </div>
   );
 }

@@ -11,7 +11,7 @@ import type { Role, User } from "./accounts";
 import type { Db } from "./db";
 import { hashCode, newCode } from "./secrets";
 
-export type PatientFile = ProfileInput & { id: string; scenario: Scenario; clock: Clock; joined: boolean; unread: number; last: string | null; signals: Signal[] };
+export type PatientFile = ProfileInput & { id: string; scenario: Scenario; clock: Clock; joined: boolean; unread: number; last: string | null; signals: Signal[]; /** The patient lets the AI read their messages. */ aiReads: boolean };
 export type Message = { id: string; from: Role; text: string; at: string };
 
 type Row = ProfileInput & {
@@ -23,6 +23,7 @@ type Row = ProfileInput & {
   unread: number;
   last: string | null;
   signals: Signal[] | null;
+  aiReads: boolean;
 };
 
 const MINE: Record<Role, string> = { doctor: "patients.doctor_id = $1", patient: "patients.user_id = $1" };
@@ -32,7 +33,7 @@ function toFile({ clock_base, clock_started, ...row }: Row): PatientFile {
 }
 
 const select = (role: Role) => `
-  select id, name, age, city, context, history, scenario, clock_base, clock_started, user_id is not null as joined,
+  select id, name, age, city, context, history, scenario, clock_base, clock_started, user_id is not null as joined, ai_reads as "aiReads",
     (select count(*)::int from messages m where m.patient_id = patients.id and m.read_at is null and m.sender <> '${role}') as unread,
     (select text from messages m where m.patient_id = patients.id order by m.id desc limit 1) as last,
     (select json_agg(json_build_object('key', signal, 'hour', hour) order by id desc)
@@ -168,11 +169,18 @@ export async function sendSignal(db: Db, patient: User, id: string, key: Signal[
   return true;
 }
 
+/** Only the patient decides whether the AI reads what they write. */
+export async function setAiReads(db: Db, patient: User, id: string, allowed: boolean) {
+  if (patient.role !== "patient" || !(await findFile(db, patient, id))) return false;
+  await db.query("update patients set ai_reads = $2 where id = $1", [id, allowed]);
+  return true;
+}
+
 /** What the AI may read about this patient, now. Null if the user may not. */
 export async function readFacts(db: Db, user: User, id: string): Promise<Facts | null> {
   const file = await findFile(db, user, id);
   if (!file) return null;
-  const messages = (await listMessages(db, user, id)) ?? [];
+  const messages = file.aiReads ? ((await listMessages(db, user, id)) ?? []) : [];
   // Decisions are the doctor's notes: never given to a patient's assistant.
   const decisions = (await listDecisions(db, user, id)) ?? [];
   return factsOf(file, twinOf(file.scenario), hourOf(file), { messages, decisions });

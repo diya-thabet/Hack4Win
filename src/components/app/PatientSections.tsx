@@ -2,6 +2,7 @@
 
 // The patient's space: one face, few words, large buttons.
 import { HeartPulse, Smile, Thermometer, Wind } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import { useWords } from "@/i18n/client";
 import { isEmergency } from "@/lib/emergency";
@@ -18,6 +19,7 @@ import { Term, TERM_OF } from "../shared/Term";
 import { Gauge } from "../twin/Gauge";
 import { FileProvider, useFile } from "./FileFrame";
 import { useLive } from "./Live";
+import { Prevention } from "./Prevention";
 
 function JoinForm() {
   const { t } = useWords();
@@ -179,6 +181,7 @@ export function PatientToday() {
   const { file, twin } = useFile();
   const calm = !file.alerting;
   return (
+    <div className="space-y-10">
     <div className="grid items-center gap-x-20 gap-y-10 lg:min-h-[75dvh] lg:grid-cols-2">
       <div className="text-center">
         <Epicure calm={calm} pulse={twin.points[file.hour].vitals.hr} className="mx-auto w-44 lg:w-64" />
@@ -192,6 +195,8 @@ export function PatientToday() {
         </p>
       </div>
       <Feelings />
+    </div>
+    {calm && <Prevention file={file} title={t.prevention.title} />}
     </div>
   );
 }
@@ -229,12 +234,15 @@ export function PatientMeasures() {
 }
 
 export function PatientMessages() {
-  const { t } = useWords();
+  const { t, to } = useWords();
   const { file } = useFile();
   return (
     <div>
       <h1 className="page-title">{t.messages.title}</h1>
       <Messages file={file} />
+      <p className="mt-2 max-w-3xl text-sm text-ink-soft">
+        {file.aiReads ? t.privacy.reads : t.privacy.readsNot} <Link href={to("/patient/account")} className="underline underline-offset-4">{t.privacy.change}</Link>
+      </p>
     </div>
   );
 }

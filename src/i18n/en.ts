@@ -3,7 +3,7 @@ import type { Dict } from "./fr";
 export const en: Dict = {
   description: "A digital twin for health follow-up and prevention",
   nav: {
-    evaluation: "How we know", training: "Training", glossary: "Medical words", login: "Log in", signup: "Create account", logout: "Log out",
+    sound: "Alert sound", evaluation: "How we know", training: "Training", glossary: "Medical words", login: "Log in", signup: "Create account", logout: "Log out",
     mySpace: "My space", overview: "Today", patients: "Patients", messages: "Messages", assistant: "AI assistant",
     measures: "Measurements", account: "My account", language: "Language", theme: "Switch between light and dark", menu: "Navigation",
   },
@@ -165,6 +165,7 @@ export const en: Dict = {
     agree: "The patient felt a change, and so did their body.", quiet: "The body is as usual.",
     feels: "What the patient feels", shows: "What their body shows", at: "at hour {n} of follow-up",
     nothing: "Nothing reported for now", count: "{n} measurements out of 5 have changed",
+    close: "See the file",
     why: "Having no pain is not enough to be reassured.", barrier: "What keeps them from seeing a doctor: “{text}”",
     prepare: "Prepare a message", preparing: "Writing", check: "Read and edit it: nothing is sent without you.", sent: "Message sent",
   },
@@ -218,17 +219,40 @@ export const en: Dict = {
     deleteTitle: "Delete my account", deleteDoctor: "Your account, your patients' files and their messages will be permanently erased.",
     deletePatient: "Your account will be erased. Your doctor keeps the file.", deletePassword: "Enter your password to confirm", deleteButton: "Delete my account",
   },
-  training: {
-    title: "When would you raise the alarm?",
-    intro: "A 67-year-old man goes home after abdominal surgery. Start the case, watch his five measurements and press as soon as you are worried.",
-    alert: "I would alert now", start: "Start the case", restart: "Start again",
-    verdict: {
-      none: "You did not raise the alarm.", before: "You alerted before the twin. Was it a clear sign, or a hunch?",
-      same: "You alerted at the same hour as the twin.", after: "You alerted after the twin, but before the hospital score.",
-      late: "You alerted at the same time as the hospital score, or later.",
+  prevention: {
+    title: "Taking care of myself", forDoctor: "Prevention advice shown to the patient", note: "General advice, written in advance without AI. It does not replace your doctor's advice and does not change your treatment.",
+    topics: {
+      surgery: { title: "Look at your scar", text: "A little redness is normal and fades each day. If it grows, swells, opens or smells bad, or if you have a fever, contact your doctor." },
+      pressure: { title: "Less salt", text: "Less than 5 g of salt a day, about one teaspoon, including bread and ready meals." },
+      diabetes: { title: "Look at your feet", text: "Diabetes can reduce feeling in the feet: a wound can go unnoticed. Show it to a health professional." },
+      lungs: { title: "Away from tobacco", text: "Smoke damages the lungs and the heart, even other people's smoke. If you smoke, your doctor can help you stop." },
+      move: { title: "Move a little", text: "The usual goal for an adult is at least 150 minutes a week, for example walking. Ask your doctor when to start." },
     },
+  },
+  privacy: {
+    title: "Your data", reads: "An AI may read your messages, without your name, to help your doctor.", readsNot: "The AI does not read your messages. Your doctor does.", change: "Change this choice",
+    patient: ["Your doctor sees your measurements, answers and messages. No other doctor sees them.", "The Fanar AI, a service located outside Tunisia, receives your measurements, answers, age and situation, without your name or city.", "The AI never writes to you in place of your doctor and decides nothing."],
+    doctor: ["Only you see your patients. The Fanar AI, a service located outside Tunisia, receives their measurements, age and situation, without the name or city.", "A patient can refuse to let the AI read their messages. The app tells you.", "Your decisions and reports are kept in the file. “How I listen” is not saved."],
+    allow: "The AI may read my messages", allowText: "If you refuse, your follow-up and your messages to the doctor continue as usual.", refused: "This patient does not want the AI to read their messages: they are not shown here.",
+  },
+  training: {
+    title: "Should you raise the alarm?", step: "Step {n} of {total}", whole: "The full 48 hours",
+    alert: "I would alert now", ask: "Ask the patient", start: "Start the case", restart: "Start again", next: "Next patient", toListen: "Answer a patient",
+    fine: "I am fine, nothing special.", answers: "At hour {n}, the answer:",
+    cases: {
+      operated: { name: "Woman, 58, after surgery", story: "A 58-year-old woman goes home after gallbladder surgery. Raise the alarm only if you think she must be examined.", says: "I am fine, I have no pain.", lesson: "An alert was needed. Her measurements moved away together and did not come back, while she said she was fine. Having no pain is not enough to be reassured." },
+      hypertensive: { name: "Man, 52, hypertension", story: "A 52-year-old man is followed at home for hypertension, a blood pressure that is too high. Raise the alarm only if you think he must be examined.", says: "I have been carrying boxes for hours, I am out of puff.", lesson: "It was effort: everything came back after rest. The twin was wrong too. One question to the patient, then a measurement at rest, would have avoided the false alert." },
+      runner: { name: "Woman, 31, runner", story: "A 31-year-old woman, a runner, is followed after knee surgery. Raise the alarm only if you think she must be examined.", says: "I am fine, I am resting.", lesson: "Her pulse of 47 looks slow, but it is normal for her. Nothing changed for 48 hours: we compare the patient with herself." },
+    },
+    outcomes: { caught: "Alert at the right time", hunch: "Alert too early: nothing could be seen yet", late: "Late alert: the hospital score had already reacted", missed: "No alert: she was getting worse", falseAlarm: "False alert", right: "No alert, and that was right" },
     seen: "What the twin saw at hour {n}", scoreThen: "At that moment, the hospital score was still {n}.",
-    discuss: "To discuss in class", questions: ["Why does comparing a patient with themselves change the decision?", "What are the risks of an alert that comes too early?"],
+    listen: {
+      title: "What do you answer her?", intro: "The patient who had surgery must come back to hospital. She writes to you:", says: "I am afraid of going back to hospital. My mother never came home from it.",
+      placeholder: "Your answer to the patient", check: "See what she hears", heard: "You heard her fear", notHeard: "Her fear got no answer",
+      ways: "Five ways to answer an emotion", limit: "A help for discussion, not a grade: the tool reads words, not sincerity.", results: "See my results",
+    },
+    results: { title: "{n} good decisions out of {total}", missed: "Illnesses missed or seen too late: {n}.", falseAlarms: "False alerts: {n}.", listening: "Answer to the worried patient", print: "Print my results", note: "Fictional patients, simulated measurements. Nothing is saved: print the results to keep them." },
+    discuss: "To discuss in class", questions: ["Why does comparing a patient with themselves change the decision?", "Is a false alert less serious than a missed illness? What about twenty false alerts a day?", "What is lost when we answer the measurements and not the fear?"],
   },
   glossary: {
     title: "Medical words", intro: "The medical words used in the app, explained simply.", search: "Search a word", none: "This word is not explained yet. Ask the AI assistant.",

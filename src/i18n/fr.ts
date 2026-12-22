@@ -2,7 +2,7 @@
 export const fr = {
   description: "Jumeau numérique de suivi et de prévention en santé",
   nav: {
-    evaluation: "Comment on le sait", training: "Formation", glossary: "Comprendre les mots", login: "Se connecter", signup: "Créer un compte", logout: "Se déconnecter",
+    sound: "Son des alertes", evaluation: "Comment on le sait", training: "Formation", glossary: "Comprendre les mots", login: "Se connecter", signup: "Créer un compte", logout: "Se déconnecter",
     mySpace: "Mon espace", overview: "Aujourd'hui", patients: "Patients", messages: "Messages", assistant: "Assistant IA",
     measures: "Mesures", account: "Mon compte", language: "Langue", theme: "Changer entre clair et sombre", menu: "Navigation",
   },
@@ -164,6 +164,7 @@ export const fr = {
     agree: "Le patient a senti un changement, et son corps aussi.", quiet: "Le corps va comme d'habitude.",
     feels: "Ce que le patient ressent", shows: "Ce que son corps montre", at: "à {n} h de suivi",
     nothing: "Rien de signalé pour le moment", count: "{n} mesures sur 5 ont changé",
+    close: "Voir le dossier",
     why: "Ne pas avoir mal ne suffit pas à rassurer.", barrier: "Ce qui le retient de consulter : « {text} »",
     prepare: "Préparer un message", preparing: "Écriture en cours", check: "Relisez et modifiez : rien ne part sans vous.", sent: "Message envoyé",
   },
@@ -217,17 +218,40 @@ export const fr = {
     deleteTitle: "Supprimer mon compte", deleteDoctor: "Votre compte, les dossiers de vos patients et leurs messages seront effacés définitivement.",
     deletePatient: "Votre compte sera effacé. Votre médecin garde le dossier.", deletePassword: "Entrez votre mot de passe pour confirmer", deleteButton: "Supprimer mon compte",
   },
-  training: {
-    title: "Quand donneriez-vous l'alerte ?",
-    intro: "Un homme de 67 ans rentre chez lui après une opération du ventre. Lancez le cas, observez ses cinq mesures et appuyez dès que vous êtes inquiet.",
-    alert: "J'alerterais maintenant", start: "Lancer le cas", restart: "Recommencer",
-    verdict: {
-      none: "Vous n'avez pas donné l'alerte.", before: "Vous avez alerté avant le jumeau. Était-ce un signe clair, ou une intuition ?",
-      same: "Vous avez alerté à la même heure que le jumeau.", after: "Vous avez alerté après le jumeau, mais avant le score de l'hôpital.",
-      late: "Vous avez alerté au moment du score de l'hôpital, ou après.",
+  prevention: {
+    title: "Prendre soin de moi", forDoctor: "Conseils de prévention affichés au patient", note: "Conseils généraux, écrits à l'avance sans IA. Ils ne remplacent pas ceux de votre médecin et ne changent pas votre traitement.",
+    topics: {
+      surgery: { title: "Regardez votre cicatrice", text: "Un peu de rougeur est normal et diminue chaque jour. Si elle augmente, gonfle, s'ouvre ou sent mauvais, ou si vous avez de la fièvre, contactez votre médecin." },
+      pressure: { title: "Moins de sel", text: "Moins de 5 g de sel par jour, soit environ une cuillère à café, pain et plats préparés compris." },
+      diabetes: { title: "Regardez vos pieds", text: "Le diabète peut diminuer la sensibilité des pieds : une plaie peut passer inaperçue. Montrez-la à un soignant." },
+      lungs: { title: "Loin du tabac", text: "La fumée abîme les poumons et le cœur, même celle des autres. Si vous fumez, votre médecin peut vous aider à arrêter." },
+      move: { title: "Bouger un peu", text: "Le but habituel d'un adulte est d'au moins 150 minutes par semaine, par exemple en marchant. Demandez à votre médecin quand commencer." },
     },
+  },
+  privacy: {
+    title: "Vos données", reads: "Une IA peut lire vos messages, sans votre nom, pour aider votre médecin.", readsNot: "L'IA ne lit pas vos messages. Votre médecin, lui, les lit.", change: "Changer ce choix",
+    patient: ["Votre médecin voit vos mesures, vos réponses et vos messages. Aucun autre médecin ne les voit.", "L'IA Fanar, un service situé hors de Tunisie, reçoit vos mesures, vos réponses, votre âge et votre situation, sans votre nom ni votre ville.", "L'IA ne vous écrit jamais à la place de votre médecin et ne décide rien."],
+    doctor: ["Vous seul voyez vos patients. L'IA Fanar, un service situé hors de Tunisie, reçoit leurs mesures, leur âge et leur situation, sans le nom ni la ville.", "Un patient peut refuser que l'IA lise ses messages. L'application vous le signale.", "Vos décisions et vos comptes rendus sont gardés dans le dossier. « Mon écoute » n'est pas enregistrée."],
+    allow: "L'IA peut lire mes messages", allowText: "Si vous refusez, votre suivi et vos messages au médecin continuent normalement.", refused: "Ce patient ne souhaite pas que l'IA lise ses messages : ils n'apparaissent pas ici.",
+  },
+  training: {
+    title: "Faut-il donner l'alerte ?", step: "Étape {n} sur {total}", whole: "Les 48 heures complètes",
+    alert: "J'alerterais maintenant", ask: "Interroger le patient", start: "Lancer le cas", restart: "Recommencer", next: "Patient suivant", toListen: "Répondre à un patient",
+    fine: "Je vais bien, rien de spécial.", answers: "À {n} h, réponse :",
+    cases: {
+      operated: { name: "Femme de 58 ans, opérée", story: "Une femme de 58 ans rentre chez elle après une opération de la vésicule. Donnez l'alerte seulement si vous pensez qu'il faut l'examiner.", says: "Je vais bien, je n'ai pas mal.", lesson: "Il fallait alerter. Ses mesures s'éloignaient ensemble et sans retour en arrière, alors qu'elle disait aller bien. Ne pas avoir mal ne suffit pas à rassurer." },
+      hypertensive: { name: "Homme de 52 ans, hypertendu", story: "Un homme de 52 ans est suivi chez lui pour son hypertension, une tension trop haute. Donnez l'alerte seulement si vous pensez qu'il faut l'examiner.", says: "J'ai porté des cartons pendant des heures, je suis essoufflé.", lesson: "C'était un effort : tout est revenu après le repos. Le jumeau s'est trompé lui aussi. Une question au patient, puis une mesure au repos, évitaient la fausse alerte." },
+      runner: { name: "Femme de 31 ans, coureuse", story: "Une femme de 31 ans, coureuse à pied, est suivie après une opération du genou. Donnez l'alerte seulement si vous pensez qu'il faut l'examiner.", says: "Je vais bien, je me repose.", lesson: "Son pouls de 47 semble lent, mais il est normal pour elle. Rien n'a changé pendant 48 heures : on compare la patiente à elle-même." },
+    },
+    outcomes: { caught: "Alerte au bon moment", hunch: "Alerte trop tôt : rien n'était encore visible", late: "Alerte tardive : le score de l'hôpital avait déjà réagi", missed: "Pas d'alerte : l'état s'aggravait", falseAlarm: "Fausse alerte", right: "Pas d'alerte, et c'était juste" },
     seen: "Ce que le jumeau a vu à {n} h", scoreThen: "À ce moment, le score de l'hôpital était encore de {n}.",
-    discuss: "À discuter en classe", questions: ["Pourquoi comparer un patient à lui-même change-t-il la décision ?", "Quels sont les risques d'une alerte trop précoce ?"],
+    listen: {
+      title: "Que lui répondez-vous ?", intro: "La patiente opérée doit revenir à l'hôpital. Elle vous écrit :", says: "J'ai peur de retourner à l'hôpital. Ma mère n'en est jamais revenue.",
+      placeholder: "Votre réponse à la patiente", check: "Voir ce qu'elle entend", heard: "Vous avez entendu sa peur", notHeard: "Sa peur n'a pas reçu de réponse",
+      ways: "Cinq façons de répondre à une émotion", limit: "Une aide pour discuter, pas une note : l'outil lit des mots, pas la sincérité.", results: "Voir mon bilan",
+    },
+    results: { title: "{n} bonnes décisions sur {total}", missed: "Maladies manquées ou vues trop tard : {n}.", falseAlarms: "Fausses alertes : {n}.", listening: "Réponse à la patiente inquiète", print: "Imprimer mon bilan", note: "Patients fictifs, mesures simulées. Rien n'est enregistré : imprimez le bilan pour le garder." },
+    discuss: "À discuter en classe", questions: ["Pourquoi comparer un patient à lui-même change-t-il la décision ?", "Une fausse alerte est-elle moins grave qu'une maladie manquée ? Et vingt fausses alertes par jour ?", "Que perd-on si l'on répond aux mesures et pas à la peur ?"],
   },
   glossary: {
     title: "Comprendre les mots", intro: "Les mots médicaux de l'application, expliqués simplement.", search: "Chercher un mot", none: "Ce mot n'est pas encore expliqué. Demandez-le à l'assistant IA.",

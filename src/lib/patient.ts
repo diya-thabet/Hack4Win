@@ -43,14 +43,19 @@ export type Scenario = {
   complication: boolean;
   /** This patient's own resting values, when they differ from the default. */
   normal?: Partial<Record<Key, number>>;
+  /** Physical effort: the body changes for a few hours, then comes back. */
+  effort?: { from: number; hours: number };
 };
+
+export const EFFORT: Record<Key, number> = { hr: 35, rr: 6, temp: 0.2, spo2: -1, sbp: 20 };
 
 export const DEFAULT_SCENARIO: Scenario = { seed: 2026, complication: true };
 
-export function simulate({ seed, complication, normal }: Scenario = DEFAULT_SCENARIO) {
+export function simulate({ seed, complication, normal, effort }: Scenario = DEFAULT_SCENARIO) {
   const random = seeded(seed);
   const usual = { ...NORMAL, ...normal };
   const target = (hour: number) => {
+    if (effort && hour >= effort.from && hour < effort.from + effort.hours) return Object.fromEntries(KEYS.map((k) => [k, usual[k] + EFFORT[k]])) as Record<Key, number>;
     if (!complication) return usual;
     if (hour <= 24) return between(usual, AT_24H, hour / 24);
     return between(AT_24H, AT_48H, (hour - 24) / 24);

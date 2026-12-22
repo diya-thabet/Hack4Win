@@ -9,7 +9,8 @@ export const maxDuration = 60;
 
 export const POST = (request: Request) =>
   forDoctor(request, async ({ db, doctor, id, lang }) => {
-    const name = (await findFile(db, doctor, id))?.name ?? "";
+    const file = await findFile(db, doctor, id);
+    const name = file?.name ?? "";
     const messages = (await listMessages(db, doctor, id)) ?? [];
-    return listenTo(messages.map((message) => ({ ...message, text: withoutName(message.text, name) })), lang);
+    return listenTo(messages.map((message) => ({ ...message, text: withoutName(message.text, name) })), lang, file?.aiReads);
   });

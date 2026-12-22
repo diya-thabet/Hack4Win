@@ -1,4 +1,4 @@
-import { Training } from "./Training";
+import { Training } from "@/components/training/Training";
 
 export default function TrainingPage() {
   return <Training />;

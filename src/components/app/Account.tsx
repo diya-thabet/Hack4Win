@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useWords } from "@/i18n/client";
 import { deleteAccount, logout, type FormProblem } from "@/server/auth-actions";
+import { letAiRead } from "@/server/file-actions";
 import { Field } from "../shared/Field";
 import { useLive } from "./Live";
 
@@ -41,6 +42,40 @@ function DeleteAccount() {
   );
 }
 
+/** What is kept, who sees it, what the AI receives; the patient can refuse the last. */
+function Privacy() {
+  const { t } = useWords();
+  const { user, files, refresh } = useLive();
+  const [failed, setFailed] = useState(false);
+  const patient = user.role === "patient";
+  const file = patient ? files[0] : undefined;
+
+  async function choose(allowed: boolean) {
+    const ok = file ? await letAiRead(file.id, allowed).catch(() => false) : false;
+    setFailed(!ok);
+    await refresh();
+  }
+
+  return (
+    <section className="border-t border-line pt-8">
+      <h2 className="text-2xl font-bold">{t.privacy.title}</h2>
+      <ul className="mt-3 list-disc space-y-2 ps-6">
+        {(patient ? t.privacy.patient : t.privacy.doctor).map((line) => <li key={line}>{line}</li>)}
+      </ul>
+      {file && (
+        <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-[14px] bg-calm-soft p-4">
+          <input type="checkbox" checked={file.aiReads} onChange={(event) => choose(event.target.checked)} className="mt-1 size-5 shrink-0" />
+          <span>
+            <span className="font-semibold">{t.privacy.allow}</span>
+            <span className="block text-ink-soft">{t.privacy.allowText}</span>
+          </span>
+        </label>
+      )}
+      {failed && <p role="alert" className="mt-2 text-alert">{t.errors.unavailable}</p>}
+    </section>
+  );
+}
+
 export function Account() {
   const { t, to } = useWords();
   const { user } = useLive();
@@ -64,6 +99,7 @@ export function Account() {
       <button onClick={() => logout().then(() => leave(to("")))} className="btn btn-main">
         {t.nav.logout}
       </button>
+      <Privacy />
       <section className="border-t border-line pt-8">
         <h2 className="text-2xl font-bold">{t.account.deleteTitle}</h2>
         <p className="mt-1 text-ink-soft">{user.role === "doctor" ? t.account.deleteDoctor : t.account.deletePatient}</p>

@@ -5,6 +5,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useWords } from "@/i18n/client";
 import { HOUR_MS, readClock } from "@/lib/clock";
+import { chime } from "@/lib/sound";
 import type { User } from "@/server/accounts";
 import type { Live, LiveFile } from "@/server/live";
 import type { Message } from "@/server/patients";
@@ -42,10 +43,11 @@ export function LiveProvider({ user, initial, children }: { user: User; initial:
 
   useEffect(() => {
     const timer = setInterval(() => {
-      if (!document.hidden) refresh();
+      // A doctor must hear an alert even while looking at another window.
+      if (!document.hidden || user.role === "doctor") refresh();
     }, POLL_MS);
     return () => clearInterval(timer);
-  }, [refresh]);
+  }, [refresh, user.role]);
 
   const files = useMemo(
     () =>
@@ -55,6 +57,13 @@ export function LiveProvider({ user, initial, children }: { user: User; initial:
       }),
     [live.files, now],
   );
+
+  const alerts = files.filter((file) => file.alerting).length;
+  const before = useRef(alerts);
+  useEffect(() => {
+    if (user.role === "doctor" && alerts > before.current) chime();
+    before.current = alerts;
+  }, [alerts, user.role]);
 
   const moving = files.some((file) => file.running);
   useEffect(() => {

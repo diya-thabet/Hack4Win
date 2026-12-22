@@ -45,6 +45,7 @@ create table if not exists messages (
   read_at timestamptz
 );
 create index if not exists messages_patient on messages(patient_id, id);
+alter table patients add column if not exists ai_reads boolean not null default true;
 alter table messages add column if not exists signal text;
 alter table messages add column if not exists hour int;
 create table if not exists reports (

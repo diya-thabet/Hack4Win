@@ -2,7 +2,7 @@
 // against two simpler methods and the hospital score. Simulated data only.
 import { trainForest } from "./iforest";
 import { news2, type Vitals } from "./news2";
-import { KEYS, seeded, type Key } from "./patient";
+import { EFFORT, KEYS, seeded, type Key } from "./patient";
 
 type Values = Record<Key, number>;
 const USUAL: Values = { hr: 62, rr: 14, temp: 36.6, spo2: 98, sbp: 135 };
@@ -11,7 +11,6 @@ const NOISE: Values = { hr: 3, rr: 0.8, temp: 0.15, spo2: 0.6, sbp: 4 }; // and 
 const DAY: Values = { hr: 6, rr: 1, temp: 0.3, spo2: -0.4, sbp: 8 }; // day and night
 const ILL_24: Values = { hr: 26, rr: 6, temp: 1.2, spo2: -2, sbp: -23 };
 const ILL_48: Values = { hr: 56, rr: 11, temp: 2.3, spo2: -6, sbp: -39 };
-const EFFORT: Values = { hr: 35, rr: 6, temp: 0.2, spo2: -1, sbp: 20 };
 
 export const CASES = { ill: { ill: true, effort: 0 }, stable: { ill: false, effort: 0 }, shortEffort: { ill: false, effort: 1 }, longEffort: { ill: false, effort: 4 } };
 export type Case = keyof typeof CASES;

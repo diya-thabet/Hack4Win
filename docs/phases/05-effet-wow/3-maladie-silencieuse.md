@@ -15,6 +15,9 @@ These explain why the project matters. **They do not prove that our twin works.*
 ## Specification
 - During an alert, the patient who taps "Je vais bien" is thanked, not blamed. One question follows: what could keep you from seeing a doctor? Four answers: no pain, fear, cost, not wanting to bother.
 - The doctor sees both sides together: what the patient feels, what the body shows, and what holds the patient back.
+- When the patient taps "Je vais bien" during an alert, the open file fills the doctor's screen with both sides, in very large letters, with two low notes. "Voir le dossier" closes it. It opens once per answer.
+- After that, the same card stays at the top of the summary: no scrolling.
+- Two higher notes play when a new alert starts. The speaker button next to the light/dark button turns sound off. Browsers allow sound only after a first click on the page.
 - "Said nothing" is never shown as "feels well".
 - "Préparer un message" drafts a kind answer to that exact worry. The doctor edits and sends it.
 - Putting the follow-up back to hour 0 clears these answers from the card; the messages stay.
@@ -27,7 +30,7 @@ These explain why the project matters. **They do not prove that our twin works.*
 | the follow-up restarts | the doctor opens the file | the card starts empty | `tests/access.test.ts` |
 
 ## Files
-- `src/lib/signals.ts`, `src/components/app/SilentSignal.tsx`, `src/components/app/PatientSections.tsx`
+- `src/components/app/Moment.tsx`, `src/lib/sound.ts`, `src/lib/signals.ts`, `src/components/app/SilentSignal.tsx`, `src/components/app/PatientSections.tsx`
 
 ## Line in the demo
 "L'IA ne remplace pas l'empathie du médecin. Elle lui laisse le temps d'en avoir."
