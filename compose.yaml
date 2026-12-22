@@ -1,0 +1,20 @@
+# The database on a laptop. Start it with: pnpm db
+name: epicurus
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5439:5432" # this computer only
+    environment:
+      POSTGRES_USER: epicurus
+      POSTGRES_DB: epicurus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run pnpm db}
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "epicurus"]
+      interval: 2s
+      retries: 30
+volumes:
+  data:

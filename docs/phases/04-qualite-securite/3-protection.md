@@ -11,23 +11,22 @@ Basic protection of a public prototype.
 ## Specification
 - Security headers (no framing, no content sniffing).
 - Keys only in `.env.local` and hosting settings; `.env*` excluded from the image.
-- 20 questions per minute per visitor, held in each server's memory.
-- 4000 characters per question.
+- Limits on login, sign-up, codes and questions, counted in the database, so they hold with several servers.
+- Private pages are never cached; logout clears the page from memory.
+- Login and access rules: phase 08.
 
 ## Acceptance criteria
 | Given | When | Then | Verified by |
 |---|---|---|---|
 | the built app | the home page is requested | the headers are present | `scripts/smoke.mjs` |
 | 25 quick requests | they are sent | the server answers 429 | `scripts/smoke.mjs` |
-| a minute later | a visitor asks again | it is allowed | `tests/patients.test.ts` "request limit" |
 
 ## Files
 - `next.config.ts`
-- `src/lib/rate-limit.ts`
 - `.dockerignore`
 
 ## Risks and limits
-- No login, no database, no real patient data. A real product needs all of the health data rules.
+- **Not ready for real patients.** Hosting real health data also needs legal approval, certified hosting, an access log and medical validation.
 
 ## Line in the demo
-"No real patient data is stored."
+"Built like a real product, with fictional patients only."

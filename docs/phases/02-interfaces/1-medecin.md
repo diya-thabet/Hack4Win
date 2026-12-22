@@ -1,37 +1,35 @@
-# Doctor screen
+# Doctor space
 
 **Status:** Done · **Owner:** Claude
 
 ## Context
-The clinician follows several patients.
+One subject per page, instead of everything on one dashboard.
 
 ## User stories
-- As a doctor, I see first who needs me.
-- As a doctor, I compare the usual score with the twin.
-- As a doctor, I write to the patient.
+- As a doctor, I see at once who needs me.
+- As a doctor, I find a patient, open the file and write to them.
 
 ## Specification
-- `/medecin`: patients sorted by risk, each with a face; a stage with the status, the 3D twin and five measurements; the race between the hospital score and the twin on one clock, which can be dragged to any hour; reasons and advice; five traces with the previous day; messages and profile.
-- This window drives the clock; it pauses at hour 12.
+- Side menu: Today, Patients, Messages, AI assistant, Medical words, My account. The menu face laughs only if every patient is as usual.
+- **Today** shows only alerts and unread messages.
+- **Patients**: search, alerts first, add a patient.
+- **File**, four sections: summary (3D twin, race against the hospital score, reasons, advice), measurements, messages, file (details, invitation, deletion).
+- The simulation pauses alone at the alert (hour 12 for Hédi).
 
 ## Acceptance criteria
 | Given | When | Then | Verified by |
 |---|---|---|---|
-| three patients | one alerts | that one is listed first | `tests/patients.test.ts` "come first" |
-| the clock at hour 11 | it advances | it pauses at hour 12 | `tests/session.test.ts` "clock pauses" |
-| the page | it is requested | it answers 200 | `scripts/smoke.mjs` |
-| a running simulation | I press play | the banner changes at hour 12 | Manual: browser, checked 21/12 |
+| three patients | one alerts | that one is first | `tests/patients.test.ts` "come first" |
+| a running clock | the alert hour comes | it pauses | `tests/words.test.ts` "clock stops" |
+| Hédi | I press play | the state changes at hour 12 | Manual: browser, 22/12 |
 
 ## Files
-- `src/app/medecin/page.tsx`
-- `src/components/PatientTabs.tsx`
-- `src/components/Stage.tsx`
-- `src/components/Race.tsx`
-- `src/components/AlertDetails.tsx`
-- `src/components/Traces.tsx`
+- `src/app/[lang]/doctor/`
+- `src/components/app/`
+- `src/components/twin/`
 
 ## Risks and limits
-- The clock only moves while this window is open.
+- Measurements are simulated: no real sensor is connected.
 
 ## Line in the demo
 "Twelve hours: the twin alerts. The score says nothing yet."

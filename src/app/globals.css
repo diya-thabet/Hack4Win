@@ -63,6 +63,10 @@
     font-family: var(--font-sans), sans-serif;
   }
   /* Flared strokes, like letters carved in stone. */
+  [lang="ar"] body {
+    font-family: var(--font-arabic), sans-serif;
+    line-height: 1.7;
+  }
   h1,
   h2,
   .carved {
@@ -115,6 +119,160 @@
   }
   .field::placeholder {
     color: var(--ink-soft);
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: var(--alert);
+  }
+  .page-title {
+    font-size: clamp(1.9rem, 3.2vw, 2.9rem);
+    font-weight: 800;
+    line-height: 1.1;
+  }
+  [lang="ar"] .page-title {
+    line-height: 1.4;
+  }
+
+  /* Links between sections: public header and patient file. */
+  .section-link {
+    border-radius: 10px;
+    padding: 0.55rem 0.85rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: color 150ms, background-color 150ms;
+  }
+  .section-link:hover {
+    color: var(--ink);
+  }
+  .section-link[aria-current="page"] {
+    background: var(--calm-soft);
+    color: var(--ink);
+  }
+
+  /* Main navigation: a bar under the thumb on phones, a list on the side. */
+  .tab-bar {
+    position: fixed;
+    inset: auto 0 0;
+    display: flex;
+    justify-content: space-around;
+    background: var(--paper);
+    padding: 0.5rem 0.5rem max(0.5rem, env(safe-area-inset-bottom));
+  }
+  .tab {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 12px;
+    padding: 0.7rem 0.8rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: color 150ms, background-color 150ms;
+  }
+  .tab:hover {
+    color: var(--ink);
+  }
+  .tab[aria-current="page"] {
+    background: var(--calm-soft);
+    color: var(--ink);
+  }
+  @media (width >= 64rem) {
+    .tab-bar {
+      position: static;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-top: 2rem;
+      padding: 0;
+    }
+  }
+
+  /* A medical word, and the card that explains it. */
+  .term {
+    text-align: start;
+    text-decoration: underline dotted 1.5px;
+    text-underline-offset: 5px;
+  }
+  .term:hover {
+    text-decoration-style: solid;
+  }
+  .term-card {
+    margin: auto;
+    max-width: min(30rem, calc(100vw - 2rem));
+    border-radius: 20px;
+    background: var(--sheet);
+    padding: 1.75rem;
+    color: var(--ink);
+    font-weight: 400;
+    text-align: start;
+  }
+  .term-card::backdrop {
+    background: rgb(6 34 46 / 0.55);
+  }
+
+  /* Text in Markdown: reports and answers of the assistant. */
+  .prose {
+    max-width: 75ch;
+    line-height: 1.65;
+  }
+  .prose > * + * {
+    margin-top: 0.85rem;
+  }
+  .prose :is(h1, h2, h3) {
+    margin-top: 1.75rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+  .prose ul,
+  .prose ol {
+    padding-inline-start: 1.4rem;
+    list-style: disc;
+  }
+  .prose ol {
+    list-style: decimal;
+  }
+  .prose li + li {
+    margin-top: 0.35rem;
+  }
+  .prose blockquote {
+    border-radius: 12px;
+    background: var(--calm-soft);
+    padding: 0.9rem 1.2rem;
+    font-size: 1.2rem;
+  }
+  .prose table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    font-variant-numeric: tabular-nums;
+  }
+  .prose :is(th, td) {
+    border-bottom: 1px solid var(--line);
+    padding-block: 0.5rem;
+    padding-inline-end: 1.25rem;
+    text-align: start;
+  }
+
+  .bubble {
+    width: fit-content;
+    max-width: min(85%, 60ch);
+    padding: 0.6rem 1rem;
+    overflow-wrap: anywhere;
+  }
+  .bubble-mine {
+    margin-inline-start: auto;
+    border-radius: 16px;
+    border-end-end-radius: 4px;
+    background: var(--calm);
+    color: var(--paper);
+  }
+  .bubble-theirs {
+    border-radius: 16px;
+    border-end-start-radius: 4px;
+    background: var(--calm-soft);
+  }
+
+  /* The invitation code matters only to patients. */
+  form:not(:has(input[name="role"][value="patient"]:checked)) .patient-only {
+    display: none;
   }
 
   /* A slider with a large handle: easy to grab during a demonstration. */
@@ -212,6 +370,18 @@
 @keyframes wave {
   from { transform: translate(-50%, -50%) scale(0); opacity: 0.9; }
   to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+/* A printed report holds only the report. */
+@media print {
+  aside, nav, .no-print, body main > div > div:first-child:has(nav) {
+    display: none !important;
+  }
+  body, .report-sheet {
+    background: white;
+    color: black;
+    padding: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

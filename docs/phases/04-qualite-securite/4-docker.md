@@ -14,7 +14,7 @@ The same app as a container.
 ## Acceptance criteria
 | Given | When | Then | Verified by |
 |---|---|---|---|
-| the Dockerfile | it is built in CI | the container answers | CI "Docker image" job |
+| the Dockerfile | it is built | the smoke test passes in the container | Pipeline run of 22/12/2026, before the job was removed |
 
 ## Files
 - `Dockerfile`

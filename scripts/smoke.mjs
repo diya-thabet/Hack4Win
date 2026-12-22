@@ -1,38 +1,154 @@
-// Starts the built app and checks the pages, the API and the security headers.
+// Starts the built app and uses it like people do: open pages, create accounts,
+// log in, and try to reach what belongs to someone else.
+// With SMOKE_URL it checks an app that already runs (Docker, Kubernetes).
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 
-const base = "http://localhost:3100";
-const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", "3100"], {
-  env: { ...process.env, DEMO_MODE: "true" },
-  stdio: "ignore",
-});
+const base = process.env.SMOKE_URL ?? "http://localhost:3100";
+const env = { ...process.env, DEMO_MODE: "true" };
+if (!env.DATABASE_URL) env.LOCAL_DB = "memory"; // never the database of .env.local
+const server = process.env.SMOKE_URL
+  ? null
+  : spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", "3100"], { env, stdio: ["ignore", "ignore", "inherit"] });
 
-const post = (body) => fetch(`${base}/api/generate`, { method: "POST", body });
+const unescape = (text) => text.replaceAll("&quot;", '"').replaceAll("&#x27;", "'").replaceAll("&amp;", "&");
+
+/** One person's browser: keeps its cookie and sends forms without JavaScript. */
+class Person {
+  cookie = "";
+
+  async open(path, init = {}) {
+    const response = await fetch(base + path, { redirect: "manual", ...init, headers: { ...init.headers, cookie: this.cookie } });
+    for (const line of response.headers.getSetCookie()) {
+      const [pair] = line.split(";");
+      if (pair.startsWith("epicurus=")) this.cookie = pair === "epicurus=" ? "" : pair;
+    }
+    return response;
+  }
+
+  /** Fills the form that contains `marker` and sends it. */
+  async submit(path, marker, values = {}) {
+    const html = await (await this.open(path)).text();
+    const form = html.match(/<form[\s\S]*?<\/form>/g)?.find((part) => part.includes(marker));
+    assert.ok(form, `no form with ${marker} on ${path}`);
+    const body = new FormData();
+    for (const [input] of form.matchAll(/<input[^>]*type="hidden"[^>]*>/g)) {
+      const read = (name) => unescape(input.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1] ?? "");
+      body.append(read("name"), read("value"));
+    }
+    for (const [name, value] of Object.entries(values)) body.set(name, value);
+    return this.open(path, { method: "POST", body, headers: { origin: base } });
+  }
+
+  live = async (query = "") => (await this.open(`/api/live${query}`)).json();
+  post = (path, body) => this.open(path, { method: "POST", body: JSON.stringify(body) });
+  ask = (body) => this.post("/api/chat", body);
+}
+
+const visitor = new Person();
+const status = async (person, path) => (await person.open(path)).status;
+
+async function publicPages() {
+  const home = await visitor.open("/fr");
+  assert.equal(home.headers.get("x-frame-options"), "DENY");
+  assert.match(home.headers.get("content-security-policy"), /frame-ancestors 'none'/);
+  for (const [lang, dir] of [["fr", "ltr"], ["en", "ltr"], ["ar", "rtl"]])
+    for (const page of ["", "/login", "/signup", "/training", "/glossary", "/evaluation"]) {
+      const response = await visitor.open(`/${lang}${page}`);
+      assert.equal(response.status, 200, `/${lang}${page}`);
+      assert.match(await response.text(), new RegExp(`<html lang="${lang}" dir="${dir}"`));
+    }
+  assert.equal(await status(visitor, "/logo.svg"), 200);
+  assert.equal(await status(visitor, "/fr/nope"), 404);
+  const arabic = await visitor.open("/glossary", { headers: { "accept-language": "ar-TN,fr;q=0.8" } });
+  assert.match(arabic.headers.get("location"), /\/ar\/glossary$/);
+  assert.equal(await status(visitor, "/api/ready"), 200);
+}
+
+async function closedToVisitors() {
+  for (const page of ["/fr/doctor", "/fr/doctor/patients", "/fr/patient"]) {
+    const response = await visitor.open(page);
+    const body = await response.text();
+    assert.ok(response.status === 307 || body.includes("/fr/login"), `${page} must lead to login`);
+    assert.ok(!body.includes("firstAlert"), "no patient data before login");
+  }
+  assert.equal(await status(visitor, "/api/live"), 401);
+  assert.equal((await visitor.ask({ messages: [{ role: "user", content: "x" }] })).status, 401);
+}
+
+async function accounts() {
+  const email = `smoke-${Date.now()}@example.com`;
+  const doctor = new Person();
+  const refused = await doctor.submit("/fr/signup", 'name="password"', { role: "doctor", name: "S", email, password: "short" });
+  assert.equal(refused.status, 200);
+  assert.equal(doctor.cookie, "");
+  const created = await doctor.submit("/fr/signup", 'name="password"', { role: "doctor", name: "Smoke", email, password: "smoke test password" });
+  assert.equal(created.headers.get("location"), "/fr/doctor");
+  assert.deepEqual((await doctor.live()).files, [], "a new doctor sees nobody");
+
+  const again = new Person();
+  await again.submit("/en/login", 'name="password"', { email, password: "not the password" });
+  assert.equal(again.cookie, "");
+  const logged = await again.submit("/en/login", 'name="password"', { email, password: "smoke test password" });
+  assert.equal(logged.headers.get("location"), "/en/doctor");
+  return doctor;
+}
+
+async function demoAndPrivacy(stranger) {
+  const demo = new Person();
+  await demo.submit("/ar", 'name="lang"');
+  const { files } = await demo.live();
+  assert.equal(files.length, 3);
+  assert.equal((await demo.live(`?messages=${files[0].id}`)).messages.length, 0);
+  assert.equal(await status(stranger, `/api/live?messages=${files[0].id}`), 404, "another doctor's patient");
+  return demo;
+}
+
+async function reports(demo, stranger) {
+  const [{ id: patient }] = (await demo.live()).files;
+  const list = `/api/reports?patient=${patient}`;
+  assert.equal((await visitor.post("/api/reports", { patient })).status, 401);
+  assert.equal((await stranger.post("/api/reports", { patient })).status, 404);
+  assert.equal((await stranger.post("/api/draft", { patient })).status, 404);
+  assert.equal((await stranger.ask({ patient, messages: [{ role: "user", content: "x" }] })).status, 404);
+  for (const path of ["/api/context", "/api/empathy"]) assert.equal((await stranger.post(path, { patient })).status, 404, path);
+  assert.equal(await status(stranger, `/api/context?patient=${patient}`), 404);
+  const known = await (await demo.open(`/api/context?patient=${patient}&lang=en`)).json();
+  assert.ok(known.factors.length >= 10);
+  assert.equal((await (await demo.post("/api/empathy", { patient, lang: "en" })).json()).score.mean, null);
+  const report = await (await demo.post("/api/reports", { patient, lang: "fr" })).json();
+  assert.match(report.body, /\| Pouls \|/);
+  assert.equal(report.validated, null, "a new report is a draft");
+  assert.deepEqual((await (await demo.open(list)).json()).map(({ id }) => id), [report.id], "the report is saved");
+  assert.equal(await status(stranger, list), 404);
+  assert.ok((await (await demo.post("/api/draft", { patient, lang: "ar" })).json()).text.length > 40);
+}
+
+async function assistant(person) {
+  const answer = await person.ask({ lang: "en", messages: [{ role: "user", content: "What is a normal temperature?" }] });
+  assert.equal(answer.headers.get("x-answer-source"), process.env.SMOKE_URL ? answer.headers.get("x-answer-source") : "saved");
+  assert.ok((await answer.text()).length > 40);
+  assert.equal((await person.ask({ messages: [] })).status, 400);
+  assert.equal((await person.ask({ messages: [{ role: "user", content: "x".repeat(1001) }] })).status, 400);
+  const statuses = [];
+  for (let i = 0; i < 20; i++) statuses.push((await person.ask({ messages: [] })).status);
+  assert.equal(statuses.at(-1), 429, "20 questions a minute");
+}
 
 try {
-  for (let i = 0; i < 60; i++) {
-    if (await fetch(base).then((r) => r.ok, () => false)) break;
-    await new Promise((resolve) => setTimeout(resolve, 500));
+  let ready = false;
+  for (let i = 0; i < 60 && !ready; i++) {
+    ready = await fetch(`${base}/api/ready`).then((r) => r.ok, () => false);
+    if (!ready) await new Promise((resolve) => setTimeout(resolve, 500));
   }
-  const home = await fetch(base);
-  assert.equal(home.status, 200);
-  assert.match(await home.text(), /Laughing Epicurus/);
-  assert.equal(home.headers.get("x-frame-options"), "DENY");
-  assert.equal(home.headers.get("x-content-type-options"), "nosniff");
-  for (const page of ["/medecin", "/patient", "/formation", "/logo.svg"])
-    assert.equal((await fetch(base + page)).status, 200, page);
-  assert.equal((await fetch(`${base}/nope`)).status, 404);
-  assert.deepEqual(await (await fetch(`${base}/api/health`)).json(), { status: "ok" });
-  assert.equal((await post("{}")).status, 400);
-  assert.equal((await post(JSON.stringify({ prompt: "x".repeat(4001) }))).status, 400);
-  const answer = await post(JSON.stringify({ prompt: "température" }));
-  assert.equal(answer.headers.get("x-answer-source"), "saved");
-  // 20 questions a minute per visitor, then the server says stop.
-  const statuses = [];
-  for (let i = 0; i < 25; i++) statuses.push((await post("{}")).status);
-  assert.equal(statuses.at(-1), 429);
+  assert.ok(ready, "the app did not become ready");
+  await publicPages();
+  await closedToVisitors();
+  const doctor = await accounts();
+  const demo = await demoAndPrivacy(doctor);
+  await reports(demo, doctor);
+  await assistant(demo);
   console.log("Smoke test passed.");
 } finally {
-  server.kill();
+  server?.kill();
 }

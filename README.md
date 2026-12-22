@@ -11,8 +11,12 @@ Plan by phase: [docs/phases](docs/phases/README.md). Tests: `pnpm test`. Contain
 ```bash
 pnpm install
 cp .env.example .env.local   # see the comments inside
+pnpm db                      # optional: PostgreSQL in Docker
 pnpm dev
+pnpm demo                    # for the presentation: also works from a phone
+pnpm seed                    # demo accounts; logins go to COMPTES-DEMO.md
+pnpm seed:full               # same, plus more patients with messages, reports and decisions
 ```
 
-Open http://localhost:3000. The small "live" or "saved" label under an answer shows where it came from.
+Open http://localhost:3000 (French, English and Arabic). The small "live" or "saved" label under an answer shows where it came from.
 The team plan is in [PLAYBOOK.md](PLAYBOOK.md).

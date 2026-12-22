@@ -7,14 +7,6 @@ export const EPISODE_HOURS = 48;
 export const KEYS = ["hr", "rr", "temp", "spo2", "sbp"] as const;
 export type Key = (typeof KEYS)[number];
 
-export const LABELS: Record<Key, { name: string; unit: string; help: string }> = {
-  hr: { name: "Cœur (pouls)", unit: "/min", help: "Nombre de battements du cœur par minute." },
-  rr: { name: "Respiration", unit: "/min", help: "Nombre de respirations par minute." },
-  temp: { name: "Température", unit: "°C", help: "Chaleur du corps." },
-  spo2: { name: "Oxygène (SpO₂)", unit: "%", help: "Part d'oxygène transportée par le sang, mesurée au doigt." },
-  sbp: { name: "Tension", unit: "mmHg", help: "Pression du sang quand le cœur se contracte (tension systolique)." },
-};
-
 const NORMAL: Record<Key, number> = { hr: 62, rr: 14, temp: 36.6, spo2: 98, sbp: 135 };
 const NOISE: Record<Key, number> = { hr: 3, rr: 0.8, temp: 0.15, spo2: 0.6, sbp: 4 };
 
@@ -51,14 +43,19 @@ export type Scenario = {
   complication: boolean;
   /** This patient's own resting values, when they differ from the default. */
   normal?: Partial<Record<Key, number>>;
+  /** Physical effort: the body changes for a few hours, then comes back. */
+  effort?: { from: number; hours: number };
 };
+
+export const EFFORT: Record<Key, number> = { hr: 35, rr: 6, temp: 0.2, spo2: -1, sbp: 20 };
 
 export const DEFAULT_SCENARIO: Scenario = { seed: 2026, complication: true };
 
-export function simulate({ seed, complication, normal }: Scenario = DEFAULT_SCENARIO) {
+export function simulate({ seed, complication, normal, effort }: Scenario = DEFAULT_SCENARIO) {
   const random = seeded(seed);
   const usual = { ...NORMAL, ...normal };
   const target = (hour: number) => {
+    if (effort && hour >= effort.from && hour < effort.from + effort.hours) return Object.fromEntries(KEYS.map((k) => [k, usual[k] + EFFORT[k]])) as Record<Key, number>;
     if (!complication) return usual;
     if (hour <= 24) return between(usual, AT_24H, hour / 24);
     return between(AT_24H, AT_48H, (hour - 24) / 24);
