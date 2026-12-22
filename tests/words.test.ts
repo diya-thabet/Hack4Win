@@ -30,15 +30,15 @@ test("words of danger are found in the three languages", () => {
 
 test("ordinary questions reach the assistant, including every suggestion", () => {
   const calm = ["Pourquoi mon pouls monte ?", "What is a normal temperature?", "ما هو النبض الطبيعي؟", "Quel est le rythme normal du cœur ?", "Combien de fois respire-t-on par minute ?", "How does breathing work?", "What is a cardiac rhythm?", "J'ai mal au genou"];
-  for (const lang of LANGS) calm.push(...getDict(lang).chat.patientIdeas, ...getDict(lang).chat.doctorIdeas);
+  for (const lang of LANGS) calm.push(...getDict(lang).chat.patientIdeas, ...getDict(lang).chat.doctorIdeas, ...getDict(lang).chat.fileIdeas, ...Object.values(getDict(lang).patient.barriers));
   for (const text of calm) assert.ok(!isEmergency(text), text);
 });
 
 test("saved answers match the question in each language", () => {
-  assert.equal(savedAnswer("Pourquoi surveiller ma température ?", getDict("fr")), getDict("fr").savedAnswers.temp);
-  assert.equal(savedAnswer("My pulse is fast", getDict("en")), getDict("en").savedAnswers.hr);
-  assert.equal(savedAnswer("ماذا يعني الأكسجين في الدم؟", getDict("ar")), getDict("ar").savedAnswers.spo2);
-  assert.equal(savedAnswer("hello", getDict("en")), getDict("en").savedAnswers.other);
+  assert.equal(savedAnswer("Pourquoi surveiller ma température ?", "fr"), getDict("fr").savedAnswers.temp);
+  assert.equal(savedAnswer("My pulse is fast", "en"), getDict("en").savedAnswers.hr);
+  assert.equal(savedAnswer("ماذا يعني الأكسجين في الدم؟", "ar"), getDict("ar").savedAnswers.spo2);
+  assert.equal(savedAnswer("hello", "en"), getDict("en").savedAnswers.other);
 });
 
 test("translations keep every {value} of the French text", () => {

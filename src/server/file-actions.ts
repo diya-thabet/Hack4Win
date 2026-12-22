@@ -3,7 +3,9 @@
 // Doctor and patient actions. Arguments come from the browser, so each one is
 // cleaned here; the right to touch a file is checked in patients.ts.
 import type { ClockAction } from "@/lib/clock";
+import { getDict } from "@/i18n";
 import { validateProfile, type ProfileInput } from "@/lib/profile";
+import { BARRIERS, isSignal, type Barrier, type Feeling } from "@/lib/signals";
 import type { User } from "./accounts";
 import { getDb } from "./db";
 import * as patients from "./patients";
@@ -59,4 +61,27 @@ export async function setClock(id: string, action: ClockAction) {
 export async function send(id: string, message: string) {
   const user = await me();
   return patients.sendMessage(await getDb(), user, text(id), text(message));
+}
+
+export async function tellFeeling(id: string, key: Feeling | Barrier, lang: string) {
+  const user = await me();
+  if (!isSignal(key)) return false;
+  const { barriers, feelings } = getDict(lang).patient;
+  const words = BARRIERS.includes(key as Barrier) ? barriers[key as Barrier] : feelings[key as Feeling];
+  return patients.sendSignal(await getDb(), user, text(id), key, words);
+}
+
+export async function removeReport(id: string) {
+  const user = await me();
+  return patients.deleteReport(await getDb(), user, text(id));
+}
+
+export async function saveReportText(id: string, body: string) {
+  const user = await me();
+  return patients.editReport(await getDb(), user, text(id), text(body));
+}
+
+export async function validateReport(id: string) {
+  const user = await me();
+  return patients.validateReport(await getDb(), user, text(id));
 }

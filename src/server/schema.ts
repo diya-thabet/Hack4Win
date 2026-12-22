@@ -45,4 +45,19 @@ create table if not exists messages (
   read_at timestamptz
 );
 create index if not exists messages_patient on messages(patient_id, id);
+alter table messages add column if not exists signal text;
+alter table messages add column if not exists hour int;
+create table if not exists reports (
+  id uuid primary key default gen_random_uuid(),
+  patient_id uuid not null references patients(id) on delete cascade,
+  lang text not null,
+  hour int not null,
+  body text not null,
+  source text not null check (source in ('live', 'saved')),
+  removed int not null default 0,
+  created_at timestamptz not null default now(),
+  validated_at timestamptz
+);
+alter table reports add column if not exists validated_at timestamptz;
+create index if not exists reports_patient on reports(patient_id, created_at);
 `;

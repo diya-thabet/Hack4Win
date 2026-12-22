@@ -5,7 +5,7 @@ import { getDict, LANGS, type Lang } from "../src/i18n";
 import { answer } from "../src/lib/ai";
 
 async function ask(content: string, lang: Lang = "fr", reader: "patient" | "doctor" = "patient") {
-  const { source, words } = await answer([{ role: "user", content }], lang, reader);
+  const { source, words } = await answer({ messages: [{ role: "user", content }], lang, reader });
   let text = "";
   for await (const word of words) text += word;
   return { source, text: text.trim() };

@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useWords } from "@/i18n/client";
 import type { ClockAction } from "@/lib/clock";
 import { deletePatient, savePatient, setClock } from "@/server/file-actions";
+import { Assistant } from "../shared/Assistant";
 import { Messages } from "../shared/Messages";
 import { AlertDetails } from "../twin/AlertDetails";
 import { Stage } from "../twin/Stage";
@@ -14,6 +15,7 @@ import { useFile } from "./FileFrame";
 import { InvitePanel } from "./InvitePanel";
 import { useLive } from "./Live";
 import { ProfileForm } from "./ProfileForm";
+import { SilentSignal } from "./SilentSignal";
 
 export function FileSummary() {
   const { file, twin } = useFile();
@@ -41,6 +43,7 @@ export function FileSummary() {
         onSeek={setDragged}
         onSeekEnd={() => dragged !== null && change({ type: "seek", hour: dragged })}
       />
+      {twin.firstAlert >= 0 && hour >= twin.firstAlert && <SilentSignal file={file} twin={twin} hour={hour} />}
       {twin.firstAlert >= 0 && hour >= twin.firstAlert && <AlertDetails point={twin.points[hour]} twin={twin} />}
     </div>
   );
@@ -55,6 +58,11 @@ export function FileMeasures() {
       <p className="mt-6 text-sm text-ink-soft">{t.twin.simulated}</p>
     </div>
   );
+}
+
+export function FileAssistant() {
+  const { file } = useFile();
+  return <Assistant role="doctor" patient={file.id} />;
 }
 
 export function FileMessages() {

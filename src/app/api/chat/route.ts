@@ -2,7 +2,9 @@ import { isLang } from "@/i18n";
 import { answer, type ChatMessage } from "@/lib/ai";
 import { allowAttempt } from "@/server/accounts";
 import { getDb } from "@/server/db";
+import { listFiles, readFacts } from "@/server/patients";
 import { currentUser } from "@/server/session";
+import { withoutName } from "@/lib/facts";
 
 export const maxDuration = 60;
 
@@ -29,7 +31,16 @@ export async function POST(request: Request) {
   const messages = clean(body);
   if (!messages) return new Response(`Send a question of 1 to ${MAX_LENGTH} characters.`, { status: 400 });
 
-  const { source, words } = await answer(messages, isLang(body.lang) ? body.lang : "fr", user.role);
+  // The browser only names a patient; what is read about them is checked here.
+  const db = await getDb();
+  const files = await listFiles(db, user);
+  const file = user.role === "patient" ? files[0] : files.find(({ id }) => id === body.patient);
+  if (user.role === "doctor" && body.patient && !file) return new Response("Not found.", { status: 404 });
+  const facts = file ? await readFacts(db, user, file.id) : null;
+  const names = files.map(({ name }) => name);
+  const safe = messages.map((message) => ({ ...message, content: names.reduce(withoutName, message.content) }));
+
+  const { source, words } = await answer({ messages: safe, lang: isLang(body.lang) ? body.lang : "fr", reader: user.role, facts });
   const encoder = new TextEncoder();
   const stream = new ReadableStream({
     async pull(controller) {

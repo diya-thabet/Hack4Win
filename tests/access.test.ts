@@ -3,7 +3,10 @@ import assert from "node:assert/strict";
 import { before, test } from "node:test";
 import { allowAttempt, checkLogin, closeSession, createSandboxUser, createUser, deleteUser, openSession, userOfSession, type User } from "../src/server/accounts";
 import { openLocal, type Db } from "../src/server/db";
-import { createFile, deleteFile, findFile, inviteCode, joinWithCode, listFiles, listMessages, markRead, moveClock, sandboxNameForCode, sendMessage, updateFile } from "../src/server/patients";
+import {
+  createFile, deleteFile, deleteReport, editReport, findFile, inviteCode, joinWithCode, listFiles, listMessages, listReports, markRead, moveClock,
+  readFacts, sandboxNameForCode, saveReport, sendMessage, sendSignal, updateFile, validateReport,
+} from "../src/server/patients";
 
 let db: Db;
 let doctorA: User, doctorB: User, patient: User, stranger: User;
@@ -87,6 +90,39 @@ test("messages reach the other side, unread until opened", async () => {
   await markRead(db, doctorA, file);
   assert.equal((await findFile(db, doctorA, file))?.unread, 0);
   assert.deepEqual((await listMessages(db, doctorA, file))?.map((m) => [m.from, m.text]), [["patient", "I have a fever"]]);
+});
+
+test("how the patient feels is kept with its hour, until the follow-up restarts", async () => {
+  await moveClock(db, doctorA, file, { type: "seek", hour: 12 });
+  assert.equal(await sendSignal(db, doctorA, file, "well", "I feel well"), false, "only the patient speaks for the patient");
+  assert.equal(await sendSignal(db, stranger, file, "well", "I feel well"), false);
+  assert.equal(await sendSignal(db, patient, file, "well", "I feel well"), true);
+  assert.deepEqual((await findFile(db, doctorA, file))?.signals, [{ key: "well", hour: 12 }]);
+  const facts = await readFacts(db, doctorA, file);
+  assert.equal(facts?.feeling?.key, "well");
+  assert.equal(await readFacts(db, doctorB, file), null, "the AI cannot be used to read another doctor's patient");
+  await moveClock(db, doctorA, file, { type: "restart" });
+  assert.deepEqual((await findFile(db, doctorA, file))?.signals, []);
+});
+
+test("a report belongs to one doctor, who alone can make it final", async () => {
+  const draft = { hour: 12, body: "Draft", source: "live" as const, removed: 0 };
+  for (const other of [doctorB, patient]) assert.equal(await saveReport(db, other, file, draft, "fr"), null);
+  const { id, validated } = (await saveReport(db, doctorA, file, draft, "fr"))!;
+  assert.equal(validated, null, "what the AI writes is never final");
+  for (const other of [doctorB, patient]) {
+    assert.equal(await listReports(db, other, file), null);
+    assert.equal(await editReport(db, other, id, "x"), false);
+    assert.equal(await validateReport(db, other, id), false);
+    assert.equal(await deleteReport(db, other, id), false);
+  }
+  assert.equal(await editReport(db, doctorA, id, "Corrected"), true);
+  assert.equal(await validateReport(db, doctorA, id), true);
+  assert.equal(await editReport(db, doctorA, id, "Changed later"), false, "final means final");
+  assert.equal(await deleteReport(db, doctorA, id), false);
+  const [kept] = (await listReports(db, doctorA, file))!;
+  assert.equal(kept.body, "Corrected");
+  assert.ok(kept.validated);
 });
 
 test("a demo link never opens a real doctor's file", async () => {

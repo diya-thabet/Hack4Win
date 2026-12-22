@@ -7,18 +7,21 @@ Patient (fictional): M. Hédi, 67, back home in Monastir after an operation.
 | 0:00-0:30 | Home: ask a professor to move the pulse slider | 62 beats is normal for Hédi, unusual for Youssef. Epicurus laughs for one, not for the other. Everyone has their own normal. |
 | 0:30-0:50 | Press "Essayer comme médecin", open Hédi's file | Hédi is home after an operation. The twin knows his normal week. |
 | 0:50-1:20 | Press "Lancer les 48 heures"; it stops alone at hour 12 | The twin alerts. The hospital score still says 0. |
-| 1:20-1:35 | Scroll to "Ce qui a changé", tap an underlined word | It says what moved. Every medical word explains itself. |
-| 1:35-1:50 | Press "Continuer" until after hour 30 | Now the hospital score alerts too: 18 hours later, in this simulation. |
-| 1:50-2:20 | On the phone (already joined): tap "J'ai de la fièvre", then write "J'ai mal à la poitrine" to the assistant | The doctor's message counter moves. For danger, no AI: call 190. |
-| 2:20-2:30 | On Hédi's summary, change the language to Arabic | The same tool for every patient. |
-| 2:30-3:00 | Training page | The same case becomes a lesson: would you have seen it in time? |
+| 1:20-1:45 | **Main moment.** On the phone (already joined): tap "Je vais bien", then "J'ai peur de ce qu'on va trouver". Pause. | The doctor's screen changes: "Le patient dit aller bien. Son corps dit autre chose." In Tunisia, about 6 in 10 adults with high blood pressure did not know they had it (TAHINA study, 2012). |
+| 1:45-2:10 | Press "Préparer un message", change one word, send it | The AI proposes, the doctor decides. It does not replace the doctor's empathy, it gives time for it. |
+| 2:10-2:35 | Tab "Comptes rendus": open the report made before, press "J'ai relu, je valide" | The figures come from the file, the AI writes the reading, the doctor signs off. |
+| 2:35-2:50 | Press "Continuer" on the summary until after hour 30 | The hospital score alerts too: 18 hours later, in this simulation. |
+| 2:50-3:00 | Change the language to Arabic | The same tool for every patient, and the same case for medical students (training page). |
+
+**If someone asks about emergencies:** write "J'ai mal à la poitrine" to the assistant on the phone. No AI answers: it says to call 190.
 
 **Before going on stage:** run `pnpm demo` and open the address it prints (not `localhost`, or the QR code will not
 work on the phone). Laptop and phone must be on the same Wi-Fi; if the school Wi-Fi blocks it, share the phone's
 own connection with the laptop and run `pnpm demo` again. Then press "Essayer comme médecin", open Hédi's file, "Dossier", "Créer un code", scan it with the phone.
-Then press the round arrow to put Hédi back at hour 0. **Do not log out on either device**: "Essayer comme médecin"
+Run the 48 hours once, tap "Je vais bien" on the phone, make one report and do not approve it: it is the one you open on stage.
+Then press the round arrow to put Hédi back at hour 0 (the report stays). **Do not log out on either device**: "Essayer comme médecin"
 returns to the same demo, but a demo patient who logs out cannot come back (make a new demo and scan again).
-No phone? Open the invitation link in a private window on the laptop. Without internet, only the AI chat changes: it gives saved answers.
+No phone? Open the invitation link in a private window on the laptop. Without internet, the assistant, the message and the reports use prepared texts.
 
 ## What the app shows (checked by running it)
 

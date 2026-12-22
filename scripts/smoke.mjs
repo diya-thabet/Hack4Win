@@ -41,7 +41,8 @@ class Person {
   }
 
   live = async (query = "") => (await this.open(`/api/live${query}`)).json();
-  ask = (body) => this.open("/api/chat", { method: "POST", body: JSON.stringify(body) });
+  post = (path, body) => this.open(path, { method: "POST", body: JSON.stringify(body) });
+  ask = (body) => this.post("/api/chat", body);
 }
 
 const visitor = new Person();
@@ -103,6 +104,21 @@ async function demoAndPrivacy(stranger) {
   return demo;
 }
 
+async function reports(demo, stranger) {
+  const [{ id: patient }] = (await demo.live()).files;
+  const list = `/api/reports?patient=${patient}`;
+  assert.equal((await visitor.post("/api/reports", { patient })).status, 401);
+  assert.equal((await stranger.post("/api/reports", { patient })).status, 404);
+  assert.equal((await stranger.post("/api/draft", { patient })).status, 404);
+  assert.equal((await stranger.ask({ patient, messages: [{ role: "user", content: "x" }] })).status, 404);
+  const report = await (await demo.post("/api/reports", { patient, lang: "fr" })).json();
+  assert.match(report.body, /\| Pouls \|/);
+  assert.equal(report.validated, null, "a new report is a draft");
+  assert.deepEqual((await (await demo.open(list)).json()).map(({ id }) => id), [report.id], "the report is saved");
+  assert.equal(await status(stranger, list), 404);
+  assert.ok((await (await demo.post("/api/draft", { patient, lang: "ar" })).json()).text.length > 40);
+}
+
 async function assistant(person) {
   const answer = await person.ask({ lang: "en", messages: [{ role: "user", content: "What is a normal temperature?" }] });
   assert.equal(answer.headers.get("x-answer-source"), process.env.SMOKE_URL ? answer.headers.get("x-answer-source") : "saved");
@@ -124,7 +140,9 @@ try {
   await publicPages();
   await closedToVisitors();
   const doctor = await accounts();
-  await assistant(await demoAndPrivacy(doctor));
+  const demo = await demoAndPrivacy(doctor);
+  await reports(demo, doctor);
+  await assistant(demo);
   console.log("Smoke test passed.");
 } finally {
   server?.kill();

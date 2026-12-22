@@ -208,6 +208,49 @@
     background: rgb(6 34 46 / 0.55);
   }
 
+  /* Text in Markdown: reports and answers of the assistant. */
+  .prose {
+    max-width: 75ch;
+    line-height: 1.65;
+  }
+  .prose > * + * {
+    margin-top: 0.85rem;
+  }
+  .prose :is(h1, h2, h3) {
+    margin-top: 1.75rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+  .prose ul,
+  .prose ol {
+    padding-inline-start: 1.4rem;
+    list-style: disc;
+  }
+  .prose ol {
+    list-style: decimal;
+  }
+  .prose li + li {
+    margin-top: 0.35rem;
+  }
+  .prose blockquote {
+    border-radius: 12px;
+    background: var(--calm-soft);
+    padding: 0.9rem 1.2rem;
+    font-size: 1.2rem;
+  }
+  .prose table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    font-variant-numeric: tabular-nums;
+  }
+  .prose :is(th, td) {
+    border-bottom: 1px solid var(--line);
+    padding-block: 0.5rem;
+    padding-inline-end: 1.25rem;
+    text-align: start;
+  }
+
   .bubble {
     width: fit-content;
     max-width: min(85%, 60ch);
@@ -327,6 +370,18 @@
 @keyframes wave {
   from { transform: translate(-50%, -50%) scale(0); opacity: 0.9; }
   to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+/* A printed report holds only the report. */
+@media print {
+  aside, nav, .no-print, body main > div > div:first-child:has(nav) {
+    display: none !important;
+  }
+  body, .report-sheet {
+    background: white;
+    color: black;
+    padding: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

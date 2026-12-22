@@ -1,0 +1,51 @@
+// Reads what the AI wrote before anyone else does. A sentence is removed when
+// it uses a number that is not in the file, changes a treatment, or reassures
+// while the twin is alerting. A word list cannot catch everything: the doctor
+// still reviews.
+import { plain } from "./emergency";
+
+const TREATMENT = [
+  /(augment|diminu|redui|ajust|arret|modifi|suspend|chang|adapt|prescri|commenc)\w* .{0,60}(traitement|dose|dosage|medicament|antihypert|antibio)/,
+  /(increas|decreas|reduc|adjust|stop|modif|suspend|chang|prescri|start)\w* .{0,60}(treatment|dose|dosage|medication|medicine|antihypert|antibio)/,
+  /(زياده|تقليل|تخفيض|تعديل|ايقاف|تغيير|وصف|يعدل|يوقف) .{0,40}(علاج|جرعه|دواء|ادويه|مضاد)/,
+];
+const REASSURING = [
+  /(pas|aucune|sans) .{0,20}(urgence|danger|gravite|inquietude|probleme)|(limites|valeurs|fourchette|plages?) (normales?|habituelles)|(est|sont|reste\w*|semble\w*) (globalement |relativement |tout a fait )?(normal\w*(?! (d |de |que ))|stables?|rassurant\w*)|variations? mineures?|minimes?\b/,
+  /\b(no|not|without) .{0,20}(emergency|urgent|danger|concern|problem)|normal (range|limits)|(is|are|remains?|seems?|appears?) (generally |relatively )?(normal(?! to )|stable|reassuring)|minor .{0,12}(change|vari|devi)/,
+  /(لا|ليس\S*|دون|بدون) .{0,20}(طارئ|خطر|قلق|مشكله)|(الحدود|المعدلات?|النطاق) الطبيعي/,
+];
+const SMALL_FEVER = /(legere|petite|faible) fievre|febricule|(slight|mild|low.grade) fever|حمي خفيفه|حمى خفيفه/;
+
+// While the twin alerts, "a slight rise" is a rise. (A "slight fever" is refused above.)
+const SOFTENERS = /(?<!\p{L})(légèrement|légers?|légères?|slightly|slight|mildly)\s+(?!fi[èe]vre|fever)/giu;
+
+const latinDigits = (text: string) => text.replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit))).replace(/٫/g, ".");
+
+export function numbersIn(text: string) {
+  const clean = latinDigits(text).replace(/NEWS\s?2|SpO\s?[2₂]/gi, "").replace(/^\s*\d+[.)]\s/gm, "");
+  return (clean.match(/\d+(?:[.,]\d+)?/g) ?? []).map((number) => Number(number.replace(",", ".")));
+}
+
+export type Check = { alerting: boolean; /** Text holding every number the AI may use. Without it, numbers are free. */ source?: string };
+
+function acceptable(sentence: string, { alerting }: Check, allowed: Set<number> | null) {
+  const text = plain(sentence);
+  if (TREATMENT.some((rule) => rule.test(text)) || SMALL_FEVER.test(text)) return false;
+  if (alerting && REASSURING.some((rule) => rule.test(text))) return false;
+  return !allowed || numbersIn(sentence).every((number) => allowed.has(number));
+}
+
+export function review(text: string, check: Check) {
+  const allowed = check.source === undefined ? null : new Set([...numbersIn(check.source).flatMap((number) => [number, Math.round(number)]), 5, 190]);
+  let removed = 0;
+  const lines = (check.alerting ? text.replace(SOFTENERS, "") : text).split("\n").map((line) => {
+    const mark = line.match(/^\s*(#+ |[-*] |\d+[.)] )?/)![0];
+    const kept = line.slice(mark.length).split(/(?<=[.!?؟])\s+/).filter((sentence) => {
+      const ok = acceptable(sentence, check, allowed);
+      if (!ok) removed++;
+      return ok;
+    });
+    return kept.join(" ").trim() ? mark + kept.join(" ") : "";
+  });
+  return { text: lines.join("\n").replace(/\n{3,}/g, "\n\n").trim(), removed };
+}

@@ -10,5 +10,8 @@ const LOCALES: Record<Lang, string> = { fr: "fr-FR", en: "en-GB", ar: "ar-TN-u-n
 
 export const formatNumber = (value: number, lang: Lang) => value.toLocaleString(LOCALES[lang], { maximumFractionDigits: 1 });
 
+export const formatDate = (iso: string, lang: Lang) =>
+  new Date(iso).toLocaleString(LOCALES[lang], { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+
 export const formatTime = (iso: string, lang: Lang) =>
   new Date(iso).toLocaleTimeString(LOCALES[lang], { hour: "2-digit", minute: "2-digit" });

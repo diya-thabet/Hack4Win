@@ -7,8 +7,9 @@ import { useWords } from "@/i18n/client";
 import { isEmergency } from "@/lib/emergency";
 import { KEYS } from "@/lib/patient";
 import { level } from "@/lib/reading";
+import { BARRIERS, FEELINGS, latest, type Barrier, type Feeling } from "@/lib/signals";
 import { join, type FormProblem } from "@/server/auth-actions";
-import { send } from "@/server/file-actions";
+import { tellFeeling } from "@/server/file-actions";
 import { EmergencyCall, EmergencyNotice } from "../shared/Emergency";
 import { Epicure } from "../shared/Epicure";
 import { Field } from "../shared/Field";
@@ -48,18 +49,42 @@ export function WithMyFile({ children }: { children: React.ReactNode }) {
   return file ? <FileProvider file={file}>{children}</FileProvider> : <JoinForm />;
 }
 
-const FEELINGS = [["well", Smile], ["fever", Thermometer], ["pain", HeartPulse], ["breath", Wind]] as const;
+const ICONS = { well: Smile, fever: Thermometer, pain: HeartPulse, breath: Wind };
+
+/** Shown when someone feels well while their body changed: no blame, one question. */
+function Hesitation({ onAnswer }: { onAnswer: (key: Barrier) => void }) {
+  const { t } = useWords();
+  const { file } = useFile();
+  const feeling = latest(file.signals, FEELINGS, file.hour);
+  const answered = latest(file.signals, BARRIERS, file.hour);
+  if (!file.alerting || feeling?.key !== "well") return null;
+  return (
+    <div className="mt-4 rounded-[14px] bg-calm-soft p-5">
+      <p className="text-xl font-bold">{t.patient.wellTitle}</p>
+      <p className="mt-1 text-lg">{t.patient.wellText}</p>
+      <p className="mt-4 font-semibold">{t.patient.barrierAsk}</p>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {BARRIERS.map((key) => (
+          <button key={key} onClick={() => onAnswer(key)} aria-pressed={answered?.key === key} className="btn bg-sheet text-start aria-pressed:bg-calm aria-pressed:text-paper">
+            {t.patient.barriers[key]}
+          </button>
+        ))}
+      </div>
+      {answered && <p role="status" className="mt-3 font-medium">{t.patient.barrierThanks}</p>}
+    </div>
+  );
+}
 
 function Feelings() {
-  const { t, fill } = useWords();
+  const { t, fill, lang } = useWords();
   const { file } = useFile();
   const { refresh } = useLive();
   const [note, setNote] = useState("");
   const [danger, setDanger] = useState(false);
 
-  async function tell(text: string) {
+  async function tell(key: Feeling | Barrier, text: string) {
     setDanger(isEmergency(text)); // at once, even if the network is slow
-    const ok = await send(file.id, text).catch(() => false);
+    const ok = await tellFeeling(file.id, key, lang).catch(() => false);
     setNote(ok ? fill(t.patient.sent, { text }) : t.errors.unavailable);
     await refresh();
   }
@@ -68,13 +93,17 @@ function Feelings() {
     <section>
       <h2 className="text-2xl font-bold">{t.patient.feelTitle}</h2>
       <div className="mt-4 grid grid-cols-2 gap-3">
-        {FEELINGS.map(([key, Icon]) => (
-          <button key={key} onClick={() => tell(t.patient.feelings[key])} className="btn btn-quiet flex min-h-28 flex-col items-start justify-between text-start text-lg">
-            <Icon className="size-7 text-calm" aria-hidden /> {t.patient.feelings[key]}
-          </button>
-        ))}
+        {FEELINGS.map((key) => {
+          const Icon = ICONS[key];
+          return (
+            <button key={key} onClick={() => tell(key, t.patient.feelings[key])} className="btn btn-quiet flex min-h-28 flex-col items-start justify-between text-start text-lg">
+              <Icon className="size-7 text-calm" aria-hidden /> {t.patient.feelings[key]}
+            </button>
+          );
+        })}
       </div>
       {danger && <EmergencyNotice />}
+      <Hesitation onAnswer={(key) => tell(key, t.patient.barriers[key])} />
       <p role="status" className="mt-4 min-h-6 font-medium">{note}</p>
     </section>
   );
