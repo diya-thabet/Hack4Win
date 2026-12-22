@@ -49,9 +49,11 @@ export async function answer({ messages, lang, reader, facts }: Asked): Promise<
   const patient = reader === "patient";
   if (patient && isEmergency(question)) return emergency;
 
-  // The judge reads the question while the answer is being written: no extra wait.
-  const [danger, live] = await Promise.all([patient && soundsDangerous(question), askFanar(messages, systemPrompt(lang, reader, facts))]);
-  if (danger) return emergency;
+  // The judge reads the question while the answer is being written: a danger is
+  // announced as soon as it is seen, without waiting for that answer.
+  const writing = askFanar(messages, systemPrompt(lang, reader, facts));
+  if (patient && (await soundsDangerous(question))) return emergency;
+  const live = await writing;
   const reviewed = live && review(live, { alerting: Boolean(facts && facts.alertAt !== null) }).text;
   // Nobody stands between the AI and a patient, so the answer is read once more.
   const checked = reviewed && !(patient && (await soundsUnsafe(reviewed))) ? reviewed : null;
