@@ -13,7 +13,7 @@ Rules from interface psychology, applied to every screen.
 - **Quiet cockpit.** Colours come from radiograph film (blues). Bright red has one meaning: something changed, or an emergency. The only other warm colours are the natural ones of the 3D body (brown-red heart and arteries); an organ in alert glows bright red.
 - **Type:** Commissioner, by a Greek designer, with flared strokes in headings like letters carved in stone.
 - **Motion:** only for data (heartbeat, breathing) or an event (one red wave from the heart at the alert).
-- Home page: one slider shows the whole idea, the same pulse is normal for Hédi and unusual for Youssef.
+- Home page: opens with the film ([phase 05](../05-effet-wow/4-film.md)), then one slider shows the whole idea, the same pulse is normal for Hédi and unusual for Youssef.
 - Status shown three ways: symbol, colour, words (colour blindness).
 - One main alert per screen (alert fatigue).
 - Three choices on the home page (fewer choices, faster decision: Hick's law).

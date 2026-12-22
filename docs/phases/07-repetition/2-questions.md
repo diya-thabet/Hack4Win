@@ -36,7 +36,10 @@ Short honest answers. Admitting a limit before the jury finds it earns trust.
 ### Mechanical engineer
 - **Why "twin"?** Like an engine: a model of this one, compared with its live measurements to see a drift early. Ours is a statistical model, not a physical simulation of the body.
 - **Which sensors?** None connected yet. Watch, oxygen clip and blood pressure cuff would send the same five numbers.
-- **A sensor breaks?** One wrong value alone does not alert: at least two measurements must move, three hours in a row. A missing value is not handled yet.
+- **A sensor breaks?** A slightly wrong value does nothing: at least two measurements must move, three hours in a row. One *dangerous* value alerts at once, even if the sensor is wrong: the doctor is asked to measure again. A missing value is not handled yet.
+- **Can you predict the future?** We extend the last 12 hours and give a range, never one hour. On 200 simulated patients the real hour was inside about 3 times out of 4. It says what happens if nobody acts.
+- **Where does the normal week come from?** The patient wears the watch at home during the week before the operation. An emergency patient has no such week: this is a limit.
+- **Does the film measure my pulse?** It counts your touches, like a nurse with a watch. It is not a medical measurement, and nothing is saved.
 
 ### Everyone
 - **Medical device?** No, a prototype.
