@@ -4,6 +4,7 @@ import { fill, formatNumber, getDict, type Lang } from "../i18n";
 import { contextOf, factsText, saidText, situation, withSources, type Facts } from "./facts";
 import { askFanar } from "./fanar";
 import { review } from "./guard";
+import { soundsUnsafe } from "./judge";
 
 export const LANGUAGE: Record<Lang, string> = { fr: "français", en: "anglais", ar: "arabe standard simple" };
 export const DRAFT_LENGTH = 500;
@@ -138,14 +139,16 @@ export function savedDraft(facts: Facts, lang: Lang) {
 
 export async function writeDraft(facts: Facts, lang: Lang): Promise<{ text: string; source: "live" | "saved" }> {
   const model = savedDraft(facts, lang);
+  const alerting = facts.alertAt !== null;
   const live = await askFanar(
     [
       {
         role: "user",
         content:
-          `Écris en ${LANGUAGE[lang]} le message que le médecin enverra à ce patient : quatre phrases courtes, chaleureuses, avec des mots simples. ` +
-          "D'abord reconnaître ce que le patient ressent ou ce qui le retient, ensuite dire que ses mesures ont changé et que cela peut arriver sans douleur, puis poser une seule question. " +
-          "Sans l'effrayer et sans le rassurer à tort. Aucun nombre, aucun nom, aucune signature, aucune mise en forme. " +
+          `Écris en ${LANGUAGE[lang]} le début du message que le médecin enverra à ce patient : trois phrases courtes (quarante mots en tout), chaleureuses, avec des mots simples, en vouvoyant toujours. ` +
+          "D'abord le saluer et le remercier d'avoir dit ce qu'il ressent ou ce qui le retient, " +
+          (alerting ? "ensuite dire que ses mesures ont changé, que le corps ne prévient pas toujours par une douleur et qu'il faut vérifier cela aujourd'hui. " : "ensuite dire que ses mesures restent proches de ses habitudes. ") +
+          "Sans l'effrayer et sans poser de question : elle sera ajoutée ensuite. Ne dis jamais que c'est fréquent, normal, léger ou sans gravité : personne ne l'a encore examiné. Aucun nombre, aucun nom, aucune signature, aucune mise en forme. " +
           `Exemple de ton : « ${model} »`,
       },
     ],
@@ -153,8 +156,12 @@ export async function writeDraft(facts: Facts, lang: Lang): Promise<{ text: stri
     20000,
   );
   if (!live) return { text: model, source: "saved" };
-  const { text, removed } = review(live.replace(/\s*\[\d+\]/g, "").replace(/^[«"“\s]+|[»"”\s]+$/g, ""), { alerting: facts.alertAt !== null, source: "" });
+  const { text: start, removed } = review(live.replace(/\s*\[\d+\]/g, "").replace(/^[«"“\s]+|[»"”\s]+$/g, ""), { alerting, source: "" });
+  // Three sentences by the AI. The last question is ours: the AI often wrote it badly.
+  const told = start.split(/(?<=[.!?؟])\s+/).filter((sentence) => !/[?؟]$/.test(sentence)).slice(0, 3);
+  const text = [...told, getDict(lang).draft.question].join(" ");
   // A short message with a missing sentence no longer holds together.
-  const usable = removed === 0 && text.length > 60 && text.length <= DRAFT_LENGTH && !/[#*[\]]/.test(text);
-  return usable ? { text, source: "live" } : { text: model, source: "saved" };
+  const usable = removed === 0 && start.length > 60 && text.length <= DRAFT_LENGTH && !/[#*[\]]|\(e\)/.test(text);
+  // The word lists miss phrases nobody thought of: a second look at the meaning.
+  return usable && !(alerting && (await soundsUnsafe(text))) ? { text, source: "live" } : { text: model, source: "saved" };
 }

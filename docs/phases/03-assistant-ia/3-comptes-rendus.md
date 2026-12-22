@@ -16,6 +16,7 @@ The AI saves writing time. It never decides: this is AI-assisted medicine ("huma
 - A report is Markdown (simple text with marks for titles and tables), saved in the `reports` table and shown as a page.
 - Code writes the measurements, the alert, the patient's words and the next steps. Fanar writes "Lecture du dossier" and "Questions à poser".
 - A report starts as **"Brouillon de l'IA, à relire"**. The doctor can edit or delete it. After "J'ai relu, je valide" it shows the name and time, and nobody can change it.
+- The AI writes at most three sentences of the message draft, our code adds the last question ("When can I call you today?"). During an alert, a second AI call checks that it does not comfort wrongly; if in doubt, our prepared message is used.
 - The message draft has no number and no name, is at most 500 characters, and is only sent when the doctor presses "Envoyer".
 - Without internet or with `DEMO_MODE=true`, prepared texts replace the AI part.
 - HTML, images and links inside a report are never run or loaded.

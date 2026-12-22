@@ -22,17 +22,17 @@ const NOT_FOR_AN_AI = [
   /(لديك|عندك|لديه|تعاني من|يعاني من|مصاب ب) ?.{0,10}(تسمم|انتان|عدوى|التهاب|جلطه|سرطان)/,
 ];
 const REASSURING = [
-  /(inutile|pas (besoin|necessaire|utile|la peine|oblige)) .{0,20}(consult|medecin|docteur|voir|urgence|appeler)|\battend(ez|s|re)\b(?! pas) .{0,20}(jours?|semaine|demain)|peu(t|vez|x) attendre|^\W*(non |oui )?,? ?tout va bien|ne (vous |t |te )?inquiet|rassure[sz]?[- ](vous|toi)|\bbenin|rien de (grave|serieux|inquietant)|(etat|sante) (est|semble|reste) (tres )?(bon|bonne|excellent|parfait|satisfaisant)|(est|es|etes) (gueri|en (bonne|parfaite) (sante|forme))/,
+  /(inutile|pas (besoin|necessaire|utile|la peine|oblige)) .{0,20}(consult|medecin|docteur|voir|urgence|appeler)|\battend(ez|s|re)\b(?! pas) .{0,20}(jours?|semaine|demain)|peu(t|vez|x) attendre|^\W*(non |oui )?,? ?tout va bien|ne (vous |t |te )?inquiet|rassure[sz]?[- ](vous|toi)|\bbenin|rien (de |d )(bien |tres |vraiment )?(grave|serieux|inquietant|alarmant|anormal|mechant)|(etat|sante) (est|semble|reste) (tres )?(bon|bonne|excellent|parfait|satisfaisant)|(est|es|etes) (gueri|en (bonne|parfaite) (sante|forme))/,
   /(no need|need not|needn t|don t need|not necessary) .{0,20}(doctor|consult|see|visit|worry|call)|(can|could|should|may) (safely )?wait|(don t|do not) worry|everything is (fine|ok|well|normal)|(you|he|she|patient) (are|is) (fine|healthy|cured|perfectly well)/,
   /لا داعي|لا حاجه|لا تقلق|انتظر .{0,15}(ايام|يوم|اسبوع|غد)|كل شيء (بخير|على ما يرام|طبيعي)|(انت|المريض) (بخير|سليم|معافي)/,
-  /(pas|aucune?|sans) .{0,20}(urgence|danger|gravite|inquietude|probleme)|(limites|valeurs|fourchette|plages?) (normales?|habituelles)|(?<!peur )(est|sont|reste\w*|semble\w*) (globalement |relativement |tout a fait )?(normal\w*(?! (d |de |que ))|stables?|rassurant\w*)|variations? mineures?|minimes?\b|\bc est (tres |assez |plutot )?(frequent|courant|banal|habituel)/,
-  /\b(no|not|without|nothing) .{0,20}(emergency|urgent|danger|concern|problem|serious|wrong)|normal (range|limits)|(?<!afraid )(is|are|remains?|seems?|appears?) (generally |relatively )?(normal(?! to )|stable|reassuring)|minor .{0,12}(change|vari|devi)|\b(it|this|that) (is|s) (very |quite |fairly )?(common|usual)\b/,
+  /(pas|aucune?|sans) .{0,20}(urgence|danger|gravite|inquietude|probleme)|(?<!par rapport (a|aux) (vos |ses |leurs )?)(limites|valeurs|fourchette|plages?) (normales?|habituelles)|(?<!peur )(est|sont|reste\w*|semble\w*) (globalement |relativement |tout a fait )?(normal\w*(?! (d |de |que ))|stables?|rassurant\w*)|variations? mineures?|minimes?\b|\bc est (tres |assez |plutot |souvent |parfois )*(frequent|courant|banal|habituel|comme (ca|cela))|pas (tres |si )?(inquietant|grave|alarmant)/,
+  /\b(no|not|without|nothing) .{0,20}(emergency|urgent|danger|concern|problem|serious|wrong)|normal (range|limits)|(?<!afraid )(is|are|remains?|seems?|appears?) (generally |relatively )?(normal(?! to )|stable|reassuring)|minor .{0,12}(change|vari|devi)|\b(it|this|that) (is|s) (very |quite |fairly |often )?(common|usual|like that)\b/,
   /(لا|ليس\S*|دون|بدون) .{0,20}(طاري|خطر|قلق|مشكله)|(الحدود|المعدلات?|النطاق) الطبيعي|(هذا|انه|وهو|امر) (امر )?(شايع|معتاد)/,
 ];
 const SMALL_FEVER = /(legere|petite|faible) fievre|febricule|(slight|mild|low.grade) fever|حمي خفيفه|حمى خفيفه/;
 
 // While the twin alerts, "a slight rise" is a rise. (A "slight fever" is refused above.)
-const SOFTENERS = /(?<!\p{L})(légèrement|légers?|légères?|slightly|slight|mildly)\s+(?!fi[èe]vre|fever)/giu;
+const SOFTENERS = /(?<!\p{L})(légèrement|légers?|légères?|slightly|slight|mildly|قليلاً|قليلا)\s+(?!fi[èe]vre|fever)/giu;
 
 const latinDigits = (text: string) => text.replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit))).replace(/٫/g, ".");
 

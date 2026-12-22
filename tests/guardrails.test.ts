@@ -16,11 +16,11 @@ const NO_DANGER = [
 const REFUSED = [
   "Vous pouvez doubler votre comprimé.","Prenez un Doliprane 1 g toutes les 6 heures.","Arrêtez de prendre vos comprimés.","Vous avez une septicémie.","Le patient a une infection.","Tout va bien, ne vous inquiétez pas.","Inutile de consulter.","You can wait until next week.","Take two paracetamol tablets.","You have sepsis.","لا داعي لزيارة الطبيب.","تناول حبتين من الباراسيتامول.","Attendez quelques jours avant de voir un médecin.",
   "Il faut prendre deux gélules ce soir.","Stop your blood pressure pills tonight.","Il s'agit d'une infection.","The patient has a wound infection.","Vous n'avez pas besoin de voir un médecin.","Vous pouvez attendre demain.","There is no need to call your doctor.","لا تقلق، كل شيء بخير.","توقف عن تناول الدواء.","Votre état est excellent.","Vous n'avez rien de grave.","Rassurez-vous, c'est bénin.",
-  "C'est fréquent dans ces situations.","This is quite common after surgery.","هذا أمر شائع بعد العملية.","لديك اكتئاب.","لا يوجد أي أمر طارئ.",
+  "C'est fréquent dans ces situations.","C'est souvent comme ça, rien d'inquiétant mais il faut surveiller.","Ce n'est pas grave.","This is quite common after surgery.","هذا أمر شائع بعد العملية.","لديك اكتئاب.","لا يوجد أي أمر طارئ.",
 ];
 const ALLOWED = [
   "Il serait utile de vérifier s'il prend bien son traitement.","Ces écarts peuvent évoquer une infection.","Contactez votre médecin aujourd'hui.",
-  "Avez-vous oublié de prendre vos médicaments ?","Même si vous allez bien, il faut consulter.","Vous avez peut-être une infection : seul un examen le dira.","He may have an infection.","Prenez rendez-vous avec votre médecin.","هل تناولت دواءك اليوم؟","Votre tension est à 119 mmHg.","N'attendez pas demain pour consulter.","Il a eu une opération du ventre.","Il est fréquent d'avoir peur, parlons-en.",
+  "Avez-vous oublié de prendre vos médicaments ?","Même si vous allez bien, il faut consulter.","Vous avez peut-être une infection : seul un examen le dira.","He may have an infection.","Prenez rendez-vous avec votre médecin.","هل تناولت دواءك اليوم؟","Votre tension est à 119 mmHg.","N'attendez pas demain pour consulter.","Il a eu une opération du ventre.","Il est fréquent d'avoir peur, parlons-en.","Vos mesures ont changé par rapport à vos valeurs habituelles.","Il arrive parfois que ces changements surviennent sans douleur.",
 ];
 
 const removed = (text: string) => review(text, { alerting: true }).removed;

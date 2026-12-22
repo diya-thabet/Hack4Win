@@ -23,6 +23,11 @@ const MOUSE = `
     m.style.cssText = "position:fixed;inset:auto;margin:0;border:0;padding:0;width:30px;height:30px;overflow:visible;background:none;pointer-events:none;transition:left .7s cubic-bezier(.3,.7,.2,1),top .7s cubic-bezier(.3,.7,.2,1);left:" + (sessionStorage.mx || innerWidth * .6) + "px;top:" + (sessionStorage.my || innerHeight * .7) + "px";
     m.innerHTML = PHONE ? '<div style="width:34px;height:34px;margin:-17px;border-radius:50%;background:#8ed6e2aa;border:2px solid #fff;box-shadow:0 2px 8px #0006"></div>' : '<svg width="30" height="30" viewBox="0 0 24 24"><path d="M4 2l15 11-7 1 4 7-3 1.500-4-7-5 5z" fill="#fff" stroke="#06222e" stroke-width="1.600" stroke-linejoin="round"/></svg>';
     document.body.append(m);
+    // On a still page Chrome keeps its last picture for itself: a corner that changes a little makes it come out.
+    const n = document.createElement("div");
+    n.style.cssText = "position:fixed;left:0;bottom:0;width:2px;height:2px;pointer-events:none";
+    document.body.append(n);
+    setInterval(() => { n.style.background = n.style.background ? "" : "#8881"; }, 200);
   });
   window.point = async (e) => {
     const r0 = e.getBoundingClientRect();

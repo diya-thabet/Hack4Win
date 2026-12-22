@@ -77,12 +77,15 @@ test("a message to the patient is used whole, or not at all", async () => {
   const { text, source } = await writeDraft(alerting, "fr");
   assert.equal(source, "live");
   assert.doesNotMatch(text, /[«»]/);
-  for (const bad of ["Bonjour.", `${good} Ne vous inquiétez pas.`, `# Titre\n${good}`, "Je comprends votre peur. ".repeat(30)]) {
+  assert.ok(text.endsWith(getDict("fr").draft.question) && !text.includes("dormez"), "the question is ours");
+  for (const bad of ["Bonjour.", `${good} Ne vous inquiétez pas.`, `# Titre\n${good}`, `${"Je comprends votre peur, ".repeat(30)}et je vous écoute.`]) {
     says(bad);
     assert.equal((await writeDraft(alerting, "fr")).source, "saved", bad.slice(0, 40));
   }
   says(good);
   assert.equal((await writeDraft(quiet, "fr")).source, "live");
+  says((asked) => (asked.includes("REFUSER") ? "REFUSER" : good));
+  assert.equal((await writeDraft(alerting, "fr")).source, "saved", "the second AI refuses it");
 });
 
 test("the patient's words are compared with the body in each case", () => {
