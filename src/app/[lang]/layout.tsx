@@ -3,7 +3,7 @@ import { Commissioner, Readex_Pro } from "next/font/google";
 import { notFound } from "next/navigation";
 import { getDict, isLang, LANGS } from "@/i18n";
 import { WordsProvider } from "@/i18n/client";
-import { dirOf } from "@/i18n/langs";
+import { APP_NAME, dirOf } from "@/i18n/langs";
 import "../globals.css";
 
 const commissioner = Commissioner({ variable: "--font-commissioner", subsets: ["latin", "latin-ext", "greek"], axes: ["FLAR", "VOLM"] });
@@ -12,7 +12,7 @@ const arabic = Readex_Pro({ variable: "--font-arabic", subsets: ["arabic", "lati
 export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
 
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
-  return { title: "Laughing Epicurus", description: getDict((await params).lang).description };
+  return { title: APP_NAME, description: getDict((await params).lang).description };
 }
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {

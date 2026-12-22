@@ -4,7 +4,7 @@ export const en: Dict = {
   description: "A digital twin for health follow-up and prevention",
   nav: {
     sound: "Alert sound", evaluation: "How we know", training: "Training", glossary: "Medical words", login: "Log in", signup: "Create account", logout: "Log out",
-    mySpace: "My space", overview: "Today", patients: "Patients", messages: "Messages", assistant: "AI assistant",
+    mySpace: "My space", overview: "Today", patients: "Patients", messages: "Messages", assistant: "Epicurus (AI)",
     measures: "Measurements", account: "My account", language: "Language", theme: "Switch between light and dark", menu: "Navigation",
   },
   home: {
@@ -56,7 +56,7 @@ export const en: Dict = {
     noMessages: "No messages. Conversations with your patients will appear here.",
   },
   file: {
-    tabs: { summary: "Summary", overview: "Overview", measures: "Measurements", messages: "Messages", assistant: "AI assistant", reports: "Reports", profile: "File" },
+    tabs: { summary: "Summary", overview: "Overview", measures: "Measurements", messages: "Messages", assistant: "Epicurus (AI)", reports: "Reports", profile: "File" },
     back: "All patients", name: "Name", age: "Age", city: "City", context: "Current situation", history: "Past health problems",
     newTitle: "New patient", create: "Create the file",
     sensor: "Simulated sensor", sensorText: "With no real sensor, the app simulates this patient's measurements.",
@@ -125,7 +125,7 @@ export const en: Dict = {
     },
     sources: "Facts quoted: {n} out of {total}", noSource: "This answer quotes no fact from the file: check it.",
     analyse: "Connect the facts with the AI", analysing: "Reading, about 10 seconds",
-    decide: "Record my decision", decideHint: "The decision is kept with the facts known at this hour. The assistant will take it into account.",
+    decide: "Record my decision", decideHint: "The decision is kept with the facts known at this hour. Epicurus will take it into account.",
     ideas: ["Call the patient now", "Measure again in an hour, at rest", "See the patient today"],
     decisions: "Decisions made", noDecision: "No decision recorded.", basedOn: "See the {n} facts known at that moment",
   },
@@ -197,9 +197,9 @@ export const en: Dict = {
   },
   chat: {
     toDoctor: "Send my question to my doctor", toDoctorDone: "Your doctor has received your question.",
-    about: "Talk about", nobody: "No patient in particular", knows: "The assistant reads this patient's measurements, age and situation. The name is never sent.",
+    about: "Talk about", nobody: "No patient in particular", knows: "Epicurus reads this patient's measurements, age and situation. The name is never sent.",
     fileIdeas: ["Summarise this patient's situation", "What should I ask, even if they say they feel well?", "Explain the alert in simple words"],
-    title: "AI assistant", patientText: "It knows your measurements and explains them simply. It does not replace a doctor.",
+    title: "Epicurus, your AI assistant", patientText: "It knows your measurements and explains them simply. It does not replace a doctor.",
     doctorText: "It reads the chosen patient's file, prepares your questions and explains in simple words.",
     privacy: "The conversation is not saved. The Fanar AI receives the measurements, age and situation, never the name.", placeholder: "Ask your question", ask: "Ask", thinking: "Answering",
     patientIdeas: ["How are my measurements?", "I feel well, why see a doctor?", "What does oxygen in the blood mean?"],
@@ -256,7 +256,7 @@ export const en: Dict = {
     discuss: "To discuss in class", questions: ["Why does comparing a patient with themselves change the decision?", "Is a false alert less serious than a missed illness? What about twenty false alerts a day?", "What is lost when we answer the measurements and not the fear?"],
   },
   glossary: {
-    title: "Medical words", intro: "The medical words used in the app, explained simply.", search: "Search a word", none: "This word is not explained yet. Ask the AI assistant.",
+    title: "Medical words", intro: "The medical words used in the app, explained simply.", search: "Search a word", none: "This word is not explained yet. Ask Epicurus, the AI assistant.",
     example: "Example", groups: { measures: "Measurements", tools: "Tools", health: "Health" },
     terms: {
       pulse: { term: "Pulse", text: "The number of heartbeats in one minute.", example: "It rises when you run, are afraid or have a fever." },

@@ -1,7 +1,8 @@
 # Brainstorm
 
-**App name:** Laughing Epicurus (logo: `public/logo.svg`, drawn for this project). For the pitch:
-for Epicurus, a good life meant a body without pain and a calm mind.
+**App name:** MedTwin AI, the title of the subject (changed on 22 December; before: Laughing Epicurus).
+Logo: `public/logo.svg`, drawn for this project. **Chatbot name:** Epicurus, the face of the logo. For the pitch:
+for the philosopher Epicurus, a good life meant a body without pain and a calm mind.
 
 **Decided (Monday 21 December, evening):** concept A + B, "Twin + Classroom". App, slides and
 documentation in French. Present Tuesday evening. No Anthropic key; we may get a Fanar key.

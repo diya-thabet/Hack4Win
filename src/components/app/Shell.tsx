@@ -6,6 +6,7 @@ import { BookOpen, CircleUserRound, House, MessageCircle, Activity, Sparkles, Us
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useWords } from "@/i18n/client";
+import { APP_NAME } from "@/i18n/langs";
 import type { Role } from "@/server/accounts";
 import { Epicure } from "../shared/Epicure";
 import { LanguagePicker } from "../shared/LanguagePicker";
@@ -38,7 +39,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <aside className="film sticky top-0 z-30 flex shrink-0 items-center justify-between px-4 py-2 lg:h-dvh lg:w-64 lg:flex-col lg:items-stretch lg:justify-start lg:px-4 lg:py-6">
         <Link href={to(`/${user.role}`)} className="flex items-center gap-3 lg:px-2">
           <Epicure calm={calm} className="size-10 lg:size-12" />
-          <span className="carved leading-tight font-bold lg:text-lg">Laughing Epicurus</span>
+          <span className="carved leading-tight text-lg font-bold lg:text-xl">{APP_NAME}</span>
         </Link>
         <nav aria-label={t.nav.menu} className="tab-bar">
           {ITEMS[user.role].map(({ path, label, Icon }) => {

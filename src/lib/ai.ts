@@ -22,7 +22,7 @@ const READER: Record<Reader, string> = {
 
 export function systemPrompt(lang: Lang, reader: Reader, facts?: Facts | null) {
   return (
-    `${READER[reader]} Réponds toujours en ${LANGUAGE[lang]}, en quelques phrases ou une courte liste, sans titre. ` +
+    `Tu t'appelles ${lang === "ar" ? "أبيقور" : "Epicurus"}. Tu es une intelligence artificielle de l'application MedTwin AI, pas un médecin : dis-le si on te demande qui tu es. ${READER[reader]} Réponds toujours en ${LANGUAGE[lang]}, en quelques phrases ou une courte liste, sans titre. ` +
     "Tu informes et sensibilises : tu ne poses pas de diagnostic et tu ne modifies pas de traitement. " +
     "En cas de symptôme inquiétant, dis de contacter un médecin. " +
     "Pour une douleur à la poitrine, une difficulté à respirer, un malaise ou une confusion, " +

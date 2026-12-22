@@ -11,7 +11,7 @@ The patient at home, on a phone.
 - As a patient, I can call for help at once.
 
 ## Specification
-- Bottom bar under the thumb: Today, Measurements, Messages, AI assistant, Medical words, My account.
+- Bottom bar under the thumb: Today, Measurements, Messages, Epicurus (AI), Medical words, My account.
 - **Today**: one face, one sentence, the SAMU 190 button, four feelings.
 - A patient without a doctor sees one thing: where to enter the code.
 - Messages reach the doctor on another device within about 2 seconds.

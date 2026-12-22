@@ -3,7 +3,7 @@
 **Status:** Done · **Owner:** Team
 
 ## Context
-Chosen concept: the twin plus a classroom. Name: Laughing Epicurus (a good life: a body without pain, a calm mind).
+Chosen concept: the twin plus a classroom. Name: MedTwin AI. The chatbot and the face of the logo are Epicurus (a good life: a body without pain, a calm mind).
 
 ## User stories
 - As a jury member, I understand the problem through one patient.

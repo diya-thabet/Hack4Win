@@ -3,7 +3,7 @@ export const fr = {
   description: "Jumeau numérique de suivi et de prévention en santé",
   nav: {
     sound: "Son des alertes", evaluation: "Comment on le sait", training: "Formation", glossary: "Comprendre les mots", login: "Se connecter", signup: "Créer un compte", logout: "Se déconnecter",
-    mySpace: "Mon espace", overview: "Aujourd'hui", patients: "Patients", messages: "Messages", assistant: "Assistant IA",
+    mySpace: "Mon espace", overview: "Aujourd'hui", patients: "Patients", messages: "Messages", assistant: "Epicurus (IA)",
     measures: "Mesures", account: "Mon compte", language: "Langue", theme: "Changer entre clair et sombre", menu: "Navigation",
   },
   home: {
@@ -14,7 +14,7 @@ export const fr = {
     intro: "Chaque corps a ses habitudes. Notre jumeau numérique apprend celles d'un patient, puis prévient le médecin quand elles changent.",
     slider: "Faites varier le pouls",
     hedi: "Hédi", hediAbout: "67 ans, ancien fumeur", youssef: "Youssef", youssefAbout: "29 ans, sportif", habit: "Son habitude : {n}",
-    laughs: "Épicure rit", worried: "Épicure ne rit plus",
+    laughs: "Epicurus rit", worried: "Epicurus ne rit plus",
     demo: "Essayer comme médecin", demoText: "Neuf patients fictifs avec leur histoire, sans créer de compte.",
     create: "Créer un compte", createText: "Médecin ou patient, avec votre propre espace.",
     train: "S'entraîner", trainText: "Étudiants : repérez le problème avant le jumeau.",
@@ -55,7 +55,7 @@ export const fr = {
     noMessages: "Aucun message. Les conversations avec vos patients apparaîtront ici.",
   },
   file: {
-    tabs: { summary: "Résumé", overview: "Vue d'ensemble", measures: "Mesures", messages: "Messages", assistant: "Assistant IA", reports: "Comptes rendus", profile: "Dossier" },
+    tabs: { summary: "Résumé", overview: "Vue d'ensemble", measures: "Mesures", messages: "Messages", assistant: "Epicurus (IA)", reports: "Comptes rendus", profile: "Dossier" },
     back: "Tous les patients", name: "Nom", age: "Âge", city: "Ville", context: "Situation actuelle", history: "Problèmes de santé passés",
     newTitle: "Nouveau patient", create: "Créer le dossier",
     sensor: "Capteur simulé", sensorText: "Sans vrai capteur, l'application simule les mesures de ce patient.",
@@ -124,7 +124,7 @@ export const fr = {
     },
     sources: "Faits cités : {n} sur {total}", noSource: "Aucun fait du dossier n'est cité dans cette réponse : à vérifier.",
     analyse: "Relier les faits avec l'IA", analysing: "Lecture en cours, environ 10 secondes",
-    decide: "Noter ma décision", decideHint: "La décision est gardée avec les faits connus à cette heure. L'assistant en tiendra compte.",
+    decide: "Noter ma décision", decideHint: "La décision est gardée avec les faits connus à cette heure. Epicurus en tiendra compte.",
     ideas: ["Appeler le patient maintenant", "Refaire les mesures dans une heure, au repos", "Voir le patient aujourd'hui"],
     decisions: "Décisions prises", noDecision: "Aucune décision notée.", basedOn: "Voir les {n} faits connus à ce moment",
   },
@@ -196,9 +196,9 @@ export const fr = {
   },
   chat: {
     toDoctor: "Envoyer ma question à mon médecin", toDoctorDone: "Votre médecin a reçu votre question.",
-    about: "Parler de", nobody: "Aucun patient en particulier", knows: "L'assistant lit les mesures de ce patient, son âge et sa situation. Le nom n'est jamais envoyé.",
+    about: "Parler de", nobody: "Aucun patient en particulier", knows: "Epicurus lit les mesures de ce patient, son âge et sa situation. Le nom n'est jamais envoyé.",
     fileIdeas: ["Résume la situation de ce patient", "Que lui demander, même s'il dit aller bien ?", "Explique l'alerte avec des mots simples"],
-    title: "Assistant IA", patientText: "Il connaît vos mesures et les explique simplement. Il ne remplace pas un médecin.",
+    title: "Epicurus, votre assistant IA", patientText: "Il connaît vos mesures et les explique simplement. Il ne remplace pas un médecin.",
     doctorText: "Il lit le dossier du patient choisi, prépare vos questions et explique avec des mots simples.",
     privacy: "La conversation n'est pas enregistrée. L'IA Fanar reçoit les mesures, l'âge et la situation, jamais le nom.", placeholder: "Posez votre question", ask: "Demander", thinking: "Réponse en cours",
     patientIdeas: ["Comment vont mes mesures ?", "Je me sens bien, pourquoi consulter ?", "Que veut dire l'oxygène dans le sang ?"],
@@ -255,7 +255,7 @@ export const fr = {
     discuss: "À discuter en classe", questions: ["Pourquoi comparer un patient à lui-même change-t-il la décision ?", "Une fausse alerte est-elle moins grave qu'une maladie manquée ? Et vingt fausses alertes par jour ?", "Que perd-on si l'on répond aux mesures et pas à la peur ?"],
   },
   glossary: {
-    title: "Comprendre les mots", intro: "Les mots médicaux de l'application, expliqués simplement.", search: "Chercher un mot", none: "Ce mot n'est pas encore expliqué. Demandez-le à l'assistant IA.",
+    title: "Comprendre les mots", intro: "Les mots médicaux de l'application, expliqués simplement.", search: "Chercher un mot", none: "Ce mot n'est pas encore expliqué. Demandez-le à Epicurus, l'assistant IA.",
     example: "Exemple", groups: { measures: "Les mesures", tools: "Les outils", health: "La santé" },
     terms: {
       pulse: { term: "Pouls", text: "Le nombre de battements du cœur en une minute.", example: "Il monte quand vous courez, avez peur ou avez de la fièvre." },

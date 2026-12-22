@@ -1,4 +1,6 @@
-# Laughing Epicurus
+# MedTwin AI
+
+The chatbot, and the laughing face of the logo, is called Epicurus.
 
 [![CI](https://github.com/diya-thabet/Hack4Win/actions/workflows/ci.yml/badge.svg)](https://github.com/diya-thabet/Hack4Win/actions/workflows/ci.yml)
 

@@ -10,7 +10,7 @@ One subject per page, instead of everything on one dashboard.
 - As a doctor, I find a patient, open the file and write to them.
 
 ## Specification
-- Side menu: Today, Patients, Messages, AI assistant, Medical words, My account. The menu face laughs only if every patient is as usual.
+- Side menu: Today, Patients, Messages, Epicurus (AI), Medical words, My account. The menu face laughs only if every patient is as usual.
 - **Today** shows only alerts and unread messages.
 - **Patients**: search, alerts first, add a patient.
 - **File**, four sections: summary (3D twin, race against the hospital score, reasons, advice), measurements, messages, file (details, invitation, deletion).
