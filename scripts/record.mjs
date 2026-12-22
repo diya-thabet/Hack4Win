@@ -3,7 +3,7 @@
 // Chrome films the pages and Chrome makes the videos: nothing to install.
 // With `live`, Fanar really answers (needs the key of .env.local). Result: videos/.
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -171,7 +171,7 @@ const SCENES = {
     say("L'IA propose un message. Le médecin le relit, et lui seul l'envoie");
     await doctor.press(button("t.silent.prepare"), 0);
     await say.waiting(doctor.until('V("main textarea").length'));
-    await pause(4500);
+    await pause(6500);
     await doctor.press('V("main textarea")[0].parentElement.querySelector("button")', 0);
     await pause(5000);
   }],
@@ -318,16 +318,18 @@ const SCENES = {
     say("Tout existe en arabe, de droite à gauche");
     await pause(5000);
     doctor.lang = "fr";
-    await doctor.go("/guide/file", 'V("h1").length');
     say("Un mode d'emploi illustré, dans les trois langues");
+    await doctor.go("/guide/file", 'V("h1").length');
     await pause(2500);
     await doctor.run('scrollBy({ top: 700, behavior: "smooth" })');
     await pause(3000);
-    await doctor.go("/glossary", 'V("h1").length');
     say("Chaque mot médical est expliqué simplement");
+    await doctor.go("/glossary", 'V("h1").length');
     await pause(3500);
+    say("« Comment on le sait ? » : nos résultats, les bons et les mauvais");
     await doctor.go("/evaluation", 'V("table").length');
-    say("« Comment on le sait ? » : 200 patients virtuels, calculés devant vous");
+    await pause(3500);
+    say("De nouveaux patients virtuels, calculés devant vous");
     await doctor.press('V("main button.btn-main")[0]', 0);
     await pause(7000);
   }],
@@ -341,6 +343,8 @@ function box(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
 class Reel {
   constructor(frames) { this.frames = frames; this.at = -1; this.ready = new Map(); }
   prepare(i) { return Promise.all(this.frames.slice(i, i + 30).map((frame, n) => { const k = i + n; if (!this.ready.has(k)) this.ready.set(k, load(frame[1]).then((b) => { this.ready.set(k, b); })); return this.ready.get(k); })); }
+  /** Are the pictures of this moment, and of the next half second, loaded? */
+  full(t, ahead) { let due = Math.max(0, this.at); while (due + 1 < this.frames.length && this.frames[due + 1][0] <= t) due++; this.prepare(due); for (let k = due; k <= Math.min(due + ahead, this.frames.length - 1); k++) if (!(this.ready.get(k) instanceof ImageBitmap)) return false; return true; }
   image(t) {
     let due = Math.max(0, this.at);
     while (due + 1 < this.frames.length && this.frames[due + 1][0] <= t) due++;
@@ -362,9 +366,15 @@ async function make({ name, scenes }) {
     const films = reels.map((frames) => new Reel(frames));
     await Promise.all(films.map((film) => film.prepare(0)));
     await new Promise((done) => {
-      const zero = performance.now(), CARD = 1900;
+      const CARD = 1900;
+      let t = 0, last = performance.now(), held = false;
       const timer = setInterval(() => {
-        const t = performance.now() - zero; back();
+        const step = performance.now() - last; last += step;
+        // Late pictures stop the clock and the recording, never the synchronisation.
+        const full = films.every((film) => film.full(t + step - CARD, held ? 15 : 0));
+        if (!full) { if (!held) rec.pause(); held = true; return; }
+        if (held) { rec.resume(); held = false; } else t += step;
+        back();
         if (t < CARD) {
           g.globalAlpha = Math.min(1, t / 350, (CARD - t) / 250);
           g.textAlign = "left"; g.fillStyle = "#8ed6e2"; g.font = "600 38px Segoe UI"; g.fillText("MedTwin AI", 160, 470);
@@ -460,15 +470,15 @@ try {
   };
   const queue = Object.entries(cuts).map(([name, cut]) => [name, [cut]]);
   if (only.length === 0) queue.unshift(["00-tout", Object.values(cuts)]);
-  await Promise.all(Array.from({ length: 3 }, async () => { for (let job = queue.shift(); job; job = queue.shift()) await film(...job); }));
+  await Promise.all(Array.from({ length: 2 }, async () => { for (let job = queue.shift(); job; job = queue.shift()) await film(...job); }));
   writeFileSync(LIST, JSON.stringify(Object.fromEntries(Object.entries(cuts).map(([name, { title, says, length }]) => [name, { title, seconds: Math.round(length / 1000), says }])), null, 1));
 } finally {
   browser.close();
   server.kill();
   table.close();
+  rmSync(FRAMES, { recursive: true, force: true });
 }
 if (problems.length > 0) {
   console.error(problems.join("\n"));
   process.exitCode = 1;
 }
-assert.ok(existsSync("videos"));

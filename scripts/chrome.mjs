@@ -25,7 +25,7 @@ const HELPERS = (t) => `
 
 export async function openChrome() {
   const profile = mkdtempSync(join(tmpdir(), "shots-"));
-  const chrome = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--hide-scrollbars", "--mute-audio", "--enable-unsafe-swiftshader", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", "--disable-background-timer-throttling", "about:blank"], { stdio: "ignore" });
+  const chrome = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--hide-scrollbars", "--mute-audio", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", "--disable-background-timer-throttling", "about:blank"], { stdio: "ignore" });
   const file = join(profile, "DevToolsActivePort");
   for (let i = 0; i < 100 && !existsSync(file); i++) await pause(100);
   await pause(200);

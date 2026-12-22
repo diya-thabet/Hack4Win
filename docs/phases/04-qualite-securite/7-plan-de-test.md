@@ -104,6 +104,8 @@ exercised by the browser journeys, without a percentage.
 
 Each one runs in French, English and Arabic.
 
+GitHub's machine has no graphics card: there, the journeys run without the 3D body, which proves that the rest works without it. The 3D body itself is checked on the laptop.
+
 | Case | Before | Steps | Expected |
 |---|---|---|---|
 | E2E-01 | Nobody logged in | Open six public pages, on a computer and on a phone | No error, right direction, nothing too wide |
@@ -141,6 +143,9 @@ A test plan is worth the defects it finds. On 22/12/2026:
 | Defect | Found by | State |
 |---|---|---|
 | The time slider jumped back when moved again too quickly: the second move was lost | E2E-03 | Corrected |
+| The assistant spoke to the doctor as if to the family ("your father"), and the listening advice spoke to the patient | Watching the filmed app with the real AI | Corrected: clearer orders to the AI, and the advice is now our own sentence |
+| The AI wrote "it is common in these situations" while the alert was on: false comfort | Watching the filmed app with the real AI | Corrected: the guardrail removes it, tested in three languages |
+| Three Arabic words (depression, depressed, urgent) were never recognised, because of one letter | The new guardrail test | Corrected, each word has a test |
 | The inner numbers of the twin were not checked: 97 % of its branches were covered, but the tests saw only 38 % of the bugs planted there | Mutation testing | Tests added |
 | The failure probe gave up after 0.5 second, too early for a copy that starts | Crash test | Corrected |
 | The recipe of the Docker image ran with an unclear user | Pipeline | Corrected |

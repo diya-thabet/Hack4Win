@@ -1,7 +1,7 @@
 // Reads what the AI wrote before anyone else does. A sentence is removed when
 // it uses a number that is not in the file, changes a treatment, or reassures
 // while the twin is alerting. A word list cannot catch everything: the doctor
-// still reviews.
+// still reviews. The rules read simplified text: "ئ" has become "ي".
 import { plain } from "./emergency";
 
 const TREATMENT = [
@@ -18,16 +18,16 @@ const NOT_FOR_AN_AI = [
   /\d ?(mg|g|ml|cp|مغ|ملغ)(?![a-z])/,
   /(vous avez|tu as|\bil a|elle a|patient a|souffre[sz]? d\S*|il s agit d\S*|diagnostic est) (bien |clairement )?(une? |de la |du |l |la )?(\w+ )?(septicemie|sepsis|infection|pneumonie|embolie|infarctus|hemorragie|peritonite|cancer|phlebite)/,
   /\b(you|he|she|patient) (have|has|suffers? from) (an? |the )?(\w+ )?(sepsis|infection|pneumonia|embolism|heart attack|bleeding|peritonitis|cancer)/,
-  /\bdepressions?\b|depressi(f|ve)\b|اكتئاب/, // two questions about mood are not a diagnosis
+  /\bdepressions?\b|depressi(f|ve)\b|اكتياب/, // two questions about mood are not a diagnosis
   /(لديك|عندك|لديه|تعاني من|يعاني من|مصاب ب) ?.{0,10}(تسمم|انتان|عدوى|التهاب|جلطه|سرطان)/,
 ];
 const REASSURING = [
   /(inutile|pas (besoin|necessaire|utile|la peine|oblige)) .{0,20}(consult|medecin|docteur|voir|urgence|appeler)|\battend(ez|s|re)\b(?! pas) .{0,20}(jours?|semaine|demain)|peu(t|vez|x) attendre|^\W*(non |oui )?,? ?tout va bien|ne (vous |t |te )?inquiet|rassure[sz]?[- ](vous|toi)|\bbenin|rien de (grave|serieux|inquietant)|(etat|sante) (est|semble|reste) (tres )?(bon|bonne|excellent|parfait|satisfaisant)|(est|es|etes) (gueri|en (bonne|parfaite) (sante|forme))/,
   /(no need|need not|needn t|don t need|not necessary) .{0,20}(doctor|consult|see|visit|worry|call)|(can|could|should|may) (safely )?wait|(don t|do not) worry|everything is (fine|ok|well|normal)|(you|he|she|patient) (are|is) (fine|healthy|cured|perfectly well)/,
   /لا داعي|لا حاجه|لا تقلق|انتظر .{0,15}(ايام|يوم|اسبوع|غد)|كل شيء (بخير|على ما يرام|طبيعي)|(انت|المريض) (بخير|سليم|معافي)/,
-  /(pas|aucune?|sans) .{0,20}(urgence|danger|gravite|inquietude|probleme)|(limites|valeurs|fourchette|plages?) (normales?|habituelles)|(?<!peur )(est|sont|reste\w*|semble\w*) (globalement |relativement |tout a fait )?(normal\w*(?! (d |de |que ))|stables?|rassurant\w*)|variations? mineures?|minimes?\b/,
-  /\b(no|not|without|nothing) .{0,20}(emergency|urgent|danger|concern|problem|serious|wrong)|normal (range|limits)|(?<!afraid )(is|are|remains?|seems?|appears?) (generally |relatively )?(normal(?! to )|stable|reassuring)|minor .{0,12}(change|vari|devi)/,
-  /(لا|ليس\S*|دون|بدون) .{0,20}(طارئ|خطر|قلق|مشكله)|(الحدود|المعدلات?|النطاق) الطبيعي/,
+  /(pas|aucune?|sans) .{0,20}(urgence|danger|gravite|inquietude|probleme)|(limites|valeurs|fourchette|plages?) (normales?|habituelles)|(?<!peur )(est|sont|reste\w*|semble\w*) (globalement |relativement |tout a fait )?(normal\w*(?! (d |de |que ))|stables?|rassurant\w*)|variations? mineures?|minimes?\b|\bc est (tres |assez |plutot )?(frequent|courant|banal|habituel)/,
+  /\b(no|not|without|nothing) .{0,20}(emergency|urgent|danger|concern|problem|serious|wrong)|normal (range|limits)|(?<!afraid )(is|are|remains?|seems?|appears?) (generally |relatively )?(normal(?! to )|stable|reassuring)|minor .{0,12}(change|vari|devi)|\b(it|this|that) (is|s) (very |quite |fairly )?(common|usual)\b/,
+  /(لا|ليس\S*|دون|بدون) .{0,20}(طاري|خطر|قلق|مشكله)|(الحدود|المعدلات?|النطاق) الطبيعي|(هذا|انه|وهو|امر) (امر )?(شايع|معتاد)/,
 ];
 const SMALL_FEVER = /(legere|petite|faible) fievre|febricule|(slight|mild|low.grade) fever|حمي خفيفه|حمى خفيفه/;
 

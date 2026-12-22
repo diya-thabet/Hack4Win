@@ -27,6 +27,7 @@ test("emotions are found in each language, and each button is understood", () =>
   }
   assert.equal(emotionIn("Je vais bien"), null);
   assert.equal(emotionIn("nkhaf barcha"), "fear");
+  assert.equal(emotionIn("أنا مكتئب"), "sadness");
 });
 
 test("the score counts answered emotions only", () => {

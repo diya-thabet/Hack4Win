@@ -10,8 +10,8 @@ export const EMOTIONS = ["fear", "sadness", "anger", "burden", "cost", "progress
 export type Emotion = (typeof EMOTIONS)[number];
 
 const FELT: Record<Emotion, RegExp> = {
-  fear: /\b(peur|angoiss\w*|inquiet\w*|stresse\w*|anxieu\w*|crains|panique\w*|afraid|scared|worr(y|ied)|anxious|frightened|khayef|khayfa|5ayef|5ayfa|nkhaf|n5af)\b|اخاف|خايف|خائف|خوف|قلق/,
-  sadness: /\b(triste|deprim\w*|pleure\w*|decourag\w*|desesper\w*|seul|seule|sad|lonely|alone|hopeless|crying)\b|حزين|وحيد|وحدي|مكتئب|ابكي/,
+  fear: /\b(peur|angoiss\w*|inquiet\w*|stresse\w*|anxieu\w*|crains|panique\w*|afraid|scared|worr(y|ied)|anxious|frightened|khayef|khayfa|5ayef|5ayfa|nkhaf|n5af)\b|اخاف|خايف|خوف|قلق/,
+  sadness: /\b(triste|deprim\w*|pleure\w*|decourag\w*|desesper\w*|seul|seule|sad|lonely|alone|hopeless|crying)\b|حزين|وحيد|وحدي|مكتيب|ابكي/,
   anger: /en colere|\bmarre\b|\benerv\w*|injuste|\b(angry|fed up|unfair)\b|غاضب|زهقت|فديت/,
   burden: /derang|embeter|fardeau|\b(bother|burden)|ازعاج|ازعجك|عبء/,
   cost: /\b(cher|chere|coute\w*|argent|payer|costs?|expensive|afford|money|flous)\b|تكلف|غالي|فلوس/,
