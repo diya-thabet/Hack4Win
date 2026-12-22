@@ -1,7 +1,8 @@
 // Patient files. Every function takes the user and only touches files that
 // belong to them: the check is in the query itself.
 import { changeClock, readClock, type Clock, type ClockAction } from "../lib/clock";
-import { factsOf, type Facts } from "../lib/facts";
+import { contextOf, factsOf, type Factor, type Facts } from "../lib/facts";
+import type { Lang } from "../i18n";
 import type { Scenario } from "../lib/patient";
 import type { ProfileInput } from "../lib/profile";
 import type { Signal } from "../lib/signals";
@@ -129,7 +130,10 @@ export async function moveClock(db: Db, doctor: User, id: string, action: ClockA
   const clock = changeClock(file.clock, action, now, twinOf(file.scenario).firstAlert);
   await db.query("update patients set clock_base = $2, clock_started = $3 where id = $1", [id, clock.base, clock.startedAt]);
   // What was said about the previous run no longer describes the patient.
-  if (action.type === "restart") await db.query("update messages set signal = null where patient_id = $1", [id]);
+  if (action.type === "restart") {
+    await db.query("update messages set signal = null where patient_id = $1", [id]);
+    await db.query("update decisions set past = true where patient_id = $1", [id]); // kept, but no longer current
+  }
   return clock;
 }
 
@@ -169,8 +173,29 @@ export async function readFacts(db: Db, user: User, id: string): Promise<Facts |
   const file = await findFile(db, user, id);
   if (!file) return null;
   const messages = (await listMessages(db, user, id)) ?? [];
-  const words = messages.filter(({ from }) => from === "patient").map(({ text }) => text);
-  return factsOf(file, twinOf(file.scenario), hourOf(file), words);
+  // Decisions are the doctor's notes: never given to a patient's assistant.
+  const decisions = (await listDecisions(db, user, id)) ?? [];
+  return factsOf(file, twinOf(file.scenario), hourOf(file), { messages, decisions });
+}
+
+/** What the doctor decided, with the facts known at that moment. */
+export type Decision = { id: string; hour: number; text: string; facts: Factor[]; at: string };
+
+export async function listDecisions(db: Db, doctor: User, id: string): Promise<Decision[] | null> {
+  if (!(await ownedByDoctor(db, doctor, id))) return null;
+  const rows = await db.query<Omit<Decision, "at"> & { created_at: Date }>(
+    "select id, hour, text, facts, created_at from decisions where patient_id = $1 and not past order by created_at",
+    [id],
+  );
+  return rows.map(({ created_at, ...row }) => ({ ...row, at: new Date(created_at).toISOString() }));
+}
+
+export async function saveDecision(db: Db, doctor: User, id: string, text: string, lang: Lang) {
+  const clean = text.trim().slice(0, 300);
+  const facts = clean && (await ownedByDoctor(db, doctor, id)) ? await readFacts(db, doctor, id) : null;
+  if (!facts) return false;
+  await db.query("insert into decisions (patient_id, hour, text, facts) values ($1, $2, $3, $4)", [id, facts.hour, clean, JSON.stringify(contextOf(facts, lang).factors)]);
+  return true;
 }
 
 /** Written with the AI, but only a doctor can make it final: `validated`. */

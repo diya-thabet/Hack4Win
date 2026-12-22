@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useWords } from "@/i18n/client";
 import { formatTime } from "@/i18n/format";
 import { isEmergency } from "@/lib/emergency";
+import { SKILLS, skillsIn, waitingEmotion } from "@/lib/empathy";
 import { send } from "@/server/file-actions";
 import type { Message } from "@/server/patients";
 import { useLive, type FileNow } from "../app/Live";
@@ -35,6 +36,26 @@ function Conversation({ messages }: { messages: Message[] }) {
   );
 }
 
+/** NURSE: five ways to answer an emotion. They light up as the doctor writes. */
+function EmpathyHelp({ messages, text, onAdd }: { messages: Message[]; text: string; onAdd: (phrase: string) => void }) {
+  const { t, fill } = useWords();
+  const waiting = waitingEmotion(messages);
+  if (!waiting) return null;
+  const used = skillsIn(text);
+  return (
+    <div className="mb-3 rounded-[14px] bg-calm-soft p-4">
+      <p className="font-medium">{fill(t.listen.felt, { emotion: t.listen.emotions[waiting.emotion] })}</p>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {SKILLS.map((skill) => (
+          <button key={skill} type="button" onClick={() => onAdd(t.listen.phrases[skill])} title={t.listen.phrases[skill]} aria-pressed={used.includes(skill)} className="btn bg-sheet aria-pressed:bg-calm aria-pressed:text-paper">
+            {t.listen.skills[skill]}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function Messages({ file, suggestion = "" }: { file: FileNow; suggestion?: string }) {
   const { t } = useWords();
   const { user, messages, watch, refresh } = useLive();
@@ -62,6 +83,7 @@ export function Messages({ file, suggestion = "" }: { file: FileNow; suggestion?
   return (
     <section className="max-w-3xl">
       {messages ? <Conversation messages={messages} /> : <p className="py-6 text-ink-soft">{t.common.loading}…</p>}
+      {user.role === "doctor" && messages && <EmpathyHelp messages={messages} text={text} onAdd={(phrase) => setText((now) => (now.includes(phrase) ? now : `${now} ${phrase}`.trim()).slice(0, 500))} />}
       <form onSubmit={submit} className="flex gap-2">
         <input
           value={text}

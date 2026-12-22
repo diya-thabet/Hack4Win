@@ -7,7 +7,7 @@ import type { TermId } from "./Term";
 
 const GROUPS: Record<"measures" | "tools" | "health", TermId[]> = {
   measures: ["pulse", "breathing", "temperature", "oxygen", "pressure", "vitals"],
-  tools: ["habit", "twin", "news2", "anomaly"],
+  tools: ["habit", "twin", "news2", "anomaly", "saed", "empathy", "nurse", "eccs", "phq2"],
   health: ["samu", "complication", "infection", "hypertension", "diabetes", "pneumonia"],
 };
 

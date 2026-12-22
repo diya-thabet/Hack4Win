@@ -3,9 +3,10 @@
 // Doctor and patient actions. Arguments come from the browser, so each one is
 // cleaned here; the right to touch a file is checked in patients.ts.
 import type { ClockAction } from "@/lib/clock";
-import { getDict } from "@/i18n";
+import { getDict, isLang } from "@/i18n";
 import { validateProfile, type ProfileInput } from "@/lib/profile";
-import { BARRIERS, isSignal, type Barrier, type Feeling } from "@/lib/signals";
+import { fill } from "@/i18n/format";
+import { isSignal, MOODS, type Mood, type SignalKey } from "@/lib/signals";
 import type { User } from "./accounts";
 import { getDb } from "./db";
 import * as patients from "./patients";
@@ -63,12 +64,18 @@ export async function send(id: string, message: string) {
   return patients.sendMessage(await getDb(), user, text(id), text(message));
 }
 
-export async function tellFeeling(id: string, key: Feeling | Barrier, lang: string) {
+export async function tellFeeling(id: string, key: SignalKey, lang: string) {
   const user = await me();
   if (!isSignal(key)) return false;
-  const { barriers, feelings } = getDict(lang).patient;
-  const words = BARRIERS.includes(key as Barrier) ? barriers[key as Barrier] : feelings[key as Feeling];
+  const { patient, context } = getDict(lang);
+  const choices: Record<string, string> = { ...patient.feelings, ...patient.barriers, ...patient.activities };
+  const words = MOODS.includes(key as Mood) ? fill(context.mood, { n: Number(key.slice(4)) }) : choices[key];
   return patients.sendSignal(await getDb(), user, text(id), key, words);
+}
+
+export async function decide(id: string, decision: string, lang: string) {
+  const user = await me();
+  return patients.saveDecision(await getDb(), user, text(id), text(decision), isLang(lang) ? lang : "fr");
 }
 
 export async function removeReport(id: string) {

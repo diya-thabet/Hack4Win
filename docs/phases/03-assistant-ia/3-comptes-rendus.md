@@ -11,6 +11,8 @@ The AI saves writing time. It never decides: this is AI-assisted medicine ("huma
 - As a patient, I can pass my question from the AI to my doctor in one tap.
 
 ## Specification
+- The plan is **SAED** (Situation, Antécédents, Évaluation, Demande), the French version of SBAR: a fixed order for passing on information between carers ([HAS](https://www.has-sante.fr/jcms/c_1776178)).
+- The AI part quotes numbered facts, listed below it (see [sources](4-contexte-et-sources.md)).
 - A report is Markdown (simple text with marks for titles and tables), saved in the `reports` table and shown as a page.
 - Code writes the measurements, the alert, the patient's words and the next steps. Fanar writes "Lecture du dossier" and "Questions à poser".
 - A report starts as **"Brouillon de l'IA, à relire"**. The doctor can edit or delete it. After "J'ai relu, je valide" it shows the name and time, and nobody can change it.

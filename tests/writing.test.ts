@@ -10,7 +10,7 @@ import { BARRIERS } from "../src/lib/signals";
 
 const twin = buildTwin();
 const person = { name: "Hédi B.", age: 67, context: "Hédi rentre d'une opération", history: "", signals: [{ key: "fear", hour: 12 }, { key: "well", hour: 12 }, { key: "pain", hour: 30 }] };
-const at = (hour: number) => factsOf(person, twin, hour, ["C'est hédi, je suis fatigué"]);
+const at = (hour: number) => factsOf(person, twin, hour, { messages: [{ id: "1", from: "patient", text: "C'est hédi, je suis fatigué" }], decisions: [{ hour: 20, text: "Voir Hédi" }] });
 
 test("the AI receives no name and nothing from the future", () => {
   for (const lang of LANGS) assert.doesNotMatch(factsText(at(12), lang), /hédi/i);

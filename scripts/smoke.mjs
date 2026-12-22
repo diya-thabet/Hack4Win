@@ -53,7 +53,7 @@ async function publicPages() {
   assert.equal(home.headers.get("x-frame-options"), "DENY");
   assert.match(home.headers.get("content-security-policy"), /frame-ancestors 'none'/);
   for (const [lang, dir] of [["fr", "ltr"], ["en", "ltr"], ["ar", "rtl"]])
-    for (const page of ["", "/login", "/signup", "/training", "/glossary"]) {
+    for (const page of ["", "/login", "/signup", "/training", "/glossary", "/evaluation"]) {
       const response = await visitor.open(`/${lang}${page}`);
       assert.equal(response.status, 200, `/${lang}${page}`);
       assert.match(await response.text(), new RegExp(`<html lang="${lang}" dir="${dir}"`));
@@ -111,6 +111,11 @@ async function reports(demo, stranger) {
   assert.equal((await stranger.post("/api/reports", { patient })).status, 404);
   assert.equal((await stranger.post("/api/draft", { patient })).status, 404);
   assert.equal((await stranger.ask({ patient, messages: [{ role: "user", content: "x" }] })).status, 404);
+  for (const path of ["/api/context", "/api/empathy"]) assert.equal((await stranger.post(path, { patient })).status, 404, path);
+  assert.equal(await status(stranger, `/api/context?patient=${patient}`), 404);
+  const known = await (await demo.open(`/api/context?patient=${patient}&lang=en`)).json();
+  assert.ok(known.factors.length >= 10);
+  assert.equal((await (await demo.post("/api/empathy", { patient, lang: "en" })).json()).score.mean, null);
   const report = await (await demo.post("/api/reports", { patient, lang: "fr" })).json();
   assert.match(report.body, /\| Pouls \|/);
   assert.equal(report.validated, null, "a new report is a draft");

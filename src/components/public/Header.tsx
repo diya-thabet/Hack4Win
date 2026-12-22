@@ -7,7 +7,7 @@ import { Epicure } from "../shared/Epicure";
 import { LanguagePicker } from "../shared/LanguagePicker";
 import { ThemeToggle } from "../shared/ThemeToggle";
 
-const LINKS = ["training", "glossary", "login"] as const;
+const LINKS = ["training", "evaluation", "glossary", "login"] as const;
 
 export function Header() {
   const { t, to } = useWords();

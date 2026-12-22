@@ -59,5 +59,15 @@ create table if not exists reports (
   validated_at timestamptz
 );
 alter table reports add column if not exists validated_at timestamptz;
+create table if not exists decisions (
+  id uuid primary key default gen_random_uuid(),
+  patient_id uuid not null references patients(id) on delete cascade,
+  hour int not null,
+  text text not null,
+  facts jsonb not null,
+  past boolean not null default false,
+  created_at timestamptz not null default now()
+);
+create index if not exists decisions_patient on decisions(patient_id, created_at);
 create index if not exists reports_patient on reports(patient_id, created_at);
 `;

@@ -7,7 +7,7 @@ import { useWords } from "@/i18n/client";
 import { isEmergency } from "@/lib/emergency";
 import { KEYS } from "@/lib/patient";
 import { level } from "@/lib/reading";
-import { BARRIERS, FEELINGS, latest, type Barrier, type Feeling } from "@/lib/signals";
+import { ACTIVITIES, BARRIERS, FEELINGS, latest, MOODS, type Barrier, type SignalKey } from "@/lib/signals";
 import { join, type FormProblem } from "@/server/auth-actions";
 import { tellFeeling } from "@/server/file-actions";
 import { EmergencyCall, EmergencyNotice } from "../shared/Emergency";
@@ -75,6 +75,69 @@ function Hesitation({ onAnswer }: { onAnswer: (key: Barrier) => void }) {
   );
 }
 
+/** Effort or stress can explain an alert, so the app asks before anyone worries. */
+function BeforeAlert({ onAnswer }: { onAnswer: (key: SignalKey, text: string) => void }) {
+  const { t } = useWords();
+  const { file } = useFile();
+  if (!file.alerting) return null;
+  const answered = latest(file.signals, ACTIVITIES, file.hour);
+  return (
+    <div className="mt-6">
+      <h2 className="text-2xl font-bold">{t.patient.activityAsk}</h2>
+      <p className="mt-1 text-ink-soft">{t.patient.activityWhy}</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {ACTIVITIES.map((key) => (
+          <button key={key} onClick={() => onAnswer(key, t.patient.activities[key])} aria-pressed={answered?.key === key} className="btn btn-quiet text-start aria-pressed:bg-calm aria-pressed:text-paper">
+            {t.patient.activities[key]}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** The two PHQ-2 questions. Optional, and never a diagnosis. */
+function MoodCheck({ onAnswer }: { onAnswer: (key: SignalKey, text: string) => void }) {
+  const { t, fill } = useWords();
+  const [answers, setAnswers] = useState<(number | null)[]>([null, null]);
+  const [sent, setSent] = useState(false);
+  const [first, second] = answers;
+
+  function submit(event: React.FormEvent) {
+    event.preventDefault();
+    if (first === null || second === null) return;
+    onAnswer(MOODS[first + second], fill(t.context.mood, { n: first + second }));
+    setSent(true);
+  }
+
+  return (
+    <details className="mt-8 border-t border-line pt-5">
+      <summary className="cursor-pointer text-xl font-bold">{t.patient.moodTitle}</summary>
+      {sent ? (
+        <p role="status" className="mt-3 text-lg">{t.patient.moodThanks}</p>
+      ) : (
+        <form onSubmit={submit} className="mt-3 space-y-5">
+          <p className="text-ink-soft">{t.patient.moodText}</p>
+          {t.patient.moodQuestions.map((question, i) => (
+            <fieldset key={question}>
+              <legend className="font-semibold">{question}</legend>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                {t.patient.moodChoices.map((choice, value) => (
+                  <label key={choice} className="btn btn-quiet flex items-center gap-2 text-start">
+                    <input type="radio" name={`mood${i}`} checked={answers[i] === value} onChange={() => setAnswers((now) => now.map((old, at) => (at === i ? value : old)))} />
+                    {choice}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+          <button disabled={first === null || second === null} className="btn btn-main">{t.patient.moodSend}</button>
+        </form>
+      )}
+    </details>
+  );
+}
+
 function Feelings() {
   const { t, fill, lang } = useWords();
   const { file } = useFile();
@@ -82,7 +145,7 @@ function Feelings() {
   const [note, setNote] = useState("");
   const [danger, setDanger] = useState(false);
 
-  async function tell(key: Feeling | Barrier, text: string) {
+  async function tell(key: SignalKey, text: string) {
     setDanger(isEmergency(text)); // at once, even if the network is slow
     const ok = await tellFeeling(file.id, key, lang).catch(() => false);
     setNote(ok ? fill(t.patient.sent, { text }) : t.errors.unavailable);
@@ -104,7 +167,9 @@ function Feelings() {
       </div>
       {danger && <EmergencyNotice />}
       <Hesitation onAnswer={(key) => tell(key, t.patient.barriers[key])} />
+      <BeforeAlert onAnswer={tell} />
       <p role="status" className="mt-4 min-h-6 font-medium">{note}</p>
+      <MoodCheck onAnswer={tell} />
     </section>
   );
 }

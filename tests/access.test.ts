@@ -5,7 +5,7 @@ import { allowAttempt, checkLogin, closeSession, createSandboxUser, createUser, 
 import { openLocal, type Db } from "../src/server/db";
 import {
   createFile, deleteFile, deleteReport, editReport, findFile, inviteCode, joinWithCode, listFiles, listMessages, listReports, markRead, moveClock,
-  readFacts, sandboxNameForCode, saveReport, sendMessage, sendSignal, updateFile, validateReport,
+  listDecisions, readFacts, sandboxNameForCode, saveDecision, saveReport, sendMessage, sendSignal, updateFile, validateReport,
 } from "../src/server/patients";
 
 let db: Db;
@@ -123,6 +123,21 @@ test("a report belongs to one doctor, who alone can make it final", async () => 
   const [kept] = (await listReports(db, doctorA, file))!;
   assert.equal(kept.body, "Corrected");
   assert.ok(kept.validated);
+});
+
+test("a decision keeps the facts of its hour, and only its doctor sees it", async () => {
+  await moveClock(db, doctorA, file, { type: "seek", hour: 12 });
+  for (const other of [doctorB, patient]) assert.equal(await saveDecision(db, other, file, "x", "fr"), false);
+  assert.equal(await saveDecision(db, doctorA, file, " ", "fr"), false);
+  assert.equal(await saveDecision(db, doctorA, file, "Call the patient", "fr"), true);
+  for (const other of [doctorB, patient]) assert.equal(await listDecisions(db, other, file), null);
+  const [decision] = (await listDecisions(db, doctorA, file))!;
+  assert.deepEqual([decision.hour, decision.text], [12, "Call the patient"]);
+  assert.ok(decision.facts.length > 8);
+  assert.equal((await readFacts(db, doctorA, file))?.decisions.length, 1);
+  assert.equal((await readFacts(db, patient, file))?.decisions.length, 0, "a doctor's notes never reach the patient's assistant");
+  await moveClock(db, doctorA, file, { type: "restart" });
+  assert.deepEqual(await listDecisions(db, doctorA, file), []);
 });
 
 test("a demo link never opens a real doctor's file", async () => {

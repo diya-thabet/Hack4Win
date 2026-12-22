@@ -6,7 +6,7 @@ import { Ear, HeartPulse } from "lucide-react";
 import { useState } from "react";
 import { useWords } from "@/i18n/client";
 import { drivers } from "@/lib/explain";
-import { BARRIERS, FEELINGS, latest } from "@/lib/signals";
+import { ACTIVITIES, BARRIERS, FEELINGS, latest } from "@/lib/signals";
 import type { Twin } from "@/lib/twin";
 import { send } from "@/server/file-actions";
 import type { FileNow } from "./Live";
@@ -64,6 +64,7 @@ export function SilentSignal({ file, twin, hour }: { file: FileNow; twin: Twin; 
   const { t, fill } = useWords();
   const feeling = latest(file.signals, FEELINGS, hour);
   const barrier = latest(file.signals, BARRIERS, hour);
+  const activity = latest(file.signals, ACTIVITIES, hour);
   const title = !feeling ? t.silent.unsaid : feeling.key === "well" ? t.silent.opposite : t.silent.agree;
   return (
     <section aria-live="polite" className="rounded-[20px] bg-sheet p-6 sm:p-8">
@@ -81,6 +82,12 @@ export function SilentSignal({ file, twin, hour }: { file: FileNow; twin: Twin; 
         </div>
       </div>
       {barrier && <p className="mt-5 text-lg font-medium">{fill(t.silent.barrier, { text: t.patient.barriers[barrier.key] })}</p>}
+      {activity && (
+        <div className="mt-4 text-lg">
+          <p className="font-medium">{fill(t.context.activity, { text: t.patient.activities[activity.key] })}</p>
+          <p className="text-ink-soft">{t.context.links[activity.key]}</p>
+        </div>
+      )}
       <MessageDraft file={file} />
     </section>
   );

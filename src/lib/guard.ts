@@ -18,6 +18,7 @@ const NOT_FOR_AN_AI = [
   /\d ?(mg|g|ml|cp|مغ|ملغ)(?![a-z])/,
   /(vous avez|tu as|\bil a|elle a|patient a|souffre[sz]? d\S*|il s agit d\S*|diagnostic est) (bien |clairement )?(une? |de la |du |l |la )?(\w+ )?(septicemie|sepsis|infection|pneumonie|embolie|infarctus|hemorragie|peritonite|cancer|phlebite)/,
   /\b(you|he|she|patient) (have|has|suffers? from) (an? |the )?(\w+ )?(sepsis|infection|pneumonia|embolism|heart attack|bleeding|peritonitis|cancer)/,
+  /\bdepressions?\b|depressi(f|ve)\b|اكتئاب/, // two questions about mood are not a diagnosis
   /(لديك|عندك|لديه|تعاني من|يعاني من|مصاب ب) ?.{0,10}(تسمم|انتان|عدوى|التهاب|جلطه|سرطان)/,
 ];
 const REASSURING = [
@@ -36,7 +37,7 @@ const SOFTENERS = /(?<!\p{L})(légèrement|légers?|légères?|slightly|slight|m
 const latinDigits = (text: string) => text.replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit))).replace(/٫/g, ".");
 
 export function numbersIn(text: string) {
-  const clean = latinDigits(text).replace(/NEWS\s?2|SpO\s?[2₂]/gi, "").replace(/^\s*\d+[.)]\s/gm, "");
+  const clean = latinDigits(text).replace(/NEWS\s?2|SpO\s?[2₂]|PHQ-2|\[\d+\]/gi, "").replace(/^\s*\d+[.)]\s/gm, "");
   return (clean.match(/\d+(?:[.,]\d+)?/g) ?? []).map((number) => Number(number.replace(",", ".")));
 }
 

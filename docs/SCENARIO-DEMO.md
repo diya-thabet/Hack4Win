@@ -8,10 +8,16 @@ Patient (fictional): M. Hédi, 67, back home in Monastir after an operation.
 | 0:30-0:50 | Press "Essayer comme médecin", open Hédi's file | Hédi is home after an operation. The twin knows his normal week. |
 | 0:50-1:20 | Press "Lancer les 48 heures"; it stops alone at hour 12 | The twin alerts. The hospital score still says 0. |
 | 1:20-1:45 | **Main moment.** On the phone (already joined): tap "Je vais bien", then "J'ai peur de ce qu'on va trouver". Pause. | The doctor's screen changes: "Le patient dit aller bien. Son corps dit autre chose." In Tunisia, about 6 in 10 adults with high blood pressure did not know they had it (TAHINA study, 2012). |
-| 1:45-2:10 | Press "Préparer un message", change one word, send it | The AI proposes, the doctor decides. It does not replace the doctor's empathy, it gives time for it. |
-| 2:10-2:35 | Tab "Comptes rendus": open the report made before, press "J'ai relu, je valide" | The figures come from the file, the AI writes the reading, the doctor signs off. |
+| 1:45-2:10 | Tab "Messages": press "Comprendre" and "Soutenir", send, then "Relire mon écoute" | The app saw the fear before we answered. It is a mirror for the doctor, not a grade. |
+| 2:10-2:35 | Tab "Comptes rendus": open the report made before, show the numbered facts, press "J'ai relu, je valide" | The AI shows what each sentence rests on. The doctor signs off. |
 | 2:35-2:50 | Press "Continuer" on the summary until after hour 30 | The hospital score alerts too: 18 hours later, in this simulation. |
 | 2:50-3:00 | Change the language to Arabic | The same tool for every patient, and the same case for medical students (training page). |
+
+**If someone asks how we know it works:** open "Comment on le sait ?" from the home page and press the button.
+
+**If someone asks about false alerts:** tap "Un effort physique" on the phone; the doctor is told to measure again at rest.
+
+**If someone asks what the AI knows:** tab "Vue d'ensemble".
 
 **If someone asks about emergencies:** write "J'ai mal à la poitrine" to the assistant on the phone. No AI answers: it says to call 190.
 

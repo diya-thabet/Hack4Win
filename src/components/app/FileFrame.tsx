@@ -10,7 +10,7 @@ import { Epicure } from "../shared/Epicure";
 import { useLive, type FileNow } from "./Live";
 
 const Context = createContext<{ file: FileNow; twin: Twin } | null>(null);
-const TABS = [["summary", ""], ["measures", "/measures"], ["messages", "/messages"], ["assistant", "/assistant"], ["reports", "/reports"], ["profile", "/profile"]] as const;
+const TABS = [["summary", ""], ["overview", "/overview"], ["measures", "/measures"], ["messages", "/messages"], ["assistant", "/assistant"], ["reports", "/reports"], ["profile", "/profile"]] as const;
 
 /** Learns the twin in the browser once, then shares it with the sections. */
 export function FileProvider({ file, children }: { file: FileNow; children: React.ReactNode }) {

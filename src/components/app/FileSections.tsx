@@ -13,6 +13,7 @@ import { Stage } from "../twin/Stage";
 import { Traces } from "../twin/Traces";
 import { useFile } from "./FileFrame";
 import { InvitePanel } from "./InvitePanel";
+import { Listening } from "./Listening";
 import { useLive } from "./Live";
 import { ProfileForm } from "./ProfileForm";
 import { SilentSignal } from "./SilentSignal";
@@ -68,7 +69,12 @@ export function FileAssistant() {
 export function FileMessages() {
   const { t } = useWords();
   const { file } = useFile();
-  return <Messages file={file} suggestion={file.alerting ? t.messages.suggestion : ""} />;
+  return (
+    <div>
+      <Messages file={file} suggestion={file.alerting ? t.messages.suggestion : ""} />
+      <Listening id={file.id} />
+    </div>
+  );
 }
 
 function DeleteFile() {
