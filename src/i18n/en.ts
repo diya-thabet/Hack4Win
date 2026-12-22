@@ -3,7 +3,7 @@ import type { Dict } from "./fr";
 export const en: Dict = {
   description: "A digital twin for health follow-up and prevention",
   nav: {
-    sound: "Alert sound", evaluation: "How we know", training: "Training", glossary: "Medical words", login: "Log in", signup: "Create account", logout: "Log out",
+    guide: "User guide", sound: "Alert sound", evaluation: "How we know", training: "Training", glossary: "Medical words", login: "Log in", signup: "Create account", logout: "Log out",
     mySpace: "My space", overview: "Today", patients: "Patients", messages: "Messages", assistant: "Epicurus (AI)",
     measures: "Measurements", account: "My account", language: "Language", theme: "Switch between light and dark", menu: "Navigation",
   },
@@ -329,6 +329,32 @@ export const en: Dict = {
       diabetes: { term: "Diabetes", text: "Too much sugar in the blood, over a long time.", example: "A wound may heal more slowly." },
       pneumonia: { term: "Pneumonia", text: "An infection of the lungs that makes breathing hard.", example: "It often causes fever and a cough." },
       samu: { term: "SAMU", text: "The emergency medical service. In Tunisia, the number is 190.", example: "Chest pain or trouble breathing: call straight away." },
+    },
+  },
+  // An idea that is not obvious: the "?" of the screens.
+  hints: {
+    label: "Explanation", more: "Read this page of the user guide",
+    items: {
+      alert: { title: "Who decides on an alert?", text: "A program looks at five measurements every hour. It warns when at least two of them leave the patient's habits for three hours in a row. If a measurement is dangerous for anyone, it warns at once. An alert asks for a check: the doctor decides." },
+      gauge: { title: "Reading these lines", text: "The wide zone in the middle is this patient's habit. The dot is the measurement now. Dot inside the zone: as usual. Red dot outside the zone: unusual for this person." },
+      race: { title: "Why two lines?", text: "The first follows the hospital score, with the same limits for all adults. The second follows the twin, with this patient's limits. The red bar starts at the hour each one warns." },
+      clock: { title: "48 hours in 17 seconds", text: "There is no real wristband yet: the app simulates two days of measurements. Time stops by itself at the alert. Press “Continue” to see what follows." },
+      silent: { title: "Why compare the two?", text: "Many people wait for pain before they see a doctor. Here, what the patient says is placed next to what their body shows. If the two do not agree, someone must check." },
+      traces: { title: "Reading a graph", text: "The line is the measurement, hour by hour. The light band is the patient's habit. The red part shows how far the measurement is from it. The vertical line marks the start of the follow-up." },
+      facts: { title: "What are the numbers for?", text: "Every piece of information in the file has a number. When the AI writes [4], it relies on fact 4: you can check where each sentence comes from." },
+      links: { title: "Where do these links come from?", text: "They are rules written in advance, not the AI. Example: a temperature that rises after an operation is a reason to look at the scar." },
+      decision: { title: "Why record a decision?", text: "The app keeps your decision with everything that was known at that hour. Later, anyone can understand why you chose it." },
+      answers: { title: "Five ways to answer", text: "The app found an emotion without a reply. Tap a button: a sentence is added to your message. Change it with your own words, then send." },
+      report: { title: "Draft or approved?", text: "The AI writes a draft. The program removes sentences that invent a figure or change a treatment. You read and correct it. Once you approve it, the report is final." },
+      assistant: { title: "What does Epicurus know?", text: "It reads the chosen patient's measurements, age and situation, never the name. Under each answer, a line says whether it comes from the AI, a prepared text or a safety message. It can be wrong: check." },
+      degrees: { title: "The three degrees", text: "1: the twin saw a change. 2: the hospital score asks for urgent help. 3: this score is at its highest, or the patient wrote a worrying message." },
+      boxCode: { title: "Where do I find this code?", text: "It is written in the box's program by the person who prepared it. Type it once: the box will then ring for your patients. No box? The copy of the screen works by itself." },
+      invite: { title: "How the patient joins", text: "Show the square picture: the patient points their phone camera at it. The code works once, then the patient sees their measurements and can write to you." },
+      sensor: { title: "Why simulate?", text: "The app is not linked to a real wristband yet. “Stable” gives calm measurements. “Complication” makes a problem appear, so that you can see the alert." },
+      table: { title: "Reading this table", text: "Each row is a situation, each column a method. The percentage is the share of virtual patients who got an alert. For someone getting worse, 100% is perfect. For someone stable, 0% is perfect. In red: a method that gets it wrong." },
+      changed: { title: "Is it serious?", text: "Not necessarily. Your measurements are not as usual, and your doctor can see it. Effort, stress or a bad night can explain it. If you feel unwell, call 190 without waiting." },
+      mood: { title: "Why these questions?", text: "Mood matters too. These two questions, well known to doctors, help to talk about it. You may skip them, and they are not a diagnosis." },
+      practice: { title: "How to play", text: "Watch the five measurements move. Ask the patient if you hesitate. Raise the alert only if you think they must be examined: sometimes they must not." },
     },
   },
   demoPatients: {

@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { renderSVG } from "uqr";
 import { useWords } from "@/i18n/client";
 import { createInvite } from "@/server/file-actions";
+import { Hint } from "../shared/Hint";
 
 function Invitation({ code }: { code: string }) {
   const { t, to } = useWords();
@@ -39,7 +40,7 @@ export function InvitePanel({ id, joined }: { id: string; joined: boolean }) {
 
   return (
     <section>
-      <h2 className="text-2xl font-bold">{t.file.inviteTitle}</h2>
+      <h2 className="text-2xl font-bold">{t.file.inviteTitle} <Hint id="invite" /></h2>
       {joined ? (
         <p className="mt-2">{t.file.joined}</p>
       ) : (

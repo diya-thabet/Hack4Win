@@ -3,6 +3,7 @@
 // Our results, including the bad ones, and the published methods we follow.
 import { useState } from "react";
 import { useWords } from "@/i18n/client";
+import { Hint } from "../shared/Hint";
 import { CASES, evaluate, METHODS, type Case, type Result } from "@/lib/evaluate";
 
 const SOURCES = {
@@ -51,7 +52,7 @@ export function Evaluation({ first, patients }: { first: Record<Case, Result>; p
       <p className="mt-2 max-w-[65ch] text-lg text-ink-soft">{proof.intro}</p>
 
       <section className="mt-10">
-        <h2 className="text-2xl font-bold">{proof.twinTitle}</h2>
+        <h2 className="text-2xl font-bold">{proof.twinTitle} <Hint id="table" /></h2>
         <p className="mt-1 max-w-[65ch] text-lg">{proof.twinText}</p>
         <div className="mt-5 overflow-x-auto rounded-[20px] bg-sheet p-3 sm:p-6">
           <table className="w-full min-w-[42rem] text-start tabular-nums">

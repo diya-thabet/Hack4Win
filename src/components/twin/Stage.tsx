@@ -9,6 +9,7 @@ import { forecast, futurePoint, type Forecast } from "@/lib/forecast";
 import type { Key } from "@/lib/patient";
 import { level } from "@/lib/reading";
 import type { Point, Twin } from "@/lib/twin";
+import { Hint } from "../shared/Hint";
 import { Term, TERM_OF } from "../shared/Term";
 import { Gauge } from "./Gauge";
 import { Race } from "./Race";
@@ -31,7 +32,7 @@ function Measure({ name, point }: { name: Key; point: Point }) {
   const state = level(point.z[name]);
   return (
     <div>
-      <p className="text-ink-soft"><Term id={TERM_OF[name]}>{t.vitals[name].name}</Term></p>
+      <p className="text-ink-soft"><Term id={TERM_OF[name]}>{t.vitals[name].name}</Term> {name === "hr" && <Hint id="gauge" />}</p>
       <p dir="ltr" className={`carved text-3xl leading-tight font-bold tabular-nums rtl:text-end transition-colors duration-300 ${state === "usual" ? "" : "text-alert"}`}>
         {n(point.vitals[name])} <span className="text-lg font-medium text-ink-soft">{t.vitals[name].unit}</span>
       </p>
@@ -47,7 +48,7 @@ function Status({ name, alerting, danger }: { name: string; alerting: boolean; d
   return (
     <div role={alerting ? "alert" : "status"}>
       <h1 className="text-[clamp(1.7rem,2.8vw,2.6rem)] leading-tight font-extrabold">
-        {fill(alerting ? t.twin.changed : t.twin.calm, { name })}
+        {fill(alerting ? t.twin.changed : t.twin.calm, { name })} <Hint id="alert" />
       </h1>
       <p className="mt-1 max-w-[80ch] text-ink-soft">
         {alerting ? changed : t.twin.calmText}
@@ -106,6 +107,7 @@ export function Stage({ name, twin, hour, alerting, running, onToggle, onRestart
           <button onClick={onRestart} className="btn btn-quiet" aria-label={t.twin.restart}>
             <RotateCcw className="size-5" aria-hidden />
           </button>
+          <Hint id="clock" />
         </div>
       </div>
 

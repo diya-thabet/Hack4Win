@@ -5,6 +5,7 @@ import { useWords } from "@/i18n/client";
 import { CASES, isGood, outcomeOf, type Outcome } from "@/lib/training";
 import { buildTwin, type Twin } from "@/lib/twin";
 import { Epicure } from "../shared/Epicure";
+import { Hint } from "../shared/Hint";
 import { Changes } from "../twin/Changes";
 import { Race } from "../twin/Race";
 import { Traces } from "../twin/Traces";
@@ -68,7 +69,7 @@ export function CaseStep({ number, onDone }: { number: number; onDone: (outcome:
       <section className="film rounded-[28px] p-5 sm:p-8">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
           <div>
-            <h1 className="text-[clamp(1.6rem,3vw,2.6rem)] leading-tight font-extrabold">{done ? t.training.whole : t.training.title}</h1>
+            <h1 className="text-[clamp(1.6rem,3vw,2.6rem)] leading-tight font-extrabold">{done ? t.training.whole : t.training.title} {!done && <Hint id="practice" />}</h1>
             <p className="mt-2 max-w-[62ch] text-lg text-ink-soft">{words.story}</p>
           </div>
           {!done && (

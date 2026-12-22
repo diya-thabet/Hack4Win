@@ -8,7 +8,7 @@ import { Epicure } from "../shared/Epicure";
 import { LanguagePicker } from "../shared/LanguagePicker";
 import { ThemeToggle } from "../shared/ThemeToggle";
 
-const LINKS = ["training", "evaluation", "glossary", "login"] as const;
+const LINKS = ["guide", "training", "evaluation", "login"] as const;
 
 export function Header() {
   const { t, to } = useWords();
@@ -22,7 +22,7 @@ export function Header() {
       </Link>
       <nav className="flex flex-wrap items-center gap-1" aria-label={t.nav.menu}>
         {LINKS.map((name) => (
-          <Link key={name} href={to(`/${name}`)} aria-current={path === to(`/${name}`) ? "page" : undefined} className="section-link">
+          <Link key={name} href={to(`/${name}`)} aria-current={path.startsWith(to(`/${name}`)) ? "page" : undefined} className="section-link">
             {t.nav[name]}
           </Link>
         ))}

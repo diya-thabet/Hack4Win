@@ -2,7 +2,7 @@
 export const fr = {
   description: "Jumeau numérique de suivi et de prévention en santé",
   nav: {
-    sound: "Son des alertes", evaluation: "Comment on le sait", training: "Formation", glossary: "Comprendre les mots", login: "Se connecter", signup: "Créer un compte", logout: "Se déconnecter",
+    guide: "Mode d'emploi", sound: "Son des alertes", evaluation: "Comment on le sait", training: "Formation", glossary: "Comprendre les mots", login: "Se connecter", signup: "Créer un compte", logout: "Se déconnecter",
     mySpace: "Mon espace", overview: "Aujourd'hui", patients: "Patients", messages: "Messages", assistant: "Epicurus (IA)",
     measures: "Mesures", account: "Mon compte", language: "Langue", theme: "Changer entre clair et sombre", menu: "Navigation",
   },
@@ -328,6 +328,32 @@ export const fr = {
       diabetes: { term: "Diabète", text: "Trop de sucre dans le sang, de façon durable.", example: "Une plaie peut guérir plus lentement." },
       pneumonia: { term: "Pneumonie", text: "Une infection des poumons, qui rend la respiration difficile.", example: "Elle donne souvent de la fièvre et de la toux." },
       samu: { term: "SAMU", text: "Le service d'aide médicale urgente. En Tunisie, on l'appelle au 190.", example: "Douleur dans la poitrine ou difficulté à respirer : appelez tout de suite." },
+    },
+  },
+  // An idea that is not obvious: the "?" of the screens.
+  hints: {
+    label: "Explication", more: "Lire la page du mode d'emploi",
+    items: {
+      alert: { title: "Qui décide d'une alerte ?", text: "Un programme regarde cinq mesures à chaque heure. Il prévient quand au moins deux mesures sortent des habitudes du patient pendant trois heures de suite. Si une mesure est dangereuse pour tout le monde, il prévient tout de suite. L'alerte demande une vérification : le médecin décide." },
+      gauge: { title: "Lire ces lignes", text: "La zone large au milieu est l'habitude de ce patient. Le rond est sa mesure de maintenant. Rond dans la zone : comme d'habitude. Rond rouge hors de la zone : inhabituel pour cette personne." },
+      race: { title: "Pourquoi deux lignes ?", text: "La première suit le score de l'hôpital, avec les mêmes limites pour tous les adultes. La seconde suit le jumeau, avec les limites de ce patient. La barre rouge commence à l'heure où chacun prévient." },
+      clock: { title: "48 heures en 17 secondes", text: "Il n'y a pas encore de vrai bracelet : l'application simule deux jours de mesures. Le temps s'arrête tout seul à l'alerte. Appuyez sur « Continuer » pour voir la suite." },
+      silent: { title: "Pourquoi comparer les deux ?", text: "Beaucoup de personnes attendent d'avoir mal pour consulter. Ici, ce que dit le patient est placé à côté de ce que montre son corps. S'ils ne disent pas la même chose, il faut vérifier." },
+      traces: { title: "Lire un graphique", text: "La ligne est la mesure, heure par heure. La bande claire est l'habitude du patient. La partie rouge montre de combien la mesure s'en éloigne. Le trait vertical marque le début du suivi." },
+      facts: { title: "À quoi servent les numéros ?", text: "Chaque information du dossier porte un numéro. Quand l'IA écrit [4], elle s'appuie sur le fait 4 : vous pouvez vérifier d'où vient chaque phrase." },
+      links: { title: "D'où viennent ces liens ?", text: "Ce sont des règles écrites à l'avance, pas l'IA. Exemple : une température qui monte après une opération fait penser à regarder la cicatrice." },
+      decision: { title: "Pourquoi noter sa décision ?", text: "L'application garde votre décision avec tout ce qui était connu à cette heure. Plus tard, chacun peut comprendre pourquoi vous avez choisi cela." },
+      answers: { title: "Cinq façons de répondre", text: "L'application a repéré une émotion sans réponse. Touchez un bouton : une phrase s'ajoute à votre message. Modifiez-la avec vos mots, puis envoyez." },
+      report: { title: "Brouillon ou validé ?", text: "L'IA écrit un brouillon. Le programme retire les phrases qui inventent un chiffre ou changent un traitement. Vous relisez et corrigez. Quand vous validez, le compte rendu devient définitif." },
+      assistant: { title: "Que sait Epicurus ?", text: "Il lit les mesures, l'âge et la situation du patient choisi, jamais son nom. Sous chaque réponse, une ligne dit si elle vient de l'IA, d'un texte préparé ou d'une consigne de sécurité. Il peut se tromper : vérifiez." },
+      degrees: { title: "Les trois degrés", text: "1 : le jumeau a vu un changement. 2 : le score de l'hôpital demande une aide urgente. 3 : ce score est au plus haut, ou le patient a écrit un message inquiétant." },
+      boxCode: { title: "Où trouver ce code ?", text: "Il est écrit dans le programme du boîtier par la personne qui l'a préparé. Tapez-le une fois : le boîtier sonnera ensuite pour vos patients. Pas de boîtier ? La copie de l'écran fonctionne toute seule." },
+      invite: { title: "Comment le patient rejoint son suivi", text: "Montrez l'image carrée : il la vise avec l'appareil photo de son téléphone. Le code marche une seule fois, puis le patient voit ses mesures et peut vous écrire." },
+      sensor: { title: "Pourquoi simuler ?", text: "L'application n'est pas encore reliée à un vrai bracelet. « État stable » donne des mesures calmes. « Complication » fait apparaître un problème, pour voir l'alerte." },
+      table: { title: "Lire ce tableau", text: "Chaque ligne est une situation, chaque colonne une méthode. Le pourcentage est la part des patients virtuels qui ont eu une alerte. Pour un état qui s'aggrave, 100 % est parfait. Pour un état stable, 0 % est parfait. En rouge : une méthode qui se trompe." },
+      changed: { title: "Est-ce grave ?", text: "Pas forcément. Vos mesures ne sont pas comme d'habitude, et votre médecin le voit. Un effort, le stress ou une mauvaise nuit peuvent l'expliquer. Si vous vous sentez mal, appelez le 190 sans attendre." },
+      mood: { title: "Pourquoi ces questions ?", text: "Le moral compte aussi. Ces deux questions, connues des médecins, aident à en parler. Vous pouvez ne pas répondre, et ce n'est pas un diagnostic." },
+      practice: { title: "Comment jouer", text: "Regardez les cinq mesures avancer. Interrogez le patient si vous hésitez. Donnez l'alerte seulement si vous pensez qu'il faut l'examiner : parfois, il ne faut pas." },
     },
   },
   demoPatients: {

@@ -9,6 +9,7 @@ import { drivers } from "@/lib/explain";
 import { ACTIVITIES, BARRIERS, FEELINGS, latest } from "@/lib/signals";
 import type { Twin } from "@/lib/twin";
 import { send } from "@/server/file-actions";
+import { Hint } from "../shared/Hint";
 import type { FileNow } from "./Live";
 import { useLive } from "./Live";
 
@@ -68,7 +69,7 @@ export function SilentSignal({ file, twin, hour }: { file: FileNow; twin: Twin; 
   const title = !feeling ? t.silent.unsaid : feeling.key === "well" ? t.silent.opposite : t.silent.agree;
   return (
     <section aria-live="polite" className="rounded-[20px] bg-sheet p-6 sm:p-8">
-      <h2 className="text-[clamp(1.6rem,2.6vw,2.3rem)] leading-tight font-extrabold">{title}</h2>
+      <h2 className="text-[clamp(1.6rem,2.6vw,2.3rem)] leading-tight font-extrabold">{title} <Hint id="silent" /></h2>
       <div className="mt-5 grid gap-px overflow-hidden rounded-[14px] bg-line sm:grid-cols-2">
         <div className="bg-calm-soft p-5">
           <p className="flex items-center gap-2 text-ink-soft"><Ear className="size-5" aria-hidden /> {t.silent.feels}</p>

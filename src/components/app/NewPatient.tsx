@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useWords } from "@/i18n/client";
 import { createPatient } from "@/server/file-actions";
 import { Choice } from "../shared/Choice";
+import { Hint } from "../shared/Hint";
 import { useLive } from "./Live";
 import { ProfileForm } from "./ProfileForm";
 
@@ -29,7 +30,7 @@ export function NewPatient() {
         }}
       >
         <fieldset>
-          <legend className="font-medium">{t.file.sensor}</legend>
+          <legend className="font-medium">{t.file.sensor} <Hint id="sensor" /></legend>
           <p className="mb-2 text-sm text-ink-soft">{t.file.sensorText}</p>
           <div className="grid gap-2 sm:grid-cols-2">
             <Choice name="sensor" label={t.file.sensorStable} checked={!complication} onChange={() => setComplication(false)} />

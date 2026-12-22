@@ -14,6 +14,7 @@ import { tellFeeling } from "@/server/file-actions";
 import { EmergencyCall, EmergencyNotice } from "../shared/Emergency";
 import { Epicure } from "../shared/Epicure";
 import { Field } from "../shared/Field";
+import { Hint } from "../shared/Hint";
 import { Messages } from "../shared/Messages";
 import { Term, TERM_OF } from "../shared/Term";
 import { Gauge } from "../twin/Gauge";
@@ -119,7 +120,7 @@ function MoodCheck({ onAnswer }: { onAnswer: (key: SignalKey, text: string) => v
         <p role="status" className="mt-3 text-lg">{t.patient.moodThanks}</p>
       ) : (
         <form onSubmit={submit} className="mt-3 space-y-5">
-          <p className="text-ink-soft">{t.patient.moodText}</p>
+          <p className="text-ink-soft">{t.patient.moodText} <Hint id="mood" /></p>
           {t.patient.moodQuestions.map((question, i) => (
             <fieldset key={question}>
               <legend className="font-semibold">{question}</legend>
@@ -187,7 +188,7 @@ export function PatientToday() {
         <Epicure calm={calm} pulse={twin.points[file.hour].vitals.hr} className="mx-auto w-44 lg:w-64" />
         <div role={calm ? "status" : "alert"}>
           <p className="mt-4 text-lg text-ink-soft">{fill(t.patient.hello, { name: file.name })}</p>
-          <h1 className="page-title mt-1">{calm ? t.patient.calm : t.patient.changed}</h1>
+          <h1 className="page-title mt-1">{calm ? t.patient.calm : t.patient.changed} {!calm && <Hint id="changed" />}</h1>
           <p className="mt-2 text-lg text-ink-soft">{calm ? t.patient.calmText : t.patient.changedText}</p>
         </div>
         <p className="mt-6">
@@ -207,7 +208,7 @@ export function PatientMeasures() {
   const point = twin.points[file.hour];
   return (
     <div className="max-w-3xl">
-      <h1 className="page-title">{t.patient.measuresTitle}</h1>
+      <h1 className="page-title">{t.patient.measuresTitle} <Hint id="gauge" /></h1>
       <p className="mt-2 text-lg text-ink-soft">{t.patient.measuresText}</p>
       <ul className="mt-6 divide-y divide-line border-y border-line">
         {KEYS.map((key) => {

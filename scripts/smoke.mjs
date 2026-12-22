@@ -53,13 +53,15 @@ async function publicPages() {
   assert.equal(home.headers.get("x-frame-options"), "DENY");
   assert.match(home.headers.get("content-security-policy"), /frame-ancestors 'none'/);
   for (const [lang, dir] of [["fr", "ltr"], ["en", "ltr"], ["ar", "rtl"]])
-    for (const page of ["", "/login", "/signup", "/training", "/glossary", "/evaluation"]) {
+    for (const page of ["", "/login", "/signup", "/training", "/glossary", "/evaluation", "/guide", "/guide/start", "/guide/help"]) {
       const response = await visitor.open(`/${lang}${page}`);
       assert.equal(response.status, 200, `/${lang}${page}`);
       assert.match(await response.text(), new RegExp(`<html lang="${lang}" dir="${dir}"`));
     }
   assert.equal(await status(visitor, "/logo.svg"), 200);
   assert.equal(await status(visitor, "/fr/nope"), 404);
+  assert.match(await (await visitor.open("/fr/guide/nope")).text(), /NEXT_HTTP_ERROR_FALLBACK;404/); // streamed: the number is already sent
+  assert.equal(await status(visitor, "/guide/ar/file-body.webp"), 200);
   const arabic = await visitor.open("/glossary", { headers: { "accept-language": "ar-TN,fr;q=0.8" } });
   assert.match(arabic.headers.get("location"), /\/ar\/glossary$/);
   assert.equal(await status(visitor, "/api/ready"), 200);

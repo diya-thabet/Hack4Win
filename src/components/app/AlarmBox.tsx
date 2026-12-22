@@ -8,6 +8,7 @@ import { formatTime } from "@/i18n/format";
 import { screenOf } from "@/lib/box";
 import { sortByRisk } from "@/lib/roster";
 import { linkBox, seen, unlinkBox, watch } from "@/server/file-actions";
+import { Hint } from "../shared/Hint";
 import { useLive, type FileNow } from "./Live";
 
 const SILENT_MS = 20_000; // no question from the box for this long: something is wrong
@@ -90,7 +91,7 @@ function LinkBox() {
   }
   return (
     <form action={link} className="mt-6">
-      <label className="block font-semibold" htmlFor="box-code">{t.box.code}</label>
+      <p className="font-semibold"><label htmlFor="box-code">{t.box.code}</label> <Hint id="boxCode" /></p>
       <p className="mt-1 text-ink-soft">{t.box.codeHint}</p>
       <div className="mt-3 flex gap-2">
         <input id="box-code" name="code" required minLength={10} maxLength={40} dir="ltr" autoComplete="off" autoCapitalize="characters" spellCheck={false} aria-invalid={refused} className="field min-w-0 flex-1" />
@@ -110,7 +111,7 @@ export function AlarmBox() {
       <p className="mt-2 max-w-[60ch] text-lg text-ink-soft">{t.box.intro}</p>
       <div className="mt-8 grid gap-x-12 gap-y-10 lg:grid-cols-[1fr_22rem]">
         <section>
-          <h2 className="text-2xl font-bold">{t.box.choose}</h2>
+          <h2 className="text-2xl font-bold">{t.box.choose} <Hint id="degrees" /></h2>
           <ul className="mt-3 divide-y divide-line border-y border-line">
             {sortByRisk(files).map((file) => <Watched key={file.id} file={file} />)}
           </ul>

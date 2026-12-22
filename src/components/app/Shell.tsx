@@ -2,7 +2,7 @@
 
 // The frame of a logged-in space: a film on the side (a bar at the bottom on
 // phones). Its Epicurus laughs only if every patient is as usual.
-import { BookOpen, CircleUserRound, House, MessageCircle, Activity, Sparkles, Users, type LucideIcon } from "lucide-react";
+import { BookOpen, CircleHelp, CircleUserRound, House, MessageCircle, Activity, Sparkles, Users, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useWords } from "@/i18n/client";
@@ -62,6 +62,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <div className="flex items-center lg:mt-auto lg:justify-between">
           <LanguagePicker />
           <span className="flex">
+            <a href={to("/guide")} target="_blank" rel="noreferrer" aria-label={t.nav.guide} title={t.nav.guide} className="rounded-[10px] p-2.5 text-ink-soft hover:text-ink">
+              <CircleHelp className="size-5" aria-hidden />
+            </a>
             {user.role === "doctor" && <SoundToggle />}
             <ThemeToggle />
           </span>

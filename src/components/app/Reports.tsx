@@ -8,6 +8,7 @@ import { useWords } from "@/i18n/client";
 import { formatDate } from "@/i18n/format";
 import { removeReport, saveReportText, validateReport } from "@/server/file-actions";
 import type { Report } from "@/server/patients";
+import { Hint } from "../shared/Hint";
 import { Markdown } from "../shared/Markdown";
 import { useFile } from "./FileFrame";
 import { useLive } from "./Live";
@@ -55,6 +56,7 @@ function Sheet({ report, onChange }: { report: Report; onChange: () => Promise<v
         </p>
         <p className={`mt-3 w-fit rounded-lg px-3 py-1.5 font-semibold ${final ? "bg-calm text-paper" : "bg-calm-soft"}`}>
           {final ? fill(t.report.validated, { name: user.name, date: formatDate(report.validated!, lang) }) : t.report.draft}
+          <span className="no-print"> <Hint id="report" /></span>
         </p>
       </header>
 

@@ -9,6 +9,7 @@ import { GROUPS, type Factor, type Link } from "@/lib/facts";
 import { post } from "@/lib/post";
 import { decide } from "@/server/file-actions";
 import type { Decision } from "@/server/patients";
+import { Hint } from "../shared/Hint";
 import { Markdown } from "../shared/Markdown";
 import { useFile } from "./FileFrame";
 
@@ -101,7 +102,7 @@ function Decisions({ decisions, onSaved }: { decisions: Decision[]; onSaved: () 
 
   return (
     <section className="rounded-[20px] bg-sheet p-6 sm:p-8">
-      <h2 className="text-2xl font-bold">{t.context.decide}</h2>
+      <h2 className="text-2xl font-bold">{t.context.decide} <Hint id="decision" /></h2>
       <p className="mt-1 text-ink-soft">{t.context.decideHint}</p>
       <div className="mt-4 flex flex-wrap gap-2">
         {t.context.ideas.map((idea) => (
@@ -151,13 +152,13 @@ export function Overview() {
   return (
     <div className="space-y-4">
       <section className="rounded-[20px] bg-sheet p-6 sm:p-8">
-        <h2 className="text-3xl font-extrabold">{t.context.title}</h2>
+        <h2 className="text-3xl font-extrabold">{t.context.title} <Hint id="facts" /></h2>
         <p className="mt-1 mb-7 max-w-[65ch] text-lg text-ink-soft">{t.context.intro}</p>
         <Facts factors={known.factors} />
         {!file.aiReads && <p className="mt-6 font-medium">{t.privacy.refused}</p>}
       </section>
       <section className="rounded-[20px] bg-sheet p-6 sm:p-8">
-        <h2 className="text-2xl font-bold">{t.context.linksHead}</h2>
+        <h2 className="text-2xl font-bold">{t.context.linksHead} <Hint id="links" /></h2>
         <Links links={known.links} />
         <Analysis id={id} />
       </section>

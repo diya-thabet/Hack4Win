@@ -4,6 +4,7 @@
 import { useWords } from "@/i18n/client";
 import type { Forecast } from "@/lib/forecast";
 import type { Twin } from "@/lib/twin";
+import { Hint } from "../shared/Hint";
 import { Term } from "../shared/Term";
 
 type Props = { twin: Twin; hour: number; onSeek?: (hour: number) => void; onSeekEnd?: () => void; future?: Forecast | null; student?: number | null };
@@ -57,7 +58,7 @@ export function Race({ twin, hour, onSeek, onSeekEnd, future, student }: Props) 
   return (
     <div className="space-y-3">
       <Lane label={<Term id="news2">{t.twin.hospital}</Term>} hint={fill(t.twin.points, { n: total })} alertAt={firstNews} hour={hour} last={last} future={future} />
-      <Lane label={<Term id="twin">{t.twin.twin}</Term>} hint={t.twin.twinHint} alertAt={firstAlert} hour={hour} last={last} />
+      <Lane label={<><Term id="twin">{t.twin.twin}</Term> <Hint id="race" /></>} hint={t.twin.twinHint} alertAt={firstAlert} hour={hour} last={last} />
       {student != null && <Lane label={t.twin.you} hint={t.twin.youHint} alertAt={student} hour={hour} last={last} />}
       {onSeek && (
         <div className="grid items-center gap-x-5 sm:grid-cols-[13rem_1fr]">

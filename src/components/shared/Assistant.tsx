@@ -9,6 +9,7 @@ import { send } from "@/server/file-actions";
 import { useLive } from "../app/Live";
 import { EmergencyCall } from "./Emergency";
 import { Epicure } from "./Epicure";
+import { Hint } from "./Hint";
 import { Markdown } from "./Markdown";
 
 type Line = ChatMessage & { source?: Source; told?: boolean; failed?: boolean };
@@ -112,7 +113,7 @@ export function Assistant({ role, patient }: { role: Role; patient?: string }) {
 
   return (
     <div className="flex min-h-[calc(100dvh-11rem)] flex-col lg:min-h-[calc(100dvh-5rem)]">
-      <h1 className="page-title">{t.chat.title}</h1>
+      <h1 className="page-title">{t.chat.title} <Hint id="assistant" /></h1>
       <p className="mt-2 max-w-[65ch] text-lg text-ink-soft">{role === "doctor" ? t.chat.doctorText : t.chat.patientText}</p>
       {role === "doctor" && <p className="mt-1 text-lg font-semibold">{t.report.human}</p>}
       {role === "doctor" && !patient && files.length > 0 && (

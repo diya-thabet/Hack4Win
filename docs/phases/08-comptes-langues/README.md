@@ -9,3 +9,4 @@ From a demo screen to an application people log in to.
 | [Database](3-donnees.md) | Done on the laptop; live database later, if there is time | Claude, then team |
 | [French, English and Arabic](4-langues.md) | Done; Arabic to be read | Claude, then team |
 | [Medical words explained](5-glossaire.md) | Done; medical reading left | Claude, then team |
+| [User guide and small explanations](6-mode-emploi.md) | Done; Arabic to be read | Claude, then team |

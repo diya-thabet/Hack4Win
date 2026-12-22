@@ -6,6 +6,7 @@ import { useWords } from "@/i18n/client";
 import { KEYS, type Key } from "@/lib/patient";
 import { level } from "@/lib/reading";
 import { FAR, type Twin } from "@/lib/twin";
+import { Hint } from "../shared/Hint";
 import { Term, TERM_OF } from "../shared/Term";
 
 const PAST = 24; // hours of the normal week shown before the start
@@ -71,7 +72,7 @@ export function Traces({ twin, hour, hints = true }: Props) {
         ))}
       </div>
       <div className="grid gap-x-6 text-sm text-ink-soft sm:grid-cols-[13rem_1fr]">
-        <span className="hidden sm:block" />
+        <span>{hints && <Hint id="traces" />}</span>
         <p dir="ltr" className="relative h-6">
           <span className="absolute left-0">{t.twin.dayBefore}</span>
           <span className="absolute left-1/3">{t.twin.begin}</span>

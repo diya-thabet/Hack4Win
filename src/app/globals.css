@@ -194,7 +194,34 @@
   .term:hover {
     text-decoration-style: solid;
   }
+  /* The small "?" next to an idea. Calm on purpose: "!" is for danger. */
+  .hint {
+    display: inline-flex;
+    width: 1.5rem;
+    height: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px var(--calm);
+    color: var(--calm);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1;
+    vertical-align: middle;
+    position: relative;
+  }
+  /* Easy to touch with a thumb, without taking more room. */
+  .hint::after {
+    content: "";
+    position: absolute;
+    inset: -10px;
+  }
+  .hint:hover {
+    background: var(--calm);
+    color: var(--paper);
+  }
   .term-card {
+    font-variation-settings: normal;
     margin: auto;
     max-width: min(30rem, calc(100vw - 2rem));
     border-radius: 20px;
@@ -206,6 +233,49 @@
   }
   .term-card::backdrop {
     background: rgb(6 34 46 / 0.55);
+  }
+
+  /* The manual: numbers on a picture, and the same numbers in the text. */
+  .shot-number,
+  .shot-mark {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--calm);
+    color: var(--paper);
+    font-weight: 700;
+    line-height: 1;
+  }
+  .shot-number {
+    width: 1.9rem;
+    height: 1.9rem;
+    font-size: 1rem;
+  }
+  .shot-mark {
+    position: absolute;
+    translate: -50% -50%;
+    width: clamp(1.35rem, 3.2vw, 2rem);
+    height: clamp(1.35rem, 3.2vw, 2rem);
+    border: 2px solid var(--paper);
+    font-size: clamp(0.75rem, 1.6vw, 1rem);
+  }
+  .shot-mark-small {
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 0.85rem;
+  }
+  .shot-large {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    overflow: auto;
+    background: var(--paper);
+    color: var(--ink);
   }
 
   /* Text in Markdown: reports and answers of the assistant. */

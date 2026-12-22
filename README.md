@@ -14,6 +14,7 @@ Plan by phase: [docs/phases](docs/phases/README.md). Tests: `pnpm test`. Contain
 pnpm install
 cp .env.example .env.local   # see the comments inside
 pnpm db                      # optional: PostgreSQL in Docker
+pnpm build && pnpm shots     # retake the pictures of the user guide (needs Chrome)
 pnpm dev
 pnpm demo                    # for the presentation: also works from a phone
 pnpm seed                    # demo accounts; logins go to COMPTES-DEMO.md

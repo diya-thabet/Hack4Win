@@ -10,6 +10,7 @@ import { send } from "@/server/file-actions";
 import type { Message } from "@/server/patients";
 import { useLive, type FileNow } from "../app/Live";
 import { EmergencyNotice } from "./Emergency";
+import { Hint } from "./Hint";
 
 function Conversation({ messages }: { messages: Message[] }) {
   const { t, lang } = useWords();
@@ -44,7 +45,7 @@ function EmpathyHelp({ messages, text, onAdd }: { messages: Message[]; text: str
   const used = skillsIn(text);
   return (
     <div className="mb-3 rounded-[14px] bg-calm-soft p-4">
-      <p className="font-medium">{fill(t.listen.felt, { emotion: t.listen.emotions[waiting.emotion] })}</p>
+      <p className="font-medium">{fill(t.listen.felt, { emotion: t.listen.emotions[waiting.emotion] })} <Hint id="answers" /></p>
       <div className="mt-2 flex flex-wrap gap-2">
         {SKILLS.map((skill) => (
           <button key={skill} type="button" onClick={() => onAdd(t.listen.phrases[skill])} title={t.listen.phrases[skill]} aria-pressed={used.includes(skill)} className="btn bg-sheet aria-pressed:bg-calm aria-pressed:text-paper">
