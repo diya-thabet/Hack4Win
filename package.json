@@ -15,6 +15,7 @@
     "evaluate": "tsc -p tsconfig.test.json && node .test-build/scripts/evaluate.js",
     "seed": "tsc -p tsconfig.test.json && node --env-file=.env.local .test-build/scripts/seed.js",
     "seed:full": "pnpm seed full",
+    "seed:online": "tsc -p tsconfig.test.json && node .test-build/scripts/seed.js online",
     "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {

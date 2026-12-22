@@ -15,6 +15,7 @@ PostgreSQL keeps accounts, files and messages.
 - If Docker is off, the app uses PGlite: the same PostgreSQL, running inside the app.
 - Live site: the hosted database in `DATABASE_URL`. Without it the app refuses to start its private pages instead of losing data silently.
 - Public address: https://medtwin-ia.vercel.app (`laughing-gauss.vercel.app` still works).
+- Demo logins online: if `DEMO_PASSWORD` is set on Vercel, each production deployment makes sure the fictional accounts exist (`pnpm seed:online`) and erases nothing. The password is never in the code, because the repository is public. Remove the variable after the event.
 - On Vercel: project `laughing-gauss`, Storage, Neon (hosted PostgreSQL), region Frankfurt. Connecting it to the project fills in `DATABASE_URL`; then redeploy. `vercel.json` runs the app in Frankfurt too, next to its database. `/api/ready` answers "ready" when the database works.
 - Online there are no test accounts with an easy password: visitors use "Try as a doctor" or create an account.
 - Tables are created at the first start. A lock stops two copies doing it together.
