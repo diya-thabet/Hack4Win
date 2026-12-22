@@ -14,6 +14,8 @@ PostgreSQL keeps accounts, files and messages.
 - For the presentation: `pnpm demo` starts the database and the built app, and prints the address for the phone.
 - If Docker is off, the app uses PGlite: the same PostgreSQL, running inside the app.
 - Live site: the hosted database in `DATABASE_URL`. Without it the app refuses to start its private pages instead of losing data silently.
+- On Vercel: project `laughing-gauss`, Storage, Neon (hosted PostgreSQL), region Frankfurt. Connecting it to the project fills in `DATABASE_URL`; then redeploy. `vercel.json` runs the app in Frankfurt too, next to its database. `/api/ready` answers "ready" when the database works.
+- Online there are no test accounts with an easy password: visitors use "Try as a doctor" or create an account.
 - Tables are created at the first start. A lock stops two copies doing it together.
 - The simulation clock stores only its starting point, so nothing is written while it runs.
 
