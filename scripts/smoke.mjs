@@ -3,6 +3,7 @@
 // With SMOKE_URL it checks an app that already runs (Docker, Kubernetes).
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { personOn } from "./person.mjs";
 
 const base = process.env.SMOKE_URL ?? "http://localhost:3100";
 const env = { ...process.env, DEMO_MODE: "true" };
@@ -11,40 +12,7 @@ const server = process.env.SMOKE_URL
   ? null
   : spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", "3100"], { env, stdio: ["ignore", "ignore", "inherit"] });
 
-const unescape = (text) => text.replaceAll("&quot;", '"').replaceAll("&#x27;", "'").replaceAll("&amp;", "&");
-
-/** One person's browser: keeps its cookie and sends forms without JavaScript. */
-class Person {
-  cookie = "";
-
-  async open(path, init = {}) {
-    const response = await fetch(base + path, { redirect: "manual", ...init, headers: { ...init.headers, cookie: this.cookie } });
-    for (const line of response.headers.getSetCookie()) {
-      const [pair] = line.split(";");
-      if (pair.startsWith("epicurus=")) this.cookie = pair === "epicurus=" ? "" : pair;
-    }
-    return response;
-  }
-
-  /** Fills the form that contains `marker` and sends it. */
-  async submit(path, marker, values = {}) {
-    const html = await (await this.open(path)).text();
-    const form = html.match(/<form[\s\S]*?<\/form>/g)?.find((part) => part.includes(marker));
-    assert.ok(form, `no form with ${marker} on ${path}`);
-    const body = new FormData();
-    for (const [input] of form.matchAll(/<input[^>]*type="hidden"[^>]*>/g)) {
-      const read = (name) => unescape(input.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1] ?? "");
-      body.append(read("name"), read("value"));
-    }
-    for (const [name, value] of Object.entries(values)) body.set(name, value);
-    return this.open(path, { method: "POST", body, headers: { origin: base } });
-  }
-
-  live = async (query = "") => (await this.open(`/api/live${query}`)).json();
-  post = (path, body) => this.open(path, { method: "POST", body: JSON.stringify(body) });
-  ask = (body) => this.post("/api/chat", body);
-}
-
+const Person = personOn(base);
 const visitor = new Person();
 const status = async (person, path) => (await person.open(path)).status;
 
@@ -75,6 +43,7 @@ async function closedToVisitors() {
     assert.ok(!body.includes("firstAlert"), "no patient data before login");
   }
   assert.equal(await status(visitor, "/api/live"), 401);
+  assert.equal(await status(visitor, "/api/metrics"), 404, "the measurements do not exist for visitors");
   assert.equal((await visitor.ask({ messages: [{ role: "user", content: "x" }] })).status, 401);
 }
 

@@ -4,6 +4,10 @@ metadata:
   name: epicurus
 spec:
   replicas: 2
+  # An update never lowers the number of copies: the new one must answer first.
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
   selector:
     matchLabels:
       app: epicurus
@@ -11,7 +15,17 @@ spec:
     metadata:
       labels:
         app: epicurus
+      annotations: # read by a Prometheus that looks for pods
+        prometheus.io/scrape: "true"
+        prometheus.io/path: /api/metrics
+        prometheus.io/port: "3000"
     spec:
+      # Copies on different machines: one machine can fail.
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector: { matchLabels: { app: epicurus } }
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
@@ -21,7 +35,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: web
-          image: laughing-epicurus:local
+          image: medtwin-ai:local
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -40,6 +54,13 @@ spec:
                   name: epicurus-secrets
                   key: FANAR_API_KEY
                   optional: true
+            # Optional: without it the address of the metrics does not exist.
+            - name: METRICS_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: epicurus-secrets
+                  key: METRICS_TOKEN
+                  optional: true
           readinessProbe:
             httpGet: { path: /api/ready, port: http }
             periodSeconds: 5
@@ -47,6 +68,10 @@ spec:
             httpGet: { path: /api/health, port: http }
             initialDelaySeconds: 10
             periodSeconds: 20
+          # A copy that leaves first finishes with its visitors.
+          lifecycle:
+            preStop:
+              sleep: { seconds: 5 }
           resources:
             requests: { cpu: 100m, memory: 128Mi }
             limits: { cpu: 500m, memory: 384Mi }

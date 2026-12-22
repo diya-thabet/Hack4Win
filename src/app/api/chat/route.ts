@@ -5,6 +5,7 @@ import { getDb } from "@/server/db";
 import { listFiles, readFacts, sendMessage } from "@/server/patients";
 import { currentUser } from "@/server/session";
 import { withoutName } from "@/lib/facts";
+import { timed } from "@/server/metrics";
 
 export const maxDuration = 60;
 
@@ -22,7 +23,7 @@ function clean(body: unknown): ChatMessage[] | null {
   return last.role === "user" && last.content && last.content.length <= MAX_LENGTH ? messages : null;
 }
 
-export async function POST(request: Request) {
+export const POST = timed("chat", async (request) => {
   const user = await currentUser().catch(() => null);
   if (!user) return new Response("Log in first.", { status: 401 });
   if (!(await allowAttempt(await getDb(), `chat:${user.id}`, 20, 1))) return new Response("Too many questions.", { status: 429 });
@@ -55,4 +56,4 @@ export async function POST(request: Request) {
     },
   });
   return new Response(stream, { headers: { "Content-Type": "text/plain; charset=utf-8", "X-Answer-Source": source, ...(told && { "X-Doctor-Told": "yes" }) } });
-}
+});

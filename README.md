@@ -7,6 +7,7 @@ The chatbot, and the laughing face of the logo, is called Epicurus.
 A digital twin that compares a patient with their own normal. Prototype with simulated data, not a medical device.
 
 Plan by phase: [docs/phases](docs/phases/README.md). Tests: `pnpm test`. Container and cluster: [k8s/README.md](k8s/README.md).
+Monitoring with Prometheus and Grafana: [6-supervision.md](docs/phases/04-qualite-securite/6-supervision.md).
 
 ## Run it
 
@@ -16,6 +17,7 @@ cp .env.example .env.local   # see the comments inside
 pnpm db                      # optional: PostgreSQL in Docker
 pnpm build && pnpm shots     # retake the pictures of the user guide (needs Chrome)
 pnpm dev
+pnpm ops                     # two copies of the app with Prometheus and Grafana, in Docker
 pnpm demo                    # for the presentation: also works from a phone
 pnpm seed                    # demo accounts; logins go to COMPTES-DEMO.md
 pnpm seed:full               # same, plus more patients with messages, reports and decisions

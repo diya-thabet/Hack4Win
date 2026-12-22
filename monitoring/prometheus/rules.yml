@@ -1,0 +1,55 @@
+groups:
+  # Counted once here, used by the dashboard and the alerts.
+  - name: figures
+    rules:
+      - record: medtwin:requests:rate1m
+        expr: sum by (copy) (rate(medtwin_api_request_seconds_count[1m]))
+      - record: medtwin:errors:ratio1m
+        expr: (sum(rate(medtwin_api_request_seconds_count{status=~"5.."}[1m])) or vector(0)) / sum(rate(medtwin_api_request_seconds_count[1m]))
+      - record: medtwin:patients:by_level
+        expr: max by (level) (medtwin_patients)
+
+  - name: system
+    rules:
+      - alert: SystemeInaccessible
+        expr: probe_success{job="visitor"} == 0
+        for: 5s
+        labels: { severity: critical, titre: "Application inaccessible" }
+        annotations: { summary: "Les visiteurs ne peuvent plus ouvrir l'application." }
+      - alert: CopieArretee
+        expr: up{job="app"} == 0
+        for: 5s
+        labels: { severity: warning, titre: "Copie {{ $labels.copy }} arrêtée" }
+        annotations: { summary: "La copie {{ $labels.copy }} ne répond plus. L'autre continue de servir les visiteurs." }
+      - alert: BaseDeDonneesArretee
+        expr: pg_up == 0
+        for: 10s
+        labels: { severity: critical, titre: "Base de données arrêtée" }
+        annotations: { summary: "La base de données ne répond plus." }
+      - alert: SiteEnLigneInaccessible
+        expr: probe_success{job="online"} == 0
+        for: 1m
+        labels: { severity: critical, titre: "Site public inaccessible" }
+        annotations: { summary: "Le site public sur Vercel ne répond plus." }
+      - alert: TropDErreurs
+        expr: medtwin:errors:ratio1m > 0.05
+        for: 30s
+        labels: { severity: critical, titre: "Trop d'erreurs" }
+        annotations: { summary: "{{ $value | humanizePercentage }} des demandes échouent." }
+      - alert: ReponsesLentes
+        expr: histogram_quantile(0.95, sum by (le) (rate(medtwin_api_request_seconds_bucket{route="live"}[2m]))) > 1
+        for: 1m
+        labels: { severity: warning, titre: "Réponses lentes" }
+        annotations: { summary: "Les écrans se mettent à jour lentement (plus d'une seconde)." }
+
+  - name: care
+    rules:
+      - alert: MessageDeDangerSansReponse
+        expr: max(medtwin_danger_messages_waiting) > 0
+        for: 5m
+        labels: { severity: critical, titre: "Danger sans réponse" }
+        annotations: { summary: "Un message de danger attend un médecin depuis plus de 5 minutes." }
+      - alert: IAIndisponible
+        expr: sum(increase(medtwin_ai_call_seconds_count{result="failed"}[5m])) > 3
+        labels: { severity: warning, titre: "IA indisponible" }
+        annotations: { summary: "L'IA ne répond pas. L'application utilise ses réponses préparées à l'avance." }

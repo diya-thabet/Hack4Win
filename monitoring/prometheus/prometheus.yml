@@ -1,0 +1,47 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+rule_files: [rules.yml]
+
+scrape_configs:
+  # The two copies of the app. The token is a file only this container sees.
+  - job_name: app
+    metrics_path: /api/metrics
+    authorization: { credentials_file: /run/secrets/metrics_token }
+    static_configs:
+      - targets: [web-1:3000]
+        labels: { copy: "1" }
+      - targets: [web-2:3000]
+        labels: { copy: "2" }
+
+  - job_name: proxy
+    static_configs: [{ targets: [proxy:9180] }]
+
+  - job_name: database
+    static_configs: [{ targets: [db-metrics:9187] }]
+
+  # What a visitor of this computer sees. A page not open after 1.5 seconds counts
+  # as a failure (the probe keeps half a second for itself).
+  - job_name: visitor
+    scrape_interval: 2s
+    scrape_timeout: 2s
+    metrics_path: /probe
+    params: { module: [visitor] }
+    static_configs: [{ targets: ["http://proxy:8080/fr/login"] }]
+    relabel_configs: &probe
+      - { source_labels: [__address__], target_label: __param_target }
+      - { source_labels: [__param_target], target_label: site }
+      - { target_label: __address__, replacement: blackbox:9115 }
+
+  # The public site on Vercel, watched from here.
+  - job_name: online
+    scrape_interval: 30s
+    scrape_timeout: 10s
+    metrics_path: /probe
+    params: { module: [ready] }
+    static_configs: [{ targets: ["https://medtwin-ia.vercel.app/api/ready"] }]
+    relabel_configs: *probe
+
+  - job_name: prometheus
+    static_configs: [{ targets: [localhost:9090] }]

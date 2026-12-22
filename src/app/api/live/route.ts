@@ -5,8 +5,9 @@ import { getDb } from "@/server/db";
 import { liveOf } from "@/server/live";
 import { listMessages, markRead } from "@/server/patients";
 import { currentUser } from "@/server/session";
+import { timed } from "@/server/metrics";
 
-export async function GET(request: Request) {
+export const GET = timed("live", async (request) => {
   await connection();
   try {
     const user = await currentUser();
@@ -24,4 +25,4 @@ export async function GET(request: Request) {
     console.error("Live data failed:", error);
     return Response.json({ error: "unavailable" }, { status: 503 });
   }
-}
+});

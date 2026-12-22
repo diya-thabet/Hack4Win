@@ -36,6 +36,21 @@ jobs:
       - name: Pages, API and security headers
         run: node scripts/smoke.mjs
 
+  infrastructure:
+    name: Docker, Kubernetes and monitoring files
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Dockerfile follows good practice
+        run: docker run --rm -i hadolint/hadolint:v2.17.0-alpine < Dockerfile
+      - name: Kubernetes files are valid
+        run: kubectl kustomize k8s | docker run --rm -i ghcr.io/yannh/kubeconform:v0.8.0 -strict -summary
+      - name: Alerts fire when they must
+        run: docker run --rm -v "$PWD/monitoring/prometheus:/rules" -w /rules --entrypoint promtool prom/prometheus:v3.17.0 test rules rules.test.yml
+      - name: Load balancer settings are valid
+        run: docker run --rm -v "$PWD/monitoring/Caddyfile:/etc/caddy/Caddyfile" caddy:2.11.9-alpine caddy validate --config /etc/caddy/Caddyfile
+
   codeql:
     name: Code security scan (CodeQL)
     runs-on: ubuntu-latest

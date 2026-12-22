@@ -9,3 +9,5 @@ docs
 k8s
 *.md
 .data
+monitoring
+scripts/ops*.mjs

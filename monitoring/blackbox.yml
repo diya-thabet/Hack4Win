@@ -1,0 +1,16 @@
+modules:
+  # The page must answer 200 and really contain the app.
+  visitor:
+    prober: http
+    timeout: 4s
+    http:
+      preferred_ip_protocol: ip4
+      valid_status_codes: [200]
+      fail_if_body_not_matches_regexp: ["MedTwin AI"]
+  ready:
+    prober: http
+    timeout: 8s
+    http:
+      preferred_ip_protocol: ip4
+      valid_status_codes: [200]
+      fail_if_body_not_matches_regexp: ["ready"]

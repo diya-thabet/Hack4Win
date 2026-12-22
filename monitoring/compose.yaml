@@ -1,0 +1,124 @@
+# The whole system on one computer, with its monitoring. Start it with: pnpm ops
+#
+#   visitor -> proxy -> web-1, web-2 -> db
+#   Prometheus reads them all every 5 seconds, Grafana draws, blackbox plays the visitor.
+#
+# Every port is open to this computer only.
+name: medtwin-ops
+
+x-web: &web
+  image: medtwin-ai:local
+  init: true # so that a crashed app ends the container, and Docker starts it again
+  restart: always
+  depends_on:
+    db: { condition: service_healthy }
+  environment:
+    DATABASE_URL: postgres://medtwin:${OPS_DB_PASSWORD:?run pnpm ops}@db:5432/medtwin
+    METRICS_TOKEN: ${METRICS_TOKEN:?run pnpm ops}
+    FANAR_API_KEY: ${FANAR_API_KEY:-}
+    DEMO_MODE: ${DEMO_MODE:-false}
+  read_only: true
+  tmpfs: ["/tmp", "/app/.next/cache:uid=1000"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 512m
+  healthcheck:
+    test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/ready"]
+    interval: 5s
+    timeout: 3s
+    start_period: 20s
+
+services:
+  web-1:
+    <<: *web
+    build: { context: .. }
+  web-2:
+    <<: *web
+
+  proxy:
+    image: caddy:2.11.9-alpine
+    restart: always
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro"]
+    depends_on: [web-1, web-2]
+    mem_limit: 128m
+
+  db:
+    image: postgres:17-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: medtwin
+      POSTGRES_DB: medtwin
+      POSTGRES_PASSWORD: ${OPS_DB_PASSWORD}
+    volumes: ["db:/var/lib/postgresql/data"]
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "medtwin"]
+      interval: 2s
+      retries: 30
+
+  db-metrics:
+    image: prometheuscommunity/postgres-exporter:v0.21.1
+    restart: always
+    environment:
+      DATA_SOURCE_URI: db:5432/medtwin?sslmode=disable
+      DATA_SOURCE_USER: medtwin
+      DATA_SOURCE_PASS: ${OPS_DB_PASSWORD}
+    mem_limit: 64m
+
+  # Opens the app like a visitor would, every two seconds.
+  blackbox:
+    image: prom/blackbox-exporter:v0.30.0
+    restart: always
+    command: ["--config.file=/etc/blackbox/blackbox.yml"]
+    volumes: ["./blackbox.yml:/etc/blackbox/blackbox.yml:ro"]
+    mem_limit: 64m
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    restart: always
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=7d
+      - --storage.tsdb.retention.size=1GB
+    ports: ["127.0.0.1:9090:9090"]
+    volumes: ["./prometheus:/etc/prometheus:ro", "prometheus:/prometheus"]
+    secrets: [metrics_token]
+    mem_limit: 512m
+
+  grafana:
+    image: grafana/grafana:13.4.1
+    restart: always
+    ports: ["127.0.0.1:3300:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?run pnpm ops}
+      GF_AUTH_ANONYMOUS_ENABLED: "true" # anyone on this computer can look, not change
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_USERS_DEFAULT_THEME: dark
+      GF_USERS_DEFAULT_LANGUAGE: fr-FR
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/dashboards/medtwin.json
+      GF_DATABASE_WAL: "true"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/etc/dashboards:ro
+      - grafana:/var/lib/grafana
+    depends_on: [prometheus]
+    mem_limit: 512m
+    healthcheck: # the very first start prepares its own small database: some minutes on a slow disk
+      test: ["CMD", "curl", "-fs", "http://localhost:3000/api/health"]
+      interval: 5s
+      start_period: 10m
+
+secrets:
+  metrics_token:
+    environment: METRICS_TOKEN
+
+volumes:
+  db:
+  prometheus:
+  grafana:

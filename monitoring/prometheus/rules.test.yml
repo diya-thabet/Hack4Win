@@ -1,0 +1,33 @@
+# Checks the alerts without running anything: promtool test rules rules.test.yml
+rule_files: [rules.yml]
+evaluation_interval: 5s
+tests:
+  - name: one copy stops, visitors see nothing
+    interval: 5s
+    input_series:
+      - { series: 'up{job="app", copy="1"}', values: "1 1 0 0 0 0" }
+      - { series: 'up{job="app", copy="2"}', values: "1x5" }
+      - { series: 'probe_success{job="visitor"}', values: "1x5" }
+    alert_rule_test:
+      - eval_time: 5s
+        alertname: CopieArretee
+      - eval_time: 20s
+        alertname: CopieArretee
+        exp_alerts:
+          - exp_labels: { severity: warning, titre: "Copie 1 arrêtée", job: app, copy: "1" }
+            exp_annotations: { summary: "La copie 1 ne répond plus. L'autre continue de servir les visiteurs." }
+      - eval_time: 20s
+        alertname: SystemeInaccessible
+
+  - name: a message of danger may wait five minutes, not more
+    interval: 30s
+    input_series:
+      - { series: 'medtwin_danger_messages_waiting{copy="1"}', values: "1x14" }
+    alert_rule_test:
+      - eval_time: 4m
+        alertname: MessageDeDangerSansReponse
+      - eval_time: 6m
+        alertname: MessageDeDangerSansReponse
+        exp_alerts:
+          - exp_labels: { severity: critical, titre: "Danger sans réponse" }
+            exp_annotations: { summary: "Un message de danger attend un médecin depuis plus de 5 minutes." }

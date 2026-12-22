@@ -4,8 +4,9 @@ import { trialScreen } from "@/lib/box";
 import { getDb } from "@/server/db";
 import { acknowledge, doctorOfBox } from "@/server/device";
 import { codeOf, langOf, reply, screenFor } from "../answer";
+import { timed } from "@/server/metrics";
 
-export async function POST(request: Request) {
+export const POST = timed("device/ack", async (request) => {
   const body = await request.json().catch(() => null);
   const lang = langOf(request);
   if (body?.alert === "test") return reply(trialScreen("seen", 3, lang));
@@ -21,4 +22,4 @@ export async function POST(request: Request) {
     console.error("The button of the alarm box failed:", error);
     return reply({ error: "unavailable" }, 503);
   }
-}
+});

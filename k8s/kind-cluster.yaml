@@ -2,6 +2,24 @@
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 name: epicurus
+# A laptop with a slow disk needs more than the usual minute for the first start.
+kubeadmConfigPatches:
+  - |
+    kind: InitConfiguration
+    timeouts:
+      controlPlaneComponentHealthCheck: 6m0s
+      kubernetesAPICall: 6m0s
+  # One manager only, so no vote for a leader; and no waiting for the disk.
+  # For a throwaway local cluster, never for a real one.
+  - |
+    kind: ClusterConfiguration
+    controllerManager:
+      extraArgs: [{ name: leader-elect, value: "false" }]
+    scheduler:
+      extraArgs: [{ name: leader-elect, value: "false" }]
+    etcd:
+      local:
+        extraArgs: [{ name: unsafe-no-fsync, value: "true" }]
 nodes:
   - role: control-plane
   - role: worker

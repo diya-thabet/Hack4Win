@@ -5,8 +5,9 @@ import { trialScreen } from "@/lib/box";
 import { getDb } from "@/server/db";
 import { doctorOfBox } from "@/server/device";
 import { codeOf, langOf, reply, screenFor } from "./answer";
+import { timed } from "@/server/metrics";
 
-export async function GET(request: Request) {
+export const GET = timed("device", async (request) => {
   await connection();
   const { searchParams } = new URL(request.url);
   const lang = langOf(request);
@@ -21,4 +22,4 @@ export async function GET(request: Request) {
     console.error("The alarm box got no answer:", error);
     return reply({ error: "unavailable" }, 503);
   }
-}
+});

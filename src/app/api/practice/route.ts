@@ -5,10 +5,11 @@ import { levelOf, skillsIn } from "@/lib/empathy";
 import { placeReply } from "@/lib/listening";
 import { allowAttempt } from "@/server/accounts";
 import { getDb } from "@/server/db";
+import { timed } from "@/server/metrics";
 
 export const maxDuration = 30;
 
-export async function POST(request: Request) {
+export const POST = timed("practice", async (request) => {
   const body = await request.json().catch(() => null);
   const reply = typeof body?.reply === "string" ? body.reply.trim().slice(0, 300) : "";
   if (!reply) return Response.json({ error: 400 }, { status: 400 });
@@ -19,4 +20,4 @@ export async function POST(request: Request) {
     console.error("Practice uses the word rules only:", error);
   }
   return Response.json({ level, skills: skillsIn(reply) });
-}
+});

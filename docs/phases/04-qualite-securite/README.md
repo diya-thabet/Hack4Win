@@ -9,3 +9,4 @@ Fast checks on every push, and an app that can run anywhere.
 | [Application protection](3-protection.md) | Done | Claude |
 | [Docker image](4-docker.md) | Done | Claude |
 | [Kubernetes](5-kubernetes.md) | Done | Claude |
+| [Monitoring](6-supervision.md) | Done, on the laptop | Claude |
