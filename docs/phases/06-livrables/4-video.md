@@ -10,6 +10,7 @@ Required by the subject, and our second way if the live demo fails.
 - As a presenter, I continue without internet.
 
 ## Specification
+- `pnpm record en live` films the same scenes in English, in `videos/en/`, for the English slides.
 - `pnpm build && pnpm record live` films the real app in Chrome, with invented patients. About 15 minutes. Without `live`, the AI's texts are the prepared ones. `pnpm record 03 07 live` films only two scenes.
 - Result in `videos/` (not in git, too big): one film with everything, ten short clips, and `videos/photos/` with the last screen of each scene.
 - 1920 x 1080, MP4 (H.264), 30 images a second, French sentences at the bottom, **no sound**: a person speaks over them.

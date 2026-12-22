@@ -2,11 +2,11 @@
 
 **Status:** Slides built with the film of the alarm box, not rehearsed · **Owner:** Team
 
-Written in French because it is said in French. The charter fixes 20 minutes. Ask whether the questions are inside or after.
+Written in French because it is said in French; the English talk is in [3-presentation-en.md](3-presentation-en.md). The charter fixes 20 minutes. Ask whether the questions are inside or after.
 Pictures are in [captures/](captures/), videos in the folder `videos/` (made by `pnpm build && pnpm record live`, too big for git).
 
 The slides are in the folder `presentation/` (too big for git): `MedTwin-AI.pptx` with the films and the speaker notes, and `MedTwin-AI.pdf` as a backup.
-Slides 1 to 21 follow the numbers below; the cover is 0; 22 to 29 are kept for the questions. In the PDF, every page number is one higher.
+Slides 1 to 21 follow the numbers below; the cover is 0; 22 to 30 are kept for the questions. In the PDF, every page number is one higher.
 The notes come from this file: change the text here, then run `node build.cjs` in that folder. This replaces changes made by hand in PowerPoint.
 
 **Une règle pour chaque diapo : une phrase, une image. Le reste se dit.**
@@ -39,7 +39,15 @@ The notes come from this file: change the text here, then run `node build.cjs` i
 
 **En retard ?** Couper dans cet ordre : la vidéo de la diapo 11, la diapo 14, la prévision dans la diapo 4. Ne jamais couper 4, 6 et 19.
 
-**À trois** : une personne raconte (1 à 6, 21), une explique la médecine, l'IA et l'écran (7 à 13), une explique la technique (14 à 20).
+**À trois.** {A}, {B} et {C} sont les trois personnes : les noms sont dans les diapos, pas dans ce fichier public.
+
+| Qui | Diapos | Durée |
+|---|---|---|
+| A : l'histoire, la démonstration, le secret et l'écran, la fin | 1 à 4, 12, 13, 21 | 6:55 |
+| B : le boîtier, puis toute la technique | 5, 14 à 20 | 5:45 |
+| C : la formation, la médecine et l'IA | 6 à 11 | 7:05 |
+
+Pendant la démonstration (4), C tient le téléphone du patient. Pendant les questions, celui qui a présenté la diapo répond en premier.
 Chacun doit pouvoir expliquer les diapos des autres : la charte le demande.
 
 ---
@@ -76,14 +84,18 @@ Chacun doit pouvoir expliquer les diapos des autres : la charte le demande.
   4. Sur le téléphone : « J'ai peur de ce qu'on va trouver ». Côté médecin : « Préparer un message », relire, envoyer.
 - **Dire** : « Le patient n'a pas menti. Son corps ne l'a pas prévenu. Et maintenant, le médecin sait aussi **pourquoi** il n'aurait pas appelé. »
 - **Dire** : « Dans cette simulation, le score de l'hôpital réagit à l'heure 30, soit 18 heures plus tard. » **Toujours dire « dans cette simulation ».**
+- **Passer la parole** : « Mais un médecin ne regarde pas un écran toute la journée. {B} a construit la réponse. »
 
 ## 5. Le boîtier d'alerte
 
 - **Montrer** : `boitier-esp.mp4`, la vidéo du vrai boîtier, ou le vrai boîtier. Secours : `08-boitier.mp4`.
 - **Dire** : « Un médecin ne regarde pas un écran toute la journée. Il choisit les patients qui l'inquiètent. Si l'un d'eux va mal, ce boîtier sonne, avec le nom et la gravité. Un bouton : "j'ai vu". Le son s'arrête, l'alerte reste au dossier. »
-- **Mot simple** : l'ESP8266 est une petite carte électronique bon marché qui sait se connecter au Wi-Fi. Toutes les quelques secondes, elle demande au serveur : « quelqu'un va mal ? »
+- **Mot simple** : l'ESP8266 est une petite carte électronique bon marché qui sait se connecter au Wi-Fi. Toutes les deux secondes, elle demande au serveur : « quelqu'un va mal ? »
 - **Avec le film (45 secondes, avec le son)** : le lancer tout de suite et parler dessus. Se taire à la 29e seconde : la lumière rouge et la sonnerie arrivent. À la 37e, le doigt sur le bouton : « Vu ».
 - **Honnêteté** : objet de démonstration, pas une alarme médicale : ni batterie, ni deuxième réseau.
+- **Un détail dont on peut être fier** : « Le bouton coupe le son tout de suite, même si le réseau est lent. Ensuite, le boîtier répète le message au serveur jusqu'à sa réponse. »
+- **Si on demande plus** : diapo de réserve « Dans le boîtier ».
+- **Passer la parole** : « Le même jumeau sert aussi à enseigner. {C}. »
 
 ## 6. Former les futurs soignants
 
@@ -161,6 +173,7 @@ Chacun doit pouvoir expliquer les diapos des autres : la charte le demande.
 - **Dire** : « **C'est un miroir, pas une note.** Seul le médecin le voit, et rien n'est enregistré. »
 - **Comment c'est mesuré** : l'IA répond à une seule question par réponse, « le médecin a-t-il entendu cette émotion ? ». Le code place la réponse sur l'échelle ECCS.
 - **Honnêteté** : 24 phrases sur 24 bien classées, mais écrites par nous. L'application voit des mots, pas la sincérité.
+- **Passer la parole** : « Des mots aussi intimes doivent être protégés. {A}. »
 
 ## 12. Le secret médical
 
@@ -186,6 +199,7 @@ Chacun doit pouvoir expliquer les diapos des autres : la charte le demande.
 - **Pour un spécialiste** : critères de Bastien et Scapin (guidage, charge de travail), heuristiques de Nielsen (état visible, erreurs évitées, aide). Le tableau complet est dans les diapos de réserve.
 - **Sources** : [Hick, 1952](https://journals.sagepub.com/doi/10.1080/17470215208416600) ; [Fitts, 1954](https://pubmed.ncbi.nlm.nih.gov/13174710) ; [Wertheimer, 1923](https://www.yorku.ca/pclassic/Wertheimer/Forms/forms.htm) ; [Bastien et Scapin, INRIA, 1993](https://indico.in2p3.fr/event/18767/contributions/72167/attachments/53427/69580/RT156.pdf) ; [Nielsen](https://www.nngroup.com/articles/ten-usability-heuristics/) ; [Von Restorff et les autres lois](https://lawsofux.com/).
 - **Honnêteté** : nous avons appliqué ces règles, mais pas encore observé de vrais utilisateurs. L'accessibilité est contrôlée par un outil automatique, axe-core, qui ne voit pas tout. La norme ISO 9241-110 n'a pas été évaluée formellement.
+- **Passer la parole** : « Maintenant, ce qu'il y a derrière l'écran. {B}. »
 
 ## 14. De quoi c'est fait
 
@@ -236,7 +250,7 @@ Chacun doit pouvoir expliquer les diapos des autres : la charte le demande.
 ## 18. La documentation
 
 - **Montrer** : le mode d'emploi, en ligne : medtwin-ia.vercel.app/fr/guide.
-- **Dire** : « Un outil que personne ne comprend ne sert à personne. L'utilisateur a un mode d'emploi illustré, dans l'application, en trois langues. À côté de chaque idée difficile, un petit "?" l'explique. L'équipe a 61 documents : le besoin, le choix, comment on vérifie, et les limites. »
+- **Dire** : « Un outil que personne ne comprend ne sert à personne. L'utilisateur a un mode d'emploi illustré, dans l'application, en trois langues. À côté de chaque idée difficile, un petit "?" l'explique. L'équipe a 62 documents : le besoin, le choix, comment on vérifie, et les limites. »
 - **Honnêteté** : les documents de l'équipe sont en anglais simple. L'arabe doit être relu par une personne qui le parle bien.
 
 ## 19. Ce que nous avons utilisé
@@ -250,7 +264,7 @@ La charte le demande. Le dire simplement, sans attendre la question.
 | Hébergement | Vercel, Neon (PostgreSQL), GitHub et GitHub Actions |
 | Bibliothèques | Next.js, React, Three.js, Tailwind, pg, PGlite, prom-client, react-markdown, lucide |
 | Qualité et exploitation | CodeScene, CodeQL, axe-core, Docker, Kubernetes, Prometheus, Grafana |
-| Boîtier d'alerte | NodeMCU ESP8266, Arduino, bibliothèque LiquidCrystal I2C ; circuit imprimé : **ajouter le nom du logiciel** |
+| Boîtier d'alerte | NodeMCU ESP8266, Arduino, bibliothèque LiquidCrystal I2C ; circuit imprimé : **ajouter le nom du logiciel**. Dire aussi si une IA a aidé à écrire le programme du boîtier |
 | Corps en 3D | BodyParts3D, The Database Center for Life Science, licence CC BY 4.0 |
 
 - **Dire** : « L'IA a écrit les lignes, et elle a aidé à trouver les idées. Nous l'avons dirigée, nous avons choisi, refusé et corrigé, nous avons construit le boîtier, et la responsabilité est à nous. Posez-nous une question sur n'importe quelle partie. »
@@ -269,6 +283,7 @@ La charte le demande. Le dire simplement, sans attendre la question.
 - **Dire** : « Le boîtier de la vidéo est un prototype. Pour un futur plan commercial, nous avons déjà dessiné sa carte. »
 - **Honnêteté** : c'est un dessin en 3D, pas une carte fabriquée ni certifiée.
 - **Pour la faculté** : la formation s'ouvre dans un navigateur, sans compte et sans données de patients.
+- **Passer la parole** : « {A} a le dernier mot, pour Hédi. »
 
 ## 21. Fin
 

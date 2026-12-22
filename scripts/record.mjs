@@ -1,17 +1,23 @@
 // Films the app for the presentation: the doctor's computer, the patient's phone
 // beside it, a title for each scene. `pnpm build && pnpm record` (or `pnpm record 03 07`).
 // Chrome films the pages and Chrome makes the videos: nothing to install.
+// With `en`, everything is in English, in videos/en/.
 // With `live`, Fanar really answers (needs the key of .env.local). Result: videos/.
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { ENGLISH } from "./record-en.mjs";
 import { button, DICTS, link, openChrome, pause, startApp, Tab } from "./chrome.mjs";
 
 const FRAMES = mkdtempSync(join(tmpdir(), "film-")).replaceAll("\\", "/");
 const words = process.argv.slice(2);
 const live = words.includes("live");
+const LANG = words.includes("en") ? "en" : "fr";
+const OUT = LANG === "en" ? "videos/en" : "videos";
+/** The sentence in the language of the film. */
+const tr = (text) => (LANG === "fr" ? text : (ENGLISH[text] ?? assert.fail(`no English for: ${text}`)));
 const only = words.filter((word) => /^\d+$/.test(word));
 
 /** A mouse that the audience can see. */
@@ -86,7 +92,7 @@ const HOUR = 'V("input[type=range]")[0]';
 const seek = (doctor, hour) => doctor.run(`const s = ${HOUR}; set(s, ${hour}); await new Promise((r) => setTimeout(r, 100)); s.dispatchEvent(new KeyboardEvent("keyup", { bubbles: true }))`);
 const BODY = 'V("main section.film [role=img]:not(.opacity-0) canvas").length';
 
-async function demoDoctor(browser, lang = "fr", dark = false) {
+async function demoDoctor(browser, lang = LANG, dark = false) {
   const doctor = await Actor.enter(browser, lang, false, dark);
   await doctor.go("", "T(t.home.demo)");
   await doctor.click('T(t.home.demo).closest("button")');
@@ -113,7 +119,7 @@ async function onPhone(browser, doctor, file) {
 // and `say("...")` for the sentence at the bottom.
 const SCENES = {
   "01-film": ["Prêtez votre cœur à ce film", async (browser, start) => {
-    const visitor = await Actor.enter(browser, "fr");
+    const visitor = await Actor.enter(browser, LANG);
     await visitor.go("", 'V(".film-tap").length');
     await visitor.until('V("section[data-film] > [role=img]:not(.opacity-0) canvas").length');
     await pause(1200);
@@ -227,7 +233,7 @@ const SCENES = {
     await doctor.until('!V("main form button").at(-1).disabled');
     await pause(3500);
     say("Le patient écrit une urgence : aucune IA ne répond, c'est le code qui dit d'appeler le 190");
-    await patient.write('V("main form input")[0]', "J'ai mal à la poitrine");
+    await patient.write('V("main form input")[0]', tr("J'ai mal à la poitrine"));
     await patient.press('V("main form button").at(-1)', 0);
     await patient.until('V("main a[href=\'tel:190\']").length');
     await pause(6000);
@@ -287,7 +293,7 @@ const SCENES = {
   }],
 
   "09-formation": ["La même technologie forme les étudiants", async (browser, start) => {
-    const student = await Actor.enter(browser, "fr");
+    const student = await Actor.enter(browser, LANG);
     await student.go("/training", "T(t.training.start)");
     await student.until("T(t.training.start)");
     const say = await start(student);
@@ -322,7 +328,7 @@ const SCENES = {
     const say = await start(doctor);
     say("Tout existe en arabe, de droite à gauche");
     await pause(5000);
-    doctor.lang = "fr";
+    doctor.lang = LANG;
     say("Un mode d'emploi illustré, dans les trois langues");
     await doctor.go("/guide/file", 'V("h1").length');
     await pause(2500);
@@ -406,7 +412,7 @@ const table = createServer(async (request, response) => {
   if (path.startsWith("/save?")) {
     const parts = [];
     for await (const part of request) parts.push(part);
-    writeFileSync(`videos/${path.slice(6)}.mp4`, Buffer.concat(parts));
+    writeFileSync(`${OUT}/${path.slice(6)}.mp4`, Buffer.concat(parts));
     return response.end();
   }
   const file = path.slice(1);
@@ -424,7 +430,7 @@ async function play(browser, name) {
     await Promise.all(people.map((person) => person.film()));
     await pause(700);
     zero = Date.now();
-    const say = (text) => says.push([Date.now() - zero, text]);
+    const say = (text) => says.push([Date.now() - zero, tr(text)]);
     // The AI writes for some seconds: the film keeps the first two.
     say.waiting = async (done) => {
       const from = Date.now() - zero + 2000;
@@ -437,7 +443,7 @@ async function play(browser, name) {
   const shorter = (at) => cuts.reduce((time, [from, to]) => time - Math.max(0, Math.min(at, to) - from), at);
   const length = shorter(Date.now() - zero);
   await Promise.all(actors.map((actor) => actor.send("Page.stopScreencast")));
-  await Promise.all(actors.map((actor, i) => actor.send("Page.captureScreenshot", { format: "png" }).then(({ data }) => writeFileSync(`videos/photos/${name}-${i + 1}.png`, Buffer.from(data, "base64")))));
+  await Promise.all(actors.map((actor, i) => actor.send("Page.captureScreenshot", { format: "png" }).then(({ data }) => writeFileSync(`${OUT}/photos/${name}-${i + 1}.png`, Buffer.from(data, "base64")))));
   await Promise.all(actors.map((actor) => actor.leave()));
   console.log(`${name}: ${Math.round(length / 1000)} s, ${actors.map(({ frames }) => frames.length).join(" + ")} images`);
   // 30 pictures a second are enough, and only the last one before the start.
@@ -446,15 +452,15 @@ async function play(browser, name) {
     const first = Math.max(0, timed.findLastIndex(([at]) => at <= 0));
     return timed.slice(first).filter(([at], i, all) => i === all.length - 1 || Math.floor(at / 33) !== Math.floor(all[i + 1][0] / 33));
   };
-  return { title, says: says.map(([at, text]) => [shorter(at), text]), length, reels: actors.map(reel) };
+  return { title: tr(title), says: says.map(([at, text]) => [shorter(at), text]), length, reels: actors.map(reel) };
 }
 
-mkdirSync("videos/photos", { recursive: true });
+mkdirSync(`${OUT}/photos`, { recursive: true });
 const server = await startApp(live ? { DEMO_MODE: "false" } : {});
 const browser = await openChrome();
 const problems = [];
 const cuts = {};
-const LIST = "videos/scenes.json"; // to edit again without filming again
+const LIST = `${OUT}/scenes.json`; // to edit again without filming again
 try {
   const names = Object.keys(SCENES).filter((name) => only.length === 0 || only.some((number) => name.startsWith(number)));
   for (const name of names)
