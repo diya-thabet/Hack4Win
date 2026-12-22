@@ -1,9 +1,13 @@
 # Présentation de 20 minutes
 
-**Status:** Content ready, slides to build, not rehearsed · **Owner:** Team
+**Status:** Slides built, film of the alarm box missing on slide 5, not rehearsed · **Owner:** Team
 
 Written in French because it is said in French. The charter fixes 20 minutes. Ask whether the questions are inside or after.
 Pictures are in [captures/](captures/), videos in the folder `videos/` (made by `pnpm build && pnpm record live`, too big for git).
+
+The slides are in the folder `presentation/` (too big for git): `MedTwin-AI.pptx` with the films and the speaker notes, and `MedTwin-AI.pdf` as a backup.
+Slides 1 to 19 follow the numbers below; the cover is 0; 20 to 26 are kept for the questions. In the PDF, every page number is one higher.
+The notes come from this file: change the text here, then run `node build.cjs` in that folder. This replaces changes made by hand in PowerPoint.
 
 **Une règle pour chaque diapo : une phrase, une image. Le reste se dit.**
 

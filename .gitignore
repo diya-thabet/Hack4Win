@@ -50,3 +50,6 @@ COMPTES-DEMO.md
 
 # films for the slides, too big for git: `pnpm record`
 /videos/
+
+# slides with the films inside, too big for git
+/presentation/
